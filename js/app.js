@@ -448,12 +448,12 @@
         <!-- Blended 3-photo Collage Hero (t_11.2) -->
         <section class="villages-collage-hero">
           <div class="villages-collage-bg" aria-hidden="true">
-            <img src="public/images/gia-gao.jpg" alt="" />
+            <img src="public/images/gia-gao-thuc-te.jpg" alt="" />
             <img src="public/images/cong-chieng.jpg" alt="" />
             <img src="public/images/ruou-can.jpg" alt="" />
-            <img src="public/images/nha-dai-bom-bo.jpg" alt="" />
-            <img src="public/images/dan-gui.jpg" alt="" />
-            <img src="public/images/det-tho-cam.jpg" alt="" />
+            <img src="public/images/nha-dai-chinh-dien.jpg" alt="" />
+            <img src="public/images/dan-gui-nghe-nhan.jpg" alt="" />
+            <img src="public/images/khung-cui-lung-toan-canh.jpg" alt="" />
           </div>
           <div class="villages-collage-fade"></div>
           <h1 class="villages-collage-title">Câu Chuyện<br />Sóc Bom Bo</h1>
@@ -630,6 +630,26 @@
             <div id="soundLabAnchor" class="sound-lab-box reveal">
               ${renderSoundLab(item)}
             </div>
+
+            ${
+              item.fieldVideo
+                ? `
+              <div class="field-video-card reveal">
+                <div class="field-video-head">
+                  <span class="field-video-badge">● GHI HÌNH KHẢO SÁT THỰC TẾ</span>
+                  <h3>${item.fieldVideo.title}</h3>
+                  <p>${item.fieldVideo.caption}</p>
+                </div>
+                <div class="field-video-frame">
+                  <video controls preload="metadata" playsinline poster="${item.fieldVideo.poster}">
+                    <source src="${item.fieldVideo.src}" type="video/mp4" />
+                    Trình duyệt của bạn không hỗ trợ phát video HTML5.
+                  </video>
+                </div>
+              </div>
+            `
+                : ''
+            }
           </div>
         </section>
 
@@ -1053,7 +1073,7 @@
         <section class="about-mission-sec">
           <div class="container about-mission-grid reveal">
             <div class="about-mission-img">
-              <img src="public/images/soc-bom-bo-village.jpg" alt="Khu bảo tồn văn hóa dân tộc S'tiêng Sóc Bom Bo" />
+              <img src="public/images/di-tich-soc-bom-bo.jpg" alt="Di tích lịch sử quốc gia Sóc Bom Bo" />
             </div>
             <div class="about-mission-body">
               <h2 class="display-heading-coral">Gìn Giữ Hồn Xưa Trong Nhịp Sống Mới</h2>
@@ -1067,27 +1087,27 @@
           </div>
         </section>
 
-        <!-- Exact Edge-to-Edge 5-Photo Strip (t_09.2 middle!) -->
-        <section class="about-5strip" aria-label="Hình ảnh tư liệu Sóc Bom Bo">
+        <!-- Exact Edge-to-Edge 5-Photo Strip (Real field-survey highlights!) -->
+        <section class="about-5strip" aria-label="Hình ảnh khảo sát thực tế Sóc Bom Bo">
           <figure class="about-5strip-tile">
-            <img src="public/images/gia-gao.jpg" alt="Giã gạo chày tay" loading="lazy" />
-            <figcaption>Giã gạo chày tay</figcaption>
+            <img src="public/images/san-tuong-gia-gao.jpg" alt="Không gian tái hiện giã gạo Sóc Bom Bo" loading="lazy" />
+            <figcaption>Sân giã gạo Sóc Bom Bo</figcaption>
           </figure>
           <figure class="about-5strip-tile">
-            <img src="public/images/ruou-can.jpg" alt="Rượu cần Bom Bo" loading="lazy" />
-            <figcaption>Rượu cần Đ'rắp S'lung</figcaption>
+            <img src="public/images/nghe-nhan-det-tre.jpg" alt="Nghệ nhân trẻ dệt thổ cẩm S'tiêng" loading="lazy" />
+            <figcaption>Truyền nghề dệt thổ cẩm</figcaption>
           </figure>
           <figure class="about-5strip-tile">
-            <img src="public/images/cong-chieng.jpg" alt="Cồng chiêng S'tiêng" loading="lazy" />
-            <figcaption>Cồng chiêng S'tiêng</figcaption>
+            <img src="public/images/tam-tho-cam-tua-rua.jpg" alt="Giàn khăn thổ cẩm hoa văn kỷ hà" loading="lazy" />
+            <figcaption>Hoa văn thổ cẩm S'tiêng</figcaption>
           </figure>
           <figure class="about-5strip-tile">
-            <img src="public/images/nha-dai-bom-bo.jpg" alt="Nhà dài S'tiêng Sóc Bom Bo" loading="lazy" />
-            <figcaption>Nhà dài trệt S'tiêng</figcaption>
+            <img src="public/images/trang-suc-stieng.jpg" alt="Trang sức truyền thống S'tiêng" loading="lazy" />
+            <figcaption>Trang sức đồng &amp; cườm</figcaption>
           </figure>
           <figure class="about-5strip-tile">
-            <img src="public/images/dan-gui.jpg" alt="Nghề đan gùi S'tiêng" loading="lazy" />
-            <figcaption>Nghề đan gùi S'tiêng</figcaption>
+            <img src="public/images/banh-voi-trung-bay.jpg" alt="Hiện vật bành voi tại Khu bảo tồn" loading="lazy" />
+            <figcaption>Hiện vật bảo tàng Bom Bo</figcaption>
           </figure>
         </section>
 
@@ -1150,6 +1170,10 @@
       activeStoryCat === 'all'
         ? DATA.stories
         : DATA.stories.filter((s) => s.category === activeStoryCat || s.category === 'all');
+    const vidList =
+      activeStoryCat === 'all'
+        ? DATA.fieldVideos || []
+        : (DATA.fieldVideos || []).filter((v) => v.category === activeStoryCat);
 
     appMain.innerHTML = `
       <div class="view-enter">
@@ -1173,6 +1197,37 @@
             <div class="stories-grid">
               ${list.map(renderStoryCard).join('')}
             </div>
+
+            ${
+              vidList.length
+                ? `
+              <div class="field-videos-block reveal">
+                <h2 class="display-heading-coral" style="margin-top: 64px;">Thước Phim Khảo Sát Thực Tế Sóc Bom Bo</h2>
+                <div class="tiny-rule tiny-rule--left"></div>
+                <div class="field-videos-grid">
+                  ${vidList
+                    .map(
+                      (v) => `
+                    <article class="video-tile reveal">
+                      <div class="video-tile-media">
+                        <video controls preload="metadata" playsinline poster="${v.poster}">
+                          <source src="${v.src}" type="video/mp4" />
+                        </video>
+                      </div>
+                      <div class="video-tile-body">
+                        <span class="story-tag">${v.tag}</span>
+                        <h3>${v.title}</h3>
+                        <p>${v.caption}</p>
+                      </div>
+                    </article>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            `
+                : ''
+            }
           </div>
         </section>
       </div>

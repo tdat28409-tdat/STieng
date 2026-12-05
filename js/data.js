@@ -16,8 +16,14 @@ window.BOMBO_DATA = {
         'Kỹ thuật giã lúa nếp rẫy bằng cối gỗ nguyên khối và chày tay của đồng bào S\'tiêng — biểu tượng bất diệt của tinh thần đoàn kết và bản anh hùng ca "Tiếng chày trên Sóc Bom Bo".',
       location: 'Xã Bom Bo, Thành phố Đồng Nai',
       eraTag: 'Hơn 100 năm & Dấu ấn 1965',
-      heroImage: 'public/images/gia-gao.jpg',
-      heroCaption: 'Không gian tái hiện hình ảnh đồng bào S\'tiêng giã gạo chày tay trước nhà dài tại Khu bảo tồn Sóc Bom Bo.',
+      heroImage: 'public/images/gia-gao-thuc-te.jpg',
+      heroCaption: 'Đồng bào S\'tiêng giã gạo chày tay tập thể trong không gian lễ hội thực tế tại Sóc Bom Bo.',
+      fieldVideo: {
+        src: 'public/videos/coi-gia-gao-dai.mp4',
+        poster: 'public/images/poster-coi-gia-gao.jpg',
+        title: 'Thước phim khảo sát: Chiếc cối giã gạo dài nguyên khối tại Sóc Bom Bo',
+        caption: 'Ghi hình trực tiếp hiện vật chiếc cối gỗ nguyên khối nhiều hộc giã cùng dàn chày tay trưng bày tại Khu bảo tồn Sóc Bom Bo.'
+      },
       specs: [
         { value: 'Hơn 100 năm', label: 'Mạch nguồn truyền thống' },
         { value: 'Xã Bom Bo, TP. Đồng Nai', label: 'Địa điểm hiện nay' },
@@ -98,7 +104,7 @@ window.BOMBO_DATA = {
           title: 'Chuẩn bị cối gỗ và lên nhịp chày đôi',
           desc: 'Đổ lượng lúa vừa lưng lòng cối gỗ nguyên khối. Hai đến bốn người đứng đối diện nhau, người lĩnh xướng thả nhát chày đầu tiên định nhịp; các thành viên luân phiên tiếp chày đều đặn không ngắt quãng.',
           note: 'Kỹ thuật phối hợp: Nhịp gõ chạm nhẹ thành cối xen giữa hai cú giã tạo nên tiếng "cắc" giòn tan đặc trưng.',
-          image: 'public/images/coi-chay-go.jpg'
+          image: 'public/images/coi-chay-nha-dai.jpg'
         },
         {
           num: '03',
@@ -114,7 +120,7 @@ window.BOMBO_DATA = {
           title: 'Giã trắng lần hai và sẻ chia cùng buôn sóc',
           desc: 'Gạo sau khi sẩy được đưa lại vào cối giã nhẹ tay lần cuối để bóng hạt, sau đó nấu cơm lam ống tre hoặc đồ xôi nếp rẫy dâng cúng thần linh trong lễ Mừng Lúa Mới và quây quần cùng cả sóc bên nhà dài.',
           note: 'Ý nghĩa cộng đồng: Hạt gạo giã tay là sợi dây gắn kết gia đình, hàng xóm và lòng hiếu khách nồng hậu.',
-          image: 'public/images/nha-dai-bom-bo.jpg'
+          image: 'public/images/san-gia-gao-tuong.jpg'
         }
       ]
     },
@@ -219,15 +225,15 @@ window.BOMBO_DATA = {
           title: 'Trộn cơm nếp rẫy, trấu sạch và ủ kín trong ché cổ',
           desc: 'Gạo nếp rẫy đồ chín để thật nguội, trộn đều với vỏ trấu sạch và bột men giã nhỏ rồi nén nhẹ vào ché gốm cổ. Miệng ché phủ kín lá chuối rừng, ủ tối thiểu 30 ngày; ủ càng lâu rượu càng sánh vàng và êm dịu.',
           note: 'Dấu hiệu rượu chín: Khi mở lá bịt, hương thơm nồng ấm của nếp và thảo mộc lan tỏa khắp gian nhà dài.',
-          image: 'public/images/ruou-can.jpg'
+          image: 'public/images/nong-san-nuong-ray.jpg'
         },
         {
           num: '04',
           label: 'BƯỚC 4',
           title: 'Cắm cần trúc, châm nước suối và khai ché mời khách',
           desc: 'Trước khi dùng, chủ nhà phủ lớp lá xanh mới, gài thanh tre chặn cái rồi cắm cần trúc xuyên xuống đáy ché. Nước suối trong được châm đầy miệng; già làng khấn tạ ơn Yàng rồi trao cần đầu tiên cho khách quý.',
-          note: 'Nét đẹp ứng xử: Cả cộng đồng uống chung một ché theo thứ tự bình đẳng, đầm ấm bên bếp lửa.',
-          image: 'public/images/nha-dai-bom-bo.jpg'
+          note: 'Nét đẹp ứng xử: Cả cộng đồng uống chung một ché theo thứ tự bình đẳng — Kỹ thuật chế biến rượu cần S\'tiêng đã được ghi danh Di sản văn hóa phi vật thể quốc gia.',
+          image: 'public/images/chung-nhan-ruou-can.jpg'
         }
       ]
     },
@@ -244,6 +250,12 @@ window.BOMBO_DATA = {
       eraTag: 'Biên chế 6 chiêng bằng đặc trưng',
       heroImage: 'public/images/cong-chieng.jpg',
       heroCaption: 'Các nghệ nhân S\'tiêng trong trang phục thổ cẩm diễn tấu bộ chiêng bằng tại Sóc Bom Bo.',
+      fieldVideo: {
+        src: 'public/videos/cong-chieng-thuc-te.mp4',
+        poster: 'public/images/poster-cong-chieng.jpg',
+        title: 'Thước phim khảo sát: Đội nghệ nhân S\'tiêng diễn tấu cồng chiêng vòng tròn',
+        caption: 'Ghi hình thực tế đội nghệ nhân S\'tiêng khoác thổ cẩm diễn tấu nhịp chiêng bằng đối đáp ngoài sân lễ hội Sóc Bom Bo.'
+      },
       specs: [
         { value: 'Bộ 6 chiêng bằng', label: 'Biên chế truyền thống' },
         { value: 'Xã Bom Bo, TP. Đồng Nai', label: 'Địa điểm hiện nay' },
@@ -324,23 +336,23 @@ window.BOMBO_DATA = {
           title: 'Cầm chiêng và kỹ thuật hãm âm bằng tay trái',
           desc: 'Người chơi luồn dây treo qua cổ tay trái, giữ mặt chiêng hướng ra ngoài sao cho không chạm vào thân người. Lòng bàn tay trái áp nhẹ vào mặt sau chiêng đúng khoảnh khắc để chặn tiếng ngân hoặc tạo độ rung.',
           note: 'Linh hồn diễn tấu: Sự đan xen giữa tiếng "ngân mở" và tiếng "hãm gọn" tạo ra tiết tấu rộn ràng đặc trưng S\'tiêng.',
-          image: 'public/images/cong-chieng.jpg'
+          image: 'public/images/nghe-nhan-danh-chieng.jpg'
         },
         {
           num: '03',
           label: 'BƯỚC 3',
-          title: 'Phối hợp vòng tròn 6 nghệ nhân đối đáp',
-          desc: 'Chiêng lớn (Chiêng Mẹ) khởi nhịp trầm làm trục giữ tiết tấu; các chiêng trung và chiêng nhỏ lần lượt chen vào những phách nghịch, đan chéo nhau mượt mà như dòng suối chảy mà không bao giờ rối nhịp.',
-          note: 'Tinh thần đồng đội: Vẻ đẹp trọn vẹn chỉ xuất hiện khi cả 6 nghệ nhân cùng lắng nghe và nâng đỡ nhịp cho nhau.',
-          image: 'public/images/vong-xoang.jpg'
+          title: 'Phối hợp vòng tròn 6 nghệ nhân đối đáp cùng nhạc cụ dân gian',
+          desc: 'Chiêng lớn (Chiêng Mẹ) khởi nhịp trầm làm trục giữ tiết tấu; các chiêng trung và chiêng nhỏ lần lượt chen vào những phách nghịch, hòa cùng tiếng khèn bầu, đàn đá mượt mà như dòng suối chảy mà không bao giờ rối nhịp.',
+          note: 'Tinh thần đồng đội: Vẻ đẹp trọn vẹn chỉ xuất hiện khi cả đội nghệ nhân cùng lắng nghe và nâng đỡ nhịp cho nhau.',
+          image: 'public/images/nhac-cu-khen-bau.jpg'
         },
         {
           num: '04',
           label: 'BƯỚC 4',
-          title: 'Hòa quyện cùng vòng xoang và không gian Sóc Bom Bo',
-          desc: 'Khi giai điệu lên cao trào, đội chiêng bước đều nhịp quanh sân hội và ché rượu cần. Dân làng nối tay múa xoang rộn ràng, đưa tiếng chiêng bay xa qua những tán rừng xanh Sóc Bom Bo.',
-          note: 'Không gian thiêng: Âm thanh cồng chiêng sống trọn vẹn nhất khi vang lên giữa thiên nhiên và vòng tay cộng đồng.',
-          image: 'public/images/soc-bom-bo-village.jpg'
+          title: 'Hòa quyện cùng vòng xoang và ngọn lửa đêm hội Sóc Bom Bo',
+          desc: 'Khi giai điệu lên cao trào, già làng châm lửa trại bùng sáng giữa sân hội. Đội chiêng bước đều nhịp quanh ánh lửa và ché rượu cần, dân làng nối tay múa xoang rộn ràng giữa đại ngàn.',
+          note: 'Không gian thiêng: Âm thanh cồng chiêng sống trọn vẹn nhất khi vang lên bên ánh lửa trại và vòng tay cộng đồng.',
+          image: 'public/images/dot-lua-trai-hoi.jpg'
         }
       ]
     },
@@ -355,8 +367,14 @@ window.BOMBO_DATA = {
         'Kiến trúc nhà dài trệt sát mặt đất (không làm chân sàn cao) đặc trưng của đồng bào S\'tiêng vùng cao Sóc Bom Bo — nổi bật với mái tranh dốc dài gần chạm đất, vòm cửa tam giác chính giữa và hàng bếp lửa nối kết nhiều thế hệ.',
       location: 'Xã Bom Bo, Thành phố Đồng Nai',
       eraTag: 'Kiến trúc nhà trệt sát đất vùng cao',
-      heroImage: 'public/images/nha-dai-bom-bo.jpg',
-      heroCaption: 'Kiến trúc nhà dài truyền thống nền trệt sát mặt đất, mái tranh buông thấp của người S\'tiêng tại Khu bảo tồn Sóc Bom Bo.',
+      heroImage: 'public/images/nha-dai-chinh-dien.jpg',
+      heroCaption: 'Ảnh khảo sát chính diện nhà dài truyền thống nền trệt sát đất, mái tranh buông thấp và vòm cửa tam giác tại Khu bảo tồn Sóc Bom Bo.',
+      fieldVideo: {
+        src: 'public/videos/noi-that-nha-dai.mp4',
+        poster: 'public/images/poster-nha-dai.jpg',
+        title: 'Thước phim khảo sát: Khám phá bên trong nội thất nhà dài S\'tiêng',
+        caption: 'Ghi hình thực tế không gian sạp nan lồ ô, giàn gác bếp củi, ché rượu cần cổ và kết cấu mái nứa bên trong nhà dài Sóc Bom Bo.'
+      },
       specs: [
         { value: 'Nền đất trệt (Không chân)', label: 'Kết cấu đặc trưng vùng cao' },
         { value: 'Xã Bom Bo, TP. Đồng Nai', label: 'Địa điểm hiện nay' },
@@ -429,31 +447,31 @@ window.BOMBO_DATA = {
           title: 'Chọn thế đất đồi cao và đầm nền đất đỏ bazan',
           desc: 'Già làng cùng gia tộc chọn thế đất bằng phẳng trên gò đồi cao, gần nguồn nước suối và thoáng hướng nắng sớm. Mặt đất được phát quang, san phẳng và đầm kỹ nhiều lớp đất đỏ bazan để nền nhà khô chắc quanh năm mà không cần kê sàn cọc.',
           note: 'Tri thức bản địa: Nền đất đỏ đầm chặt vừa cách ẩm tự nhiên vừa giúp bước chân từ sân vào nhà liền mạch, gần gũi.',
-          image: 'public/images/soc-bom-bo-village.jpg'
+          image: 'public/images/mo-hinh-nha-dai-bao-tang.jpg'
         },
         {
           num: '02',
           label: 'BƯỚC 2',
-          title: 'Dựng khung cột gỗ rừng và buộc dây mây dẻo',
-          desc: 'Hệ cột cái, kèo và đòn tay được chọn từ gỗ rừng chịu lực tốt kết hợp tre lồ ô già. Theo lối mộc cổ truyền, các cấu kiện liên kết dẻo dai bằng ngàm khấc và dây mây rừng chẻ lạt buộc chặt thay cho đinh sắt.',
-          note: 'Kết cấu bền vững: Khung kèo chữ A mở rộng chân tạo dáng mái thoai thoải, phân tán lực gió đều xuống nền đất.',
-          image: 'public/images/nha-dai-bom-bo.jpg'
+          title: 'Dựng khung cột gỗ rừng và đan vách nứa mắt cáo',
+          desc: 'Hệ cột cái, kèo và đòn tay được chọn từ gỗ rừng chịu lực tốt kết hợp phên tre lồ ô đan mắt cáo khít khao. Theo lối mộc cổ truyền, các cấu kiện liên kết dẻo dai bằng ngàm khấc và dây mây rừng buộc chặt thay cho đinh sắt.',
+          note: 'Kết cấu bền vững: Vách nứa đan vừa chắn gió lùa vừa làm nơi treo cuộn dây mây, gùi và nông cụ đi rẫy.',
+          image: 'public/images/vach-nua-nha-dai.jpg'
         },
         {
           num: '03',
           label: 'BƯỚC 3',
-          title: 'Đan vách nứa thấp và lợp mái cỏ tranh buông sát đất',
-          desc: 'Hai đầu hồi và phần vách thấp quanh nhà được đan phên lồ ô đập dập theo hoa văn mắt cáo khít khao. Hàng ngàn tấm tranh bện dày được lợp gối lớp từ chân mái lên nóc, buông rủ gần sát mặt đất và tạo vòm cửa tam giác ngay chính giữa mặt tiền.',
+          title: 'Lợp mái cỏ tranh dày buông thấp gần sát mặt đất',
+          desc: 'Hàng ngàn tấm tranh bện dày được lợp gối lớp từ chân mái lên nóc, buông rủ gần sát mặt đất giúp chống gió lốc vùng cao, che mưa hắt và mở vòm cửa tam giác ngay chính giữa mặt tiền.',
           note: 'Dấu ấn nhận diện: Diềm cỏ tranh rủ dọc vòm cửa giữa và hai mái dài sát đất là nét kiến trúc không thể trộn lẫn của nhà dài S\'tiêng.',
-          image: 'public/images/gia-gao.jpg'
+          image: 'public/images/nha-dai-bom-bo.jpg'
         },
         {
           num: '04',
           label: 'BƯỚC 4',
-          title: 'Đặt bếp lửa gia tộc, gác lúa và bài trí sân tượng gỗ',
-          desc: 'Bên trong nhà dài bố trí lối đi xuyên suốt, mỗi hộ nhỏ quây quần bên một bếp lửa có giàn gác hong lúa rẫy và bánh men lá; dọc vách xếp trang trọng hàng ché cổ và chiêng đồng. Ngoài sân trước dựng tượng gỗ dân gian và cối chày đón hội.',
-          note: 'Linh hồn ngôi nhà: Ngọn lửa hồng trên nền đất nhà dài không bao giờ tắt, sưởi ấm tình thân cộng đồng qua bao mùa rẫy.',
-          image: 'public/images/ruou-can.jpg'
+          title: 'Bố trí sạp nan lồ ô, giàn bếp lửa gia tộc và hàng ché cổ',
+          desc: 'Bên trong nhà dài bố trí lối đi xuyên suốt trên nền đất nện mát rượi, dọc hai bên kê sạp ngủ bằng nan tre, giàn gác bếp hong lúa rẫy và đặt trang trọng những chiếc ché rượu cần cổ của đại gia đình.',
+          note: 'Linh hồn ngôi nhà: Ngọn lửa hồng trên nền đất nhà dài sưởi ấm tình thân nhiều thế hệ qua bao mùa rẫy.',
+          image: 'public/images/noi-that-nha-dai.jpg'
         }
       ]
     },
@@ -468,8 +486,14 @@ window.BOMBO_DATA = {
         'Nghệ thuật đan gùi thủ công (tiếng S\'tiêng gọi là "Tanh") từ cây lồ ô tươi 2 năm tuổi, dây mây rừng và màu nhuộm vỏ cây tự nhiên — được Bộ Văn hóa, Thể thao và Du lịch ghi danh Di sản văn hóa phi vật thể quốc gia.',
       location: 'Xã Bom Bo, Thành phố Đồng Nai',
       eraTag: 'Di sản văn hóa phi vật thể quốc gia',
-      heroImage: 'public/images/dan-gui.jpg',
-      heroCaption: 'Nghệ nhân đồng bào S\'tiêng tỉ mỉ đan gùi từ nan lồ ô tươi cùng thế hệ con cháu bên chiếc gùi hoa văn truyền thống.',
+      heroImage: 'public/images/dan-gui-nghe-nhan.jpg',
+      heroCaption: 'Ảnh khảo sát thực tế nghệ nhân S\'tiêng khoác áo thổ cẩm tỉ mỉ đan chiếc gùi từ nan lồ ô tươi.',
+      fieldVideo: {
+        src: 'public/videos/gui-va-day-may.mp4',
+        poster: 'public/images/poster-dan-gui.jpg',
+        title: 'Thước phim khảo sát: Dây mây rừng & chiếc gùi treo vách nứa nhà dài',
+        caption: 'Cận cảnh các cuộn dây mây phơi gác bếp, chiếc gùi đan lồ ô và dụng cụ đan lát truyền thống bảo quản trong nhà dài Sóc Bom Bo.'
+      },
       specs: [
         { value: 'Di sản cấp Quốc gia', label: 'Quyết định 479/QĐ-BVHTTDL' },
         { value: 'Lồ ô tươi 2 năm tuổi', label: 'Bí quyết nguyên liệu' },
@@ -542,31 +566,31 @@ window.BOMBO_DATA = {
           title: 'Vào rừng chọn lồ ô bánh tẻ 2 năm tuổi và dây mây',
           desc: 'Nghệ nhân mang dao xà gạc vào rừng tìm những cây lồ ô thẳng tắp, lóng dài, độ tuổi khoảng 2 năm (không quá non để khỏi giòn gãy, không quá già để giữ độ dẻo) cùng những sợi dây mây rừng dẻo bền.',
           note: 'Bí quyết riêng có: Lồ ô được cạo lớp phấn vỏ ngoài và chẻ chuốt nan đan ngay lúc còn tươi xanh để sợi nan mềm mượt nhất.',
-          image: 'public/images/hai-la-men.jpg'
+          image: 'public/images/gui-may-vach-nua.jpg'
         },
         {
           num: '02',
           label: 'BƯỚC 2',
-          title: 'Vót nan đều tay và nhuộm màu tự nhiên từ cây rừng',
-          desc: 'Từng ống lồ ô được chẻ nhỏ, dùng dao vót thật trơn nhẵn hai mặt để khi đeo không xước áo hay đau vai. Một phần nan được ngâm bùn non, lá rừng hoặc vỏ cây tạo sắc đen huyền và đỏ sẫm để điểm dải hoa văn.',
+          title: 'Vót nan đều tay và đan khung gùi hoa văn',
+          desc: 'Từng ống lồ ô được chẻ nhỏ, dùng dao vót thật trơn nhẵn hai mặt để khi đeo không xước áo hay đau vai. Nghệ nhân dựng hàng chục nan dọc xoè tròn rồi đan vòng lên miệng, điểm nan nhuộm đen – đỏ thành hoa văn.',
           note: 'Độ chính xác thủ công: Hàng trăm sợi nan dọc và nan ngang được vót đồng đều chỉ bằng cảm nhận tinh tế của đôi bàn tay.',
           image: 'public/images/dan-gui.jpg'
         },
         {
           num: '03',
           label: 'BƯỚC 3',
-          title: 'Đan mê đáy vuông, dựng nan dọc và cài hoa văn thân gùi',
-          desc: 'Người thợ bắt đầu đan phần đáy trước theo lối nong mốt, nong hai hoặc nong ba thật khít, gia cố khung đế 4 góc rồi bẻ gập các nan trụ dựng đứng xoè tròn để đan vòng lên miệng, khéo léo cài nan màu thành dải hoa văn kỷ hà.',
+          title: 'Tạo dáng đa dạng các dòng gùi Sah, Xá, Khiêu và nia đan',
+          desc: 'Tùy công năng lao động mà nghệ nhân S\'tiêng bẻ khung đáy vuông và tạo dáng từng loại gùi riêng: gùi Sah hoa văn đi hội, gùi lớn Xá chở lúa, gùi nhỏ Khiêu đeo bụng mùa tuốt lúa hay giỏ đan mắt thưa đựng củi.',
           note: 'Kỹ thuật cạp vành: Miệng gùi và đôi quai đeo được bện thắt nút mây rừng cực kỳ chắc chắn để chịu tải nặng đường xa.',
-          image: 'public/images/chung-nhan-dan-gui.jpg'
+          image: 'public/images/trung-bay-cac-loai-gui.jpg'
         },
         {
           num: '04',
           label: 'BƯỚC 4',
-          title: 'Hong khói gác bếp nhà dài chống mối mọt bền lâu',
-          desc: 'Chiếc gùi đan từ lồ ô tươi sau khi hoàn thiện được đặt lên giàn gác bếp củi trong nhà dài vài tuần. Hơi ấm và lớp bồ hóng mỏng từ khói bếp giúp sợi nan rút ẩm từ từ, không co ngót, ngả màu vàng hổ phách óng ả và không bao giờ bị mối mọt.',
+          title: 'Hong khói gác bếp và theo chân lên nương chở nông sản',
+          desc: 'Chiếc gùi đan từ lồ ô tươi sau khi hoàn thiện được hong khói bếp củi trong nhà dài vài tuần cho khô đều, ngả màu vàng bóng chống mối mọt — rồi bền bỉ theo chân đồng bào lên rẫy gùi lúa, bắp và hoa trái đại ngàn.',
           note: 'Vòng đời gắn bó: Một chiếc gùi hong khói bếp kỹ có thể bền bỉ theo chân chủ nhân qua hàng chục mùa lúa rẫy.',
-          image: 'public/images/nha-dai-bom-bo.jpg'
+          image: 'public/images/gui-dung-nong-san.jpg'
         }
       ]
     },
@@ -581,8 +605,14 @@ window.BOMBO_DATA = {
         'Nghệ thuật dệt thổ cẩm thủ công bằng khung cửi buộc lưng của phụ nữ S\'tiêng từ sợi bông nhuộm lá, vỏ cây rừng với bảng màu chàm đen – đỏ – xanh lục – trắng — được ghi danh Di sản văn hóa phi vật thể quốc gia (Quyết định 375/QĐ-BVHTTDL).',
       location: 'Xã Bom Bo, Thành phố Đồng Nai',
       eraTag: 'Quyết định 375/QĐ-BVHTTDL (2024)',
-      heroImage: 'public/images/det-tho-cam.jpg',
-      heroCaption: 'Nghệ nhân nữ S\'tiêng thao tác khung cửi buộc lưng dệt tấm thổ cẩm truyền thống bên giàn váy áo dệt tay.',
+      heroImage: 'public/images/khung-cui-lung-toan-canh.jpg',
+      heroCaption: 'Ảnh khảo sát thực tế nghệ nhân nữ S\'tiêng vận hành khung cửi lưng đạp chân dệt tấm thổ cẩm truyền thống.',
+      fieldVideo: {
+        src: 'public/videos/san-pham-tho-cam.mp4',
+        poster: 'public/images/poster-tho-cam.jpg',
+        title: 'Thước phim khảo sát: Sắc màu sản phẩm thổ cẩm S\'tiêng hoàn thiện',
+        caption: 'Ghi hình trực tiếp các sản phẩm túi, khăn và dải thổ cẩm dệt tay rực rỡ sắc màu tại ngày hội văn hóa Sóc Bom Bo.'
+      },
       specs: [
         { value: 'Di sản cấp Quốc gia', label: 'Quyết định 375/QĐ-BVHTTDL' },
         { value: 'Khung cửi lưng truyền thống', label: 'Kỹ thuật giữ căng bằng chân' },
@@ -654,16 +684,16 @@ window.BOMBO_DATA = {
           label: 'BƯỚC 1',
           title: 'Chuẩn bị sợi bông và nhuộm màu lá rừng, vỏ cây',
           desc: 'Sợi bông sau khi se mảnh được ngâm nấu cùng các loại lá, rễ và vỏ cây rừng để tạo màu tự nhiên: sắc đen huyền từ lá chàm và bùn, đỏ thắm từ vỏ cây, xanh lục và vàng tươi từ thảo mộc bản địa.',
-          note: 'Màu sắc nguyên bản: Sợi nhuộm tự nhiên càng giặt phơi nhiều càng dịu đằm, không phai nhòa và mang mùi hương gỗ rừng thoang thoảng.',
-          image: 'public/images/hoa-van-tho-cam.jpg'
+          note: 'Màu sắc nguyên bản: Sợi bông xe bằng guồng quay tay nhuộm lá rừng càng dùng càng dịu đằm và bền màu.',
+          image: 'public/images/guong-quay-soi-bong.jpg'
         },
         {
           num: '02',
           label: 'BƯỚC 2',
           title: 'Giăng sợi dọc lên khung cửi lưng và giữ căng bằng chân',
-          desc: 'Nghệ nhân sắp xếp hàng trăm sợi chỉ dọc theo đúng trình tự bảng màu nền và đường biên, luồn qua trục gỗ đầu và trục cuốn ngực. Khi ngồi dệt, đai lưng giữ một đầu khung còn hai bàn chân đạp chắc trục kia để điều tiết độ căng.',
+          desc: 'Nghệ nhân sắp xếp hàng trăm sợi chỉ dọc theo đúng trình tự bảng màu nền và đường biên, luồn qua trục gỗ đầu và trục cuốn ngực. Khi ngồi dệt trên chiếu, đai lưng giữ một đầu khung còn hai bàn chân đạp chắc trục kia để điều tiết độ căng.',
           note: 'Kỹ thuật phối hợp: Chỉ cần ngả nhẹ lưng hoặc duỗi bàn chân là toàn bộ giàn sợi căng đều theo ý muốn.',
-          image: 'public/images/det-tho-cam.jpg'
+          image: 'public/images/nghe-nhan-det-chieu.jpg'
         },
         {
           num: '03',
@@ -694,7 +724,7 @@ window.BOMBO_DATA = {
       title: 'Đêm đuốc lồ ô năm 1965 và bản anh hùng ca Tiếng chày trên Sóc Bom Bo',
       excerpt:
         'Câu chuyện có thật về ba ngày đêm không ngủ của đồng bào S\'tiêng giã gạo nuôi quân trong chiến dịch Phước Long – Đồng Xoài.',
-      image: 'public/images/gia-gao.jpg',
+      image: 'public/images/dem-duoc-lo-o.jpg',
       quote:
         '“Đuốc lồ ô bập bùng lên ánh lửa, sóc Bom Bo rộn rã tiếng chày khuya...” — Ký ức hào hùng không bao giờ phai.',
       content: [
@@ -711,7 +741,7 @@ window.BOMBO_DATA = {
       title: 'Vào rừng tìm vỏ cây Tôm cray năng: Bí quyết ủ nên ché rượu cần Đ\'rắp S\'lung',
       excerpt:
         'Không dùng phụ gia công nghiệp, hương vị đắng dịu – ngọt sâu của rượu cần S\'tiêng bắt đầu từ những chuyến vào rừng hái vỏ cây và lá thuốc bản địa.',
-      image: 'public/images/gia-men-la.jpg',
+      image: 'public/images/cong-che-ruou-can.jpg',
       quote:
         'Làm men rượu cần cũng như giữ lửa bếp nhà dài — vội vàng một bước là mất đi hương rừng nguyên sơ.',
       content: [
@@ -725,10 +755,10 @@ window.BOMBO_DATA = {
       tag: 'Âm nhạc di sản',
       category: 'cong-chieng',
       date: 'Không gian Cồng chiêng',
-      title: 'Giải mã thang âm bộ 6 chiêng bằng: Khi sáu bàn tay dệt nên tiếng đại ngàn',
+      title: 'Giải mã thang âm bộ 6 chiêng bằng & dàn đàn đá cổ Sóc Bom Bo',
       excerpt:
-        'Vì sao người S\'tiêng trân quý bộ 6 chiêng không núm và làm thế nào kỹ thuật hãm âm bằng lòng bàn tay tạo ra sức mê hoặc kỳ lạ?',
-      image: 'public/images/cong-chieng.jpg',
+        'Vì sao người S\'tiêng trân quý bộ 6 chiêng không núm cùng dàn đàn đá cổ và làm thế nào kỹ thuật hãm âm bằng lòng bàn tay tạo ra sức mê hoặc kỳ lạ?',
+      image: 'public/images/dan-da-soc-bom-bo.jpg',
       quote:
         'Mỗi chiếc chiêng chỉ mang một nốt nhạc, nhưng khi sáu người đứng thành vòng tròn, cả cánh rừng như cất tiếng hát.',
       content: [
@@ -745,7 +775,7 @@ window.BOMBO_DATA = {
       title: 'Vì sao nhà dài người S\'tiêng vùng cao Sóc Bom Bo nằm sát mặt đất, không có chân sàn?',
       excerpt:
         'Khám phá nét độc đáo của kiến trúc nhà dài trệt mái tranh buông sát đất — sự thích ứng tinh tế của người S\'tiêng Bù Lơ với vùng đồi cao đất đỏ bazan.',
-      image: 'public/images/nha-dai-bom-bo.jpg',
+      image: 'public/images/sung-trau-mai-nha.jpg',
       quote:
         '“Mái tranh buông thấp ôm lấy nền đất đỏ, che gió lạnh đại ngàn và giữ trọn hơi ấm bếp lửa đại gia đình.”',
       content: [
@@ -759,10 +789,10 @@ window.BOMBO_DATA = {
       tag: 'Kỹ nghệ thủ công',
       category: 'gia-gao',
       date: 'Nghề truyền thống S\'tiêng',
-      title: 'Từ chiếc cối gỗ nguyên khối đến nia tre sẩy gạo trong đời sống S\'tiêng',
+      title: 'Từ chiếc cối gỗ nguyên khối đến Bằng Di sản quốc gia Kỹ thuật giã gạo chày tay',
       excerpt:
-        'Mỗi dụng cụ giã gạo đều được chế tác tỉ mỉ từ gỗ rừng và tre lồ ô để tạo nên nhịp "cắc cùm cum" vang giòn và giữ nguyên hương vị hạt lúa rẫy.',
-      image: 'public/images/nia-say-gao.jpg',
+        'Mỗi dụng cụ giã gạo đều được chế tác tỉ mỉ từ gỗ rừng và tre lồ ô — tinh hoa lao động S\'tiêng nay đã được ghi danh Di sản văn hóa phi vật thể quốc gia.',
+      image: 'public/images/chung-nhan-gia-gao.jpg',
       quote:
         'Chiếc cối tốt không chỉ bền gỗ mà còn phải "biết hát" — phát ra tiếng vang ấm mỗi khi chày chạm đáy.',
       content: [
@@ -775,10 +805,10 @@ window.BOMBO_DATA = {
       tag: 'Bảo tồn số',
       category: 'cong-chieng',
       date: 'Góc nhìn hôm nay',
-      title: 'Chạm gần hơn vào di sản Sóc Bom Bo bằng mô hình 3D và trải nghiệm âm thanh số',
+      title: 'Chạm gần hơn vào Khu bảo tồn Sóc Bom Bo bằng tư liệu thực tế và mô hình 3D số',
       excerpt:
-        'Khi tư liệu thực tế kết hợp cùng công nghệ kể chuyện trực quan, văn hóa S\'tiêng có thêm cánh cửa mới đến gần hơn với học sinh, sinh viên và bạn bè khắp nơi.',
-      image: 'public/images/bo-chieng-can-canh.jpg',
+        'Khi hình ảnh khảo sát thực tế tại Sóc Bom Bo kết hợp cùng công nghệ kể chuyện trực quan, văn hóa S\'tiêng có thêm cánh cửa mới đến gần hơn với cộng đồng.',
+      image: 'public/images/cong-khu-bao-ton.jpg',
       quote:
         'Số hóa không thay thế trải nghiệm trực tiếp tại buôn sóc, mà đánh thức tình yêu để mọi người tìm về với cội nguồn Sóc Bom Bo.',
       content: [
@@ -794,7 +824,7 @@ window.BOMBO_DATA = {
       title: 'Độc đáo kỹ thuật đan gùi bằng lồ ô tươi của đồng bào S\'tiêng vùng Sóc Bom Bo',
       excerpt:
         'Vì sao người S\'tiêng không phơi khô tre nứa trước khi đan mà chuốt nan lồ ô tươi đan ngay, rồi mới hong khói bếp nhà dài để chiếc gùi bền hàng chục năm?',
-      image: 'public/images/dan-gui.jpg',
+      image: 'public/images/chung-nhan-dan-gui.jpg',
       quote:
         '“Lồ ô hai năm tuổi còn ngậm sương rừng thì sợi nan mới biết nghe lời đôi bàn tay người thợ.”',
       content: [
@@ -811,7 +841,7 @@ window.BOMBO_DATA = {
       title: 'Nghệ thuật dệt thổ cẩm bằng khung cửi lưng của phụ nữ S\'tiêng Sóc Bom Bo',
       excerpt:
         'Không cần khung gỗ cồng kềnh, chiếc khung cửi buộc lưng linh hoạt cùng kỹ thuật gảy hoa văn bằng que tre đã làm nên Di sản văn hóa phi vật thể quốc gia.',
-      image: 'public/images/det-tho-cam.jpg',
+      image: 'public/images/chung-nhan-det-tho-cam.jpg',
       quote:
         '“Tấm lưng giữ nhịp căng, đôi chân nâng giàn sợi, còn đôi tay kể chuyện núi rừng bằng từng hàng hoa văn thổ cẩm.”',
       content: [
@@ -819,6 +849,63 @@ window.BOMBO_DATA = {
         'Trong suốt buổi dệt, lực kéo của lưng và đôi bàn chân trần giúp mặt sợi luôn căng phẳng, để đôi tay tự do nhấc từng sợi màu với que tre và gõ nhịp thanh đập gỗ đều đặn. Mỗi tấm vải hoàn thiện mất hàng tuần đến hàng tháng trời kiên nhẫn.',
         'Được công nhận là Di sản văn hóa phi vật thể quốc gia theo Quyết định 375/QĐ-BVHTTDL ngày 21/02/2024, nghề dệt thổ cẩm S\'tiêng ngày nay tiếp tục rực rỡ trong trang phục lễ hội và các sản phẩm văn hóa tại Sóc Bom Bo.'
       ]
+    }
+  ],
+
+  fieldVideos: [
+    {
+      id: 'vid-cong-chieng',
+      category: 'cong-chieng',
+      tag: 'Cồng chiêng S\'tiêng',
+      title: 'Đội nghệ nhân S\'tiêng diễn tấu bộ chiêng bằng vòng tròn',
+      caption: 'Ghi hình thực tế đội nghệ nhân khoác thổ cẩm trình diễn thanh âm cồng chiêng tại sân hội Sóc Bom Bo.',
+      src: 'public/videos/cong-chieng-thuc-te.mp4',
+      poster: 'public/images/poster-cong-chieng.jpg'
+    },
+    {
+      id: 'vid-nha-dai',
+      category: 'nha-dai',
+      tag: 'Nhà dài S\'tiêng',
+      title: 'Khám phá không gian nội thất bên trong nhà dài trệt',
+      caption: 'Sạp ngủ nan tre, giàn gác bếp củi, ché rượu cần cổ và kết cấu vách nứa mắt cáo trên nền đất nện Sóc Bom Bo.',
+      src: 'public/videos/noi-that-nha-dai.mp4',
+      poster: 'public/images/poster-nha-dai.jpg'
+    },
+    {
+      id: 'vid-coi-gia-gao',
+      category: 'gia-gao',
+      tag: 'Giã gạo chày tay',
+      title: 'Cận cảnh chiếc cối giã gạo dài nguyên khối nhiều hộc',
+      caption: 'Hiện vật chiếc cối gỗ dài nguyên khối cùng dàn chày tay truyền thống trưng bày tại Khu bảo tồn Sóc Bom Bo.',
+      src: 'public/videos/coi-gia-gao-dai.mp4',
+      poster: 'public/images/poster-coi-gia-gao.jpg'
+    },
+    {
+      id: 'vid-trai-nghiem-gia-gao',
+      category: 'gia-gao',
+      tag: 'Giã gạo chày tay',
+      title: 'Trải nghiệm giã gạo chày đôi ngoài sân Sóc Bom Bo',
+      caption: 'Không khí vui tươi khi du khách và người dân cùng thử cầm chày tay giã lúa theo nhịp truyền thống.',
+      src: 'public/videos/trai-nghiem-gia-gao.mp4',
+      poster: 'public/images/poster-trai-nghiem-gia-gao.jpg'
+    },
+    {
+      id: 'vid-dan-gui',
+      category: 'dan-gui',
+      tag: 'Nghề đan gùi',
+      title: 'Dây mây rừng, chiếc gùi đan và phên nứa trong nhà dài',
+      caption: 'Cận cảnh cuộn dây mây gác bếp, chiếc gùi nan lồ ô và dụng cụ đan lát mộc mạc của đồng bào S\'tiêng.',
+      src: 'public/videos/gui-va-day-may.mp4',
+      poster: 'public/images/poster-dan-gui.jpg'
+    },
+    {
+      id: 'vid-tho-cam',
+      category: 'det-tho-cam',
+      tag: 'Dệt thổ cẩm',
+      title: 'Sắc màu thổ cẩm S\'tiêng dệt tay tại ngày hội di sản',
+      caption: 'Những chiếc túi, dải khăn và họa tiết kỷ hà thổ cẩm rực rỡ được hoàn thiện từ khung cửi buộc lưng.',
+      src: 'public/videos/san-pham-tho-cam.mp4',
+      poster: 'public/images/poster-tho-cam.jpg'
     }
   ],
 
