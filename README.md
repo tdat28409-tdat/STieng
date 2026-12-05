@@ -6,7 +6,7 @@ Trang web tĩnh (Static SPA) giới thiệu di sản văn hóa dân tộc S'tiê
 
 - `index.html` — Entry point của ứng dụng
 - `css/styles.css` — Giao diện & responsive styles
-- `js/app.js`, `js/data.js`, `js/diorama-3d.js`, `js/audio-engine.js` — Logic SPA, dữ liệu di sản, mô hình 3D và âm thanh
+- `js/app.js`, `js/data.js`, `js/diorama-3d.js`, `js/village-rpg-3d.js`, `js/audio-engine.js` — Logic SPA, dữ liệu di sản, mô hình tiểu cảnh 3D, game nhập vai buôn sóc 3D (`#nhap-vai`) và âm thanh truyền thống
 - `js/vendor/three.min.js` — Thư viện Three.js
 - `public/images/` — Hình ảnh tư liệu
 - `render.yaml` — Cấu hình Render Blueprint (Static Site)

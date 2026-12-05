@@ -10,6 +10,7 @@
      #villages/nha-dai        (Nhà dài S'tiêng — ground-level, no stilts 3D diorama)
      #villages/dan-gui        (Nghề đan gùi S'tiêng — fresh lồ ô basketry 3D diorama)
      #villages/det-tho-cam    (Nghề dệt thổ cẩm S'tiêng — backstrap loom 3D diorama)
+     #nhap-vai                (Sóc Bom Bo — Nhịp Làng 3D: real-time 3D cultural RPG)
      #gioi-thieu              (Về chúng tôi — crimson hero + 5-strip + 5 core values)
      #bai-viet                (Tư liệu văn hóa — filterable stories + modal)
    Zero commerce, zero login, purely non-commercial cultural showcase.
@@ -30,6 +31,7 @@
 
   let activeDiorama = null;
   let modalDiorama = null;
+  let activeRPG = null;
   let activeStoryCat = 'all';
   let revealObserver = null;
 
@@ -63,6 +65,10 @@
     if (activeDiorama) {
       activeDiorama.destroy();
       activeDiorama = null;
+    }
+    if (activeRPG) {
+      activeRPG.destroy();
+      activeRPG = null;
     }
     if (AUDIO) AUDIO.stopAllSequences();
     if (revealObserver) {
@@ -145,7 +151,7 @@
               </div>
               <div class="hero-v1-actions">
                 <a href="#villages" class="btn-pill-crimson">Khám phá ngay →</a>
-                <a href="#gioi-thieu" class="btn-pill-outline-crimson">Về Sóc Bom Bo</a>
+                <a href="#nhap-vai" class="btn-pill-outline-crimson">🎮 Nhập vai Làng 3D</a>
               </div>
             </div>
           </div>
@@ -307,6 +313,30 @@
               <button type="button" class="diorama-btn-ar" id="btnHomeExpand3D" title="Phóng to tiểu cảnh 3D">
                 <span>⛶</span> <span>Phóng to 3D</span>
               </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- INTERACTIVE 3D VILLAGE ROLE-PLAYING GAME BANNER (#nhap-vai) -->
+        <section class="home-rpg-sec">
+          <div class="container">
+            <div class="home-rpg-card reveal">
+              <div>
+                <h2 class="display-heading-coral">Sóc Bom Bo — Nhịp Làng 3D</h2>
+                <p class="home-rpg-desc">
+                  Hóa thân thành cư dân S'tiêng dạo bước tự do trong không gian buôn sóc 3D thời gian thực: gặp gỡ 6 nghệ nhân, tự tay đầm nền dựng nhà dài trệt sát đất, dệt khung cửi buộc lưng, giã gạo nhịp chày đôi, ủ rượu cần men lá rừng, chuốt nan đan gùi lồ ô tươi và hòa tấu bộ 6 chiêng bằng.
+                </p>
+                <div class="home-rpg-badges">
+                  <span>🏃 Đi bộ 3D &amp; Xoay góc nhìn 360°</span>
+                  <span>🔥 6 nhiệm vụ nghề truyền thống</span>
+                  <span>📖 Mở khóa Sổ tay &amp; Cấp bậc tay nghề</span>
+                </div>
+                <a href="#nhap-vai" class="btn-pill-crimson">Bước vào làng 3D ngay →</a>
+              </div>
+              <a href="#nhap-vai" class="home-rpg-visual" aria-label="Bước vào game Sóc Bom Bo — Nhịp Làng 3D">
+                <img src="public/images/soc-bom-bo-village.jpg" alt="Không gian buôn sóc S'tiêng Sóc Bom Bo" />
+                <div class="home-rpg-visual-caption">◈ Trải nghiệm Nhập vai 3D trực tiếp trên trình duyệt · Nhấn để bắt đầu</div>
+              </a>
             </div>
           </div>
         </section>
@@ -1325,6 +1355,12 @@
     }
   });
 
+  function renderVillageRPG() {
+    if (window.BomboVillageRPG) {
+      activeRPG = new window.BomboVillageRPG(appMain);
+    }
+  }
+
   // =========================================================================
   // ROUTER (supports both new 1:1 #villages/* and legacy #di-san/* hashes)
   // =========================================================================
@@ -1342,6 +1378,9 @@
     } else if (head === 'villages' || head === 'di-san') {
       updateNavState('villages');
       renderVillages();
+    } else if (head === 'nhap-vai' || head === 'game') {
+      updateNavState('nhap-vai');
+      renderVillageRPG();
     } else if (head === 'gioi-thieu' || head === 've-bom-bo') {
       updateNavState('gioi-thieu');
       renderAbout();
