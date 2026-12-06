@@ -130,6 +130,7 @@
     const nhaDai = DATA.heritages['nha-dai'];
     const danGui = DATA.heritages['dan-gui'];
     const detThoCam = DATA.heritages['det-tho-cam'];
+    const pat = DATA.patrioticHighlight;
     const featuredStories = DATA.stories.slice(0, 3);
 
     appMain.innerHTML = `
@@ -144,9 +145,9 @@
             <div class="container hero-editorial-grid">
               <div>
                 <div class="hero-v1-meta">📍 Thôn Bom Bo · Xã Bom Bo · Thành phố Đồng Nai</div>
-                <h1 class="hero-v1-headline">Tinh hoa S'tiêng Bom Bo, trải nghiệm văn hóa số.</h1>
+                <h1 class="hero-v1-headline">Tinh hoa S'tiêng Bom Bo, âm vang lòng yêu nước.</h1>
                 <p class="hero-v1-lead">
-                  Không gian giới thiệu sáu di sản đặc sắc của đồng bào dân tộc S'tiêng qua ảnh tư liệu thật, mô hình tiểu cảnh 3D tương tác (dệt thổ cẩm, đan gùi, nhà dài trệt sát đất, giã gạo, rượu cần, cồng chiêng) và phòng âm thanh truyền thống.
+                  Không gian lưu giữ truyền thống yêu nước hào hùng từ phong trào giã gạo nuôi quân năm 1965 cùng sáu di sản văn hóa đặc sắc của đồng bào S'tiêng qua tư liệu thực tế, mô hình 3D tương tác, game nhập vai 3D và âm thanh đại ngàn.
                 </p>
               </div>
               <div class="hero-v1-actions">
@@ -170,6 +171,7 @@
                 <img src="${giaGao.heroImage}" alt="${giaGao.name}" />
                 <div class="mosaic-tile-label">
                   GIÃ GẠO CHÀY TAY
+                  <span class="mosaic-tile-sub">Di sản quốc gia · Giã gạo nuôi quân</span>
                   <div class="mosaic-tile-rule"></div>
                 </div>
               </a>
@@ -220,28 +222,81 @@
           </div>
         </section>
 
+        <!-- SPOTLIGHT SECTION: VĂN HÓA GIÃ GẠO NUÔI QUÂN & LÒNG YÊU NƯỚC SÓC BOM BO -->
+        <section class="patriotic-bombo-sec">
+          <div class="container">
+            <div class="showcase-header reveal">
+              <h2 class="display-heading-coral">${pat.title}</h2>
+              <div class="tiny-rule"></div>
+            </div>
+
+            <div class="patriotic-grid">
+              <div class="patriotic-narrative reveal">
+                <blockquote class="patriotic-quote">${pat.quote}</blockquote>
+                <p class="patriotic-lead">${pat.lead}</p>
+                ${pat.paragraphs.map((p) => `<p class="patriotic-para">${p}</p>`).join('')}
+
+                <div class="patriotic-stats-row">
+                  ${pat.stats
+                    .map(
+                      (st) => `
+                    <div class="patriotic-stat-box">
+                      <strong>${st.num}</strong>
+                      <span>${st.label}</span>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+
+                <div class="patriotic-actions">
+                  <a href="#villages/gia-gao" class="btn-pill-crimson">Đọc trang sử &amp; Nghe nhịp chày →</a>
+                  <a href="#nhap-vai/gia-gao" class="btn-pill-outline-crimson">🎮 Nhập vai Giã gạo nuôi quân 3D</a>
+                </div>
+              </div>
+
+              <div class="patriotic-side reveal">
+                <figure class="patriotic-scene-card">
+                  <img src="${pat.sceneImage}" alt="Đồng bào S'tiêng trên cánh đồng lúa Sóc Bom Bo" loading="lazy" />
+                  <figcaption>${pat.sceneCaption}</figcaption>
+                </figure>
+
+                <article class="patriotic-witness-card">
+                  <img src="${pat.witnessImage}" alt="${pat.witnessName}" class="patriotic-witness-avatar" loading="lazy" />
+                  <div class="patriotic-witness-info">
+                    <span class="patriotic-witness-tag">★ NHÂN CHỨNG LỊCH SỬ SÓC BOM BO</span>
+                    <h3>${pat.witnessName}</h3>
+                    <div class="patriotic-witness-role">${pat.witnessRole}</div>
+                    <p>${pat.witnessDesc}</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- 1:1 SECTION 3: 3 EDITORIAL VALUE CARDS + BURGUNDY CTA (Exact t_07.0!) -->
         <section class="pillars-info-sec">
           <div class="container">
             <div class="pillars-3-grid">
               <article class="pillar-flat-card reveal">
-                <h3>Di sản mang câu chuyện</h3>
+                <h3>Âm vang lòng yêu nước</h3>
                 <p>
-                  Mỗi nét văn hóa tại Sóc Bom Bo không chỉ là ký ức quá khứ — đó là câu chuyện sống động về bàn tay lao động, lòng hiếu khách và tinh thần đoàn kết truyền đời của đồng bào S'tiêng.
+                  Từ kỳ tích 3 ngày đêm giã 5 tấn gạo nuôi quân năm 1965 dưới ánh đuốc lồ ô đến danh hiệu Di sản văn hóa phi vật thể quốc gia (27/06/2025) — nhịp chày Bom Bo mãi là biểu tượng sáng ngời của tình quân dân và ý chí bám đất giữ làng.
                 </p>
               </article>
 
               <article class="pillar-flat-card reveal">
-                <h3>Quy trình truyền thống thật</h3>
+                <h3>Kho tàng tri thức bản địa</h3>
                 <p>
-                  Từ cối gỗ chày tay giã lúa rẫy, vỏ cây rừng Tôm cray năng ủ rượu cần đến kỹ thuật hãm âm bộ 6 chiêng bằng — chúng tôi ghi lại và tái hiện từng công đoạn qua ảnh thật và mô hình 3D tương tác.
+                  Từ khung cửi lưng dệt chăn Niêng Tâk, váy K'Nát, nghề đan gùi "Tanh" lồ ô tươi, nhà dài trệt không chân sàn đến men vỏ cây Tôm cray năng ủ rượu cần Đ'rắp S'lung và dàn cồng gong – chiêng ching Bù Lơ.
                 </p>
               </article>
 
               <article class="pillar-flat-card reveal">
-                <h3>Khám phá văn hóa S'tiêng</h3>
+                <h3>Trải nghiệm di sản sống 3D</h3>
                 <p>
-                  Đi sâu vào lịch sử, con người và không gian lễ hội của Sóc Bom Bo tại xã Bom Bo, Thành phố Đồng Nai. Mỗi trang di sản là một hành trình từ nguồn gốc, quy trình đến trải nghiệm âm thanh sống động.
+                  Kết hợp tư liệu khảo sát thực tế tại xã Bom Bo (Thành phố Đồng Nai), mô hình 3D xoay 360°, phòng âm thanh truyền thống và game nhập vai 3D để thế hệ trẻ trực tiếp thực hành, thấu hiểu và tiếp nối hồn cốt cha ông.
                 </p>
               </article>
             </div>
@@ -655,6 +710,40 @@
               </div>
             </div>
 
+            ${
+              item.id === 'gia-gao' && DATA.patrioticHighlight
+                ? `
+              <div class="detail-patriotic-box reveal">
+                <div class="detail-patriotic-main">
+                  <h3>Bản Hùng Ca Giã Gạo Nuôi Quân &amp; Lòng Yêu Nước Thủy Chung</h3>
+                  <p>${DATA.patrioticHighlight.quote}</p>
+                  <div class="patriotic-stats-row">
+                    ${DATA.patrioticHighlight.stats
+                      .map(
+                        (s) => `
+                      <div class="patriotic-stat-box">
+                        <strong>${s.num}</strong>
+                        <span>${s.label}</span>
+                      </div>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                </div>
+                <div class="patriotic-witness-card">
+                  <img src="${DATA.patrioticHighlight.witnessImage}" alt="${DATA.patrioticHighlight.witnessName}" class="patriotic-witness-avatar" loading="lazy" />
+                  <div class="patriotic-witness-info">
+                    <span class="patriotic-witness-tag">★ NHÂN CHỨNG LỊCH SỬ</span>
+                    <h3>${DATA.patrioticHighlight.witnessName}</h3>
+                    <div class="patriotic-witness-role">${DATA.patrioticHighlight.witnessRole}</div>
+                    <p>${DATA.patrioticHighlight.witnessDesc}</p>
+                  </div>
+                </div>
+              </div>
+            `
+                : ''
+            }
+
             <!-- Interactive Web Audio / Ritual Lab -->
             <div id="soundLabAnchor" class="sound-lab-box reveal">
               ${renderSoundLab(item)}
@@ -1031,10 +1120,10 @@
       });
     } else if (item.soundLab.type === 'weaving') {
       const weaveTexts = [
-        'Người phụ nữ S\'tiêng buộc một đầu khung cửi vào eo lưng, đầu kia tì căng bằng đôi bàn chân trần — giúp chủ động điều chỉnh sức căng từng hàng sợi dọc mà không cần đến khung gỗ cố định cồng kềnh.',
-        'Bảng màu truyền thống lấy hoàn toàn từ thảo mộc núi rừng: lá chàm và bùn non tạo màu đen sâu, vỏ cây rừng cho sắc đỏ ấm, cùng các loại lá, củ tạo màu xanh lục và vàng tươi bền chắc.',
-        'Không cần phác thảo trước trên giấy, nghệ nhân dùng que tre nhấc từng nhóm sợi dọc để dệt nổi họa tiết hình thoi, đường zích-zắc, sóng nước, cây lá và biểu tượng núi rừng đầy sinh động.',
-        'Những tấm thổ cẩm dệt tay trở thành váy quấn dài, áo chui đầu, khố và khăn choàng tua rua đỏ – đen trong lễ hội Mừng Lúa Mới, cưới hỏi và đội diễn tấu cồng chiêng Sóc Bom Bo.'
+        'Người phụ nữ S\'tiêng phối hợp nhịp nhàng cả cơ thể trên khung dệt tre gỗ: chân đạp giữ căng sợi dọc, lưng tựa đai khung, đôi tay thoăn thoắt luồn thoi và dập thanh gỗ phẳng.',
+        'Bảng màu truyền thống khai thác từ lá, rễ và vỏ cây rừng bản địa — kết tinh tri thức quan sát thiên nhiên truyền từ bà, mẹ cho các thiếu nữ tuổi 13–15.',
+        'Hoa văn trên mặt vải là một "trang sách bằng sợi": từ hình khối kỷ hà, hình người, chim thú đến cây cỏ, bông lúa và hạt gạo gợi nhịp sống nương rẫy đại ngàn.',
+        'Từ khung dệt ra đời váy truyền thống (K\'Nát), khố (T\'Roanh), áo, khăn, túi và đặc biệt là tấm chăn gia truyền Niêng Tâk thiêng liêng gắn với hôn nhân và vòng đời người phụ nữ (Di sản quốc gia 375/QĐ-BVHTTDL ngày 21/02/2024).'
       ];
       const panel = document.getElementById('weaveDetailPanel');
       const btns = document.querySelectorAll('[data-weave]');
@@ -1104,12 +1193,12 @@
               <img src="public/images/di-tich-soc-bom-bo.jpg" alt="Di tích lịch sử quốc gia Sóc Bom Bo" />
             </div>
             <div class="about-mission-body">
-              <h2 class="display-heading-coral">Gìn Giữ Hồn Xưa Trong Nhịp Sống Mới</h2>
+              <h2 class="display-heading-coral">Gìn Giữ Hồn Xưa &amp; Mạch Nguồn Yêu Nước</h2>
               <p>
-                Sóc Bom Bo không chỉ nổi tiếng qua khúc ca lịch sử "Tiếng chày trên Sóc Bom Bo" mà còn là nơi lưu giữ những giá trị văn hóa bản địa quý báu: nghề dệt thổ cẩm khung cửi lưng, nghề đan gùi lồ ô tươi, kiến trúc nhà dài nền đất trệt không chân sàn, nghề giã gạo chày tay, nghệ thuật ủ rượu cần men lá Đ'rắp S'lung và không gian diễn tấu bộ 6 chiêng bằng.
+                Sóc Bom Bo đi vào lịch sử dân tộc với phong trào giã gạo nuôi quân rực ánh đuốc lồ ô năm 1965 — nơi đồng bào S'tiêng chỉ trong 3 ngày đêm đã giã 5 tấn gạo, cao điểm bảo đảm 6 tấn gạo mỗi tuần tiếp tế bộ đội, kiên cường bám đất giữ làng và truyền cảm hứng cho ca khúc bất hủ “Tiếng chày trên Sóc Bom Bo” (1966) trước khi được ghi danh Di sản văn hóa phi vật thể quốc gia ngày 27/06/2025.
               </p>
               <p>
-                Trang web tái hiện các di sản này theo phong cách kể chuyện trực quan, gần gũi và hấp dẫn với nhịp sống đương đại — hoàn toàn chỉ phục vụ mục đích giới thiệu, học tập và lan tỏa văn hóa.
+                Song hành cùng truyền thống yêu nước ấy là kho tàng di sản văn hóa bản địa đặc sắc: nghề dệt thổ cẩm khung cửi lưng (váy K'Nát, khố T'Roanh, chăn Niêng Tâk), nghề đan gùi “Tanh” lồ ô tươi, kiến trúc nhà dài trệt sát đất không chân sàn, rượu cần Đ'rắp S'lung men vỏ cây Tôm cray năng và không gian hòa tấu cồng gong – chiêng ching. Trang web số hóa toàn bộ di sản theo hướng phi thương mại nhằm trao truyền niềm tự hào cho thế hệ trẻ hôm nay.
               </p>
             </div>
           </div>
@@ -1187,17 +1276,20 @@
   function renderArticles() {
     const cats = [
       { id: 'all', label: 'Tất cả tư liệu' },
+      { id: 'yeu-nuoc', label: 'Văn hóa Yêu nước' },
+      { id: 'gia-gao', label: 'Giã gạo chày tay' },
       { id: 'det-tho-cam', label: 'Dệt thổ cẩm S\'tiêng' },
       { id: 'dan-gui', label: 'Đan gùi S\'tiêng' },
       { id: 'nha-dai', label: 'Nhà dài S\'tiêng' },
-      { id: 'gia-gao', label: 'Giã gạo chày tay' },
       { id: 'ruou-can', label: 'Rượu cần Bom Bo' },
       { id: 'cong-chieng', label: 'Cồng chiêng S\'tiêng' }
     ];
     const list =
       activeStoryCat === 'all'
         ? DATA.stories
-        : DATA.stories.filter((s) => s.category === activeStoryCat || s.category === 'all');
+        : DATA.stories.filter(
+            (s) => s.category === activeStoryCat || s.extraCat === activeStoryCat || s.category === 'all'
+          );
     const vidList =
       activeStoryCat === 'all'
         ? DATA.fieldVideos || []

@@ -18,6 +18,7 @@ node_modules/
 .env
 .env.local
 
-# Raw field-survey archive (curated web assets live in public/images and public/videos)
+# Raw field-survey archive & Word manuscripts (curated web assets live in public/images and public/videos)
 Hinhanh/
+Noidung/
 

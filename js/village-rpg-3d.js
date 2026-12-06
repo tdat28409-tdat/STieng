@@ -141,33 +141,33 @@
       greeting:
         "Khung cửi buộc lưng đang căng sẵn sợi bông! Em chịu khó chạy vào rừng Tây Nam hái giúp chị 2 nắm lá chàm và củ nghệ rừng để nhuộm chỉ, rồi chị truyền tay nhịp dệt W – A/D – S nhé.",
       lore:
-        "Phụ nữ S'tiêng không dùng khung cửi đứng cố định mà quàng đai da trâu hoặc vỏ cây ngang thắt lưng, hai bàn chân đạp thẳng giữ căng hàng trăm sợi dọc để dệt hoa văn kỷ hà.",
+        "Từ tuổi 13–15, phụ nữ S'tiêng đã học phối hợp chân giữ căng sợi, lưng tựa khung và đôi tay đưa thoi để dệt váy K'Nát, khố T'Roanh và tấm chăn gia truyền Niêng Tâk (Di sản quốc gia 375/QĐ-BVHTTDL ngày 21/02/2024).",
       cultureNote:
         "Nghề dệt thổ cẩm của người S'tiêng đã được công nhận Di sản văn hóa phi vật thể quốc gia với kỹ thuật khung cửi buộc lưng và màu nhuộm hoàn toàn từ cây rừng."
     },
     {
       id: 'gia-gao',
-      name: 'Giã Gạo Chày Đôi Đêm Đuốc Lồ Ô',
+      name: 'Giã Gạo Nuôi Quân Đêm Đuốc Lồ Ô',
       place: 'Sân Giã Gạo Đuốc Lồ Ô',
       npc: 'Nghệ nhân Điểu Thị Mai',
-      role: 'Đội trưởng giã gạo',
+      role: 'Đội trưởng giã gạo nuôi quân',
       x: 9.8,
       z: -2.6,
       interactX: 7.2,
       interactZ: -1.8,
-      xp: 135,
-      riceGold: 60,
-      rep: 18,
+      xp: 145,
+      riceGold: 65,
+      rep: 22,
       npcColor: 0x24593a,
       needItem: 'rice',
       needQty: 2,
       needZone: 'zone-rice',
       greeting:
-        "Lúa nếp rẫy trên đồi Đông Bắc đã chín rộ! Em cầm dao xà gạc lên đồi gặt 2 bó lúa mang về cối Tơ-pal, chị em mình cùng giã nhịp đôi 'Cắc – Cùm – Cum' bằng phím J – K – L nhé!",
+        "Năm 1965 chuẩn bị Chiến dịch Đồng Xoài – Phước Long, chỉ trong 3 ngày đêm bà con Sóc Bom Bo đã thắp đuốc lồ ô giã 5 tấn gạo nuôi bộ đội! Em cầm xà gạc lên đồi Đông Bắc gặt 2 bó lúa về cùng giã nhịp J – K – L nhé!",
       lore:
-        "Năm 1965, dưới ánh đuốc lồ ô rực sáng, đồng bào S'tiêng Sóc Bom Bo đã giã hàng tấn gạo suốt ngày đêm nuôi bộ đội, làm nên giai điệu bất hủ 'Tiếng chày trên Sóc Bom Bo'.",
+        "Ban ngày lên rẫy trồng lúa trồng mì, ban đêm cả sóc giã chày ba, chày tư trên cối gỗ dài nhiều lỗ cối để đảm bảo tới 6 tấn gạo mỗi tuần cho tiền tuyến — tấm lòng yêu nước đã truyền cảm hứng cho ca khúc 'Tiếng chày trên Sóc Bom Bo' (1966) và được ghi danh Di sản quốc gia ngày 27/06/2025.",
       cultureNote:
-        "Nhịp chày đôi S'tiêng gồm tiếng 'Cắc' gõ nhẹ vào thành cối báo hiệu và hai tiếng 'Cùm – Cum' luân phiên giã sâu xuống lòng cối gỗ nguyên khối."
+        "Tập quán giã gạo chày tay S'tiêng (Di sản quốc gia 27/06/2025) là biểu tượng sáng ngời của văn hóa yêu nước, tình quân dân và tấm gương những du kích kiên trung như Già làng Điểu Lên."
     },
     {
       id: 'ruou-can',
@@ -191,7 +191,7 @@
       greeting:
         "Muốn ché rượu cần Đ'rắp S'lung thơm thanh tự nhiên, con hãy vào rừng Tây Nam lấy 1 phần vỏ cây Tôm cray năng và ghé Bến Suối Đông Nam múc 1 cang nước trong mang về đây!",
       lore:
-        "Men rượu S'tiêng làm hoàn toàn từ vỏ cây rừng Tôm cray năng giã cùng bột nếp, ủ kín với cơm nếp rẫy và vỏ trấu sạch trong ché gốm cổ suốt một mùa trăng.",
+        "Rượu cần Đ'rắp S'lung (hay Rơ nơm Đ'rắp, Di sản quốc gia năm 2019) làm từ vỏ cây rừng Tôm cray năng ủ 20–30 ngày trong ché cổ, hội tụ 6 giá trị văn hóa từ lễ Mừng Lúa Mới đến tinh thần đoàn kết, bình đẳng và hiếu khách.",
       cultureNote:
         "Khi khai ché lễ hội, người S'tiêng cài thanh tre chữ thập giữ lá chuối tươi, cắm cần trúc cong chạm đáy và dùng cang đong nước suối mời khách quý quanh bếp lửa."
     },
@@ -215,7 +215,7 @@
       greeting:
         "Nghề đan gùi ('Tanh') của người S'tiêng phải đan ngay khi cây lồ ô 2 năm tuổi còn tươi dẻo mới không gãy góc! Con ra rừng lồ ô Tây Bắc chặt 2 ống tươi về đây chú bày cách cài nan nhé.",
       lore:
-        "Sau khi chuốt nan bằng dao xà gạc và đan hoàn chỉnh từ đế gỗ vuông lên vành mây, chiếc gùi tươi được treo lên gác bếp hong khói củi cho ngả màu hổ phách chống mối mọt.",
+        "Từ khoảng 13 tuổi, các cậu bé S'tiêng đã được ông, cha truyền dạy nghề đan gùi 'Tanh' bên bếp lửa nhà dài — đan nan khít đựng lúa, nan thưa mang củi rồi hong khói bếp (Di sản quốc gia ngày 06/03/2023).",
       cultureNote:
         "Nghề đan gùi của người S'tiêng tỉnh Bình Phước (nay thuộc Thành phố Đồng Nai) là Di sản văn hóa phi vật thể quốc gia tiêu biểu."
     },
@@ -239,7 +239,7 @@
       greeting:
         "Lửa hội đã bùng sáng! Bộ 6 chiêng bằng S'tiêng từ Chiêng Mẹ đến Chiêng Út sẵn sàng rồi — em đặt tay lên dãy phím 1–6 và phím Space (Hãm âm) để hòa tấu đối đáp cùng đội chiêng nhé!",
       lore:
-        "Khác với cồng có núm, bộ 6 chiêng bằng không núm của người S'tiêng đòi hỏi tay trái áp hoặc buông mặt sau chiêng để tạo tiếng ngân vang rền hoặc tiếng ngắt dứt khoát.",
+        "Đồng bào S'tiêng gọi cồng là 'gong' và chiêng là 'ching'; nhóm S'tiêng Bù Lơ lưu giữ dàn 5 cồng có núm và dàn 6 chiêng bằng không núm — vật thiêng đánh thức hồn cốt đại ngàn và nối kết các thế hệ.",
       cultureNote:
         "Sáu chiếc chiêng bằng đại diện cho các thành viên trong đại gia đình S'tiêng, luôn ngân vang trong lễ mừng lúa mới và đêm hội Sóc Bom Bo."
     }

@@ -2344,6 +2344,198 @@ button {
 }
 
 /* ==========================================================================
+   SPOTLIGHT: VĂN HÓA GIÃ GẠO NUÔI QUÂN & LÒNG YÊU NƯỚC SÓC BOM BO
+   ========================================================================== */
+.patriotic-bombo-sec {
+  padding: 58px 0 64px;
+  background: linear-gradient(180deg, #F7EBDD 0%, #FBF3EA 100%);
+  border-top: 1px solid var(--sand-border);
+  border-bottom: 1px solid var(--sand-border);
+}
+
+.patriotic-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 38px;
+  align-items: start;
+  margin-top: 28px;
+}
+
+.patriotic-quote {
+  padding: 16px 20px;
+  border-left: 4px solid var(--crimson);
+  background: #FFFBF6;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.04rem;
+  color: var(--crimson-deep);
+  line-height: 1.68;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 18px rgba(44, 33, 29, 0.05);
+}
+
+.patriotic-lead {
+  font-size: 0.99rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.72;
+  margin-bottom: 12px;
+}
+
+.patriotic-para {
+  font-size: 0.93rem;
+  color: var(--ink-body);
+  line-height: 1.76;
+  margin-bottom: 12px;
+}
+
+.patriotic-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 20px 0 24px;
+}
+
+.patriotic-stat-box {
+  padding: 12px 10px;
+  border-radius: 10px;
+  background: #FFFBF6;
+  border: 1px solid var(--sand-border);
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(44, 33, 29, 0.04);
+}
+
+.patriotic-stat-box strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--crimson);
+  margin-bottom: 3px;
+}
+
+.patriotic-stat-box span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  line-height: 1.38;
+  font-weight: 600;
+}
+
+.patriotic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.patriotic-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.patriotic-scene-card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #FFFBF6;
+  border: 1px solid var(--sand-border);
+  box-shadow: 0 10px 26px rgba(44, 33, 29, 0.08);
+}
+
+.patriotic-scene-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.patriotic-scene-card figcaption {
+  padding: 11px 15px;
+  font-size: 0.8rem;
+  color: var(--ink-body);
+  line-height: 1.55;
+  background: #FFFDF9;
+}
+
+.patriotic-witness-card {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: #FFFBF6;
+  border: 1.5px solid #DFC6A8;
+  box-shadow: 0 10px 26px rgba(44, 33, 29, 0.07);
+}
+
+.patriotic-witness-avatar {
+  width: 128px;
+  height: 138px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid var(--gold);
+}
+
+.patriotic-witness-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--crimson);
+  margin-bottom: 3px;
+}
+
+.patriotic-witness-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.patriotic-witness-role {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--olive-eyebrow);
+  margin-bottom: 6px;
+}
+
+.patriotic-witness-info p {
+  font-size: 0.82rem;
+  color: var(--ink-body);
+  line-height: 1.58;
+}
+
+.detail-patriotic-box {
+  max-width: 960px;
+  margin: 32px auto 12px;
+  padding: 26px 28px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #FFFDF9 0%, #F7EBDD 100%);
+  border: 1.5px solid var(--sand-border);
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  align-items: center;
+  box-shadow: 0 10px 28px rgba(44, 33, 29, 0.06);
+}
+
+.detail-patriotic-main h3 {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  color: var(--crimson);
+  margin-bottom: 10px;
+}
+
+.detail-patriotic-main > p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.94rem;
+  color: var(--ink-body);
+  line-height: 1.65;
+}
+
+/* ==========================================================================
    HOMEPAGE 3D VILLAGE RPG BANNER & PAGE (#nhap-vai)
    ========================================================================== */
 .home-rpg-sec {
@@ -3644,8 +3836,14 @@ button {
   .about-mission-grid,
   .home-3d-grid,
   .home-rpg-card,
+  .patriotic-grid,
+  .detail-patriotic-box,
   .rpg-layout {
     grid-template-columns: 1fr;
+  }
+
+  .patriotic-stats-row {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .showcase-mosaic {
@@ -3739,6 +3937,15 @@ button {
   .home-rpg-card {
     padding: 22px 20px;
     gap: 20px;
+  }
+
+  .patriotic-witness-card {
+    grid-template-columns: 1fr;
+  }
+
+  .patriotic-witness-avatar {
+    width: 100%;
+    height: 200px;
   }
 
   .rpg-viewport {

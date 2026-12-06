@@ -5,36 +5,62 @@
    ========================================================================== */
 
 window.BOMBO_DATA = {
+  patrioticHighlight: {
+    title: 'Nhịp Chày Giã Gạo Nuôi Quân — Âm Vang Lòng Yêu Nước Sóc Bom Bo',
+    quote:
+      '“Đó là lòng yêu nước không được thể hiện bằng những lời nói lớn lao, mà bằng hành động cụ thể, bằng từng hạt gạo thấm đẫm mồ hôi, sự sẻ chia và tinh thần sẵn sàng hy sinh vì độc lập, tự do của Tổ quốc.”',
+    lead:
+      'Trong kháng chiến chống Mỹ, đồng bào S\'tiêng Sóc Bom Bo đã biến tập quán giã gạo chày tay bình dị hằng ngày thành phong trào cách mạng sôi nổi: ban ngày lên rẫy trồng lúa, trồng mì; ban đêm dưới ánh đuốc lồ ô rực sáng, già trẻ gái trai quây quần giã gạo tiếp tế bộ đội.',
+    paragraphs: [
+      'Năm 1965, chuẩn bị cho Chiến dịch Đồng Xoài – Phước Long, chỉ trong 3 ngày đêm không nghỉ, đồng bào S\'tiêng Sóc Bom Bo đã giã được 5 tấn gạo phục vụ tiền tuyến; vào thời điểm cao điểm của chiến dịch, bà con bảo đảm tới khoảng 6 tấn gạo mỗi tuần. Để kịp lương thực nuôi quân, người dân sáng tạo lối giã chày ba, chày bốn và khoét thân cây gỗ lớn thành nhiều lỗ cối để hàng chục người cùng giã một lúc.',
+      'Đằng sau mỗi hạt gạo trắng là ý chí kiên cường bám đất, bám làng, nuôi giấu và chở che cán bộ, bộ đội giữa muôn vàn gian khó. Từ những đêm lửa đuốc ấy, năm 1966 nhạc sĩ Xuân Hồng đã sáng tác ca khúc bất hủ “Tiếng chày trên Sóc Bom Bo”. Ngày 27/06/2025, Bộ Văn hóa, Thể thao và Du lịch chính thức ghi danh “Tập quán giã gạo chày tay của người S\'tiêng và M\'nông” vào Danh mục Di sản văn hóa phi vật thể quốc gia.'
+    ],
+    stats: [
+      { num: '5 tấn', label: 'Gạo giã trong 3 ngày đêm (1965)' },
+      { num: '6 tấn/tuần', label: 'Đảm bảo cao điểm chiến dịch' },
+      { num: '1966', label: 'Ra đời khúc ca Xuân Hồng' },
+      { num: '27/06/2025', label: 'Di sản văn hóa quốc gia' }
+    ],
+    sceneImage: 'public/images/gat-lua-ray-bom-bo.jpg',
+    sceneCaption: 'Đồng bào S\'tiêng thu hoạch lúa trên nương rẫy: ban ngày bám rẫy trồng lúa, ban đêm dưới ánh đuốc lồ ô tập trung giã gạo nuôi bộ đội.',
+    witnessImage: 'public/images/gia-lang-dieu-len.jpg',
+    witnessName: 'Già làng Điểu Lên (1919 – 2026)',
+    witnessRole: 'Du kích Sóc Bom Bo · Danh hiệu Dũng sĩ diệt Mỹ - Ngụy',
+    witnessDesc:
+      'Nhân chứng tiêu biểu của thế hệ đồng bào S\'tiêng Sóc Bom Bo kiên trung bám đất, bám làng, vừa cầm súng du kích bảo vệ buôn sóc vừa góp sức cùng dân làng giã gạo nuôi quân suốt những năm tháng kháng chiến hào hùng.'
+  },
+
   heritages: {
     'gia-gao': {
       id: 'gia-gao',
       name: 'Giã Gạo Chày Tay',
       upperTitle: 'GIÃ GẠO CHÀY TAY',
-      badge: 'Di sản lao động & lịch sử',
-      subtitle: 'Nhịp chày "cắc cùm cum" vang vọng từ đại ngàn đến trang sử vàng 1965',
+      badge: 'Di sản Quốc gia · Biểu tượng Yêu nước',
+      subtitle: 'Nhịp chày giã gạo nuôi quân — bản hùng ca của lòng yêu nước từ chiến dịch 1965 đến Di sản Quốc gia 27/06/2025',
       shortDesc:
-        'Kỹ thuật giã lúa nếp rẫy bằng cối gỗ nguyên khối và chày tay của đồng bào S\'tiêng — biểu tượng bất diệt của tinh thần đoàn kết và bản anh hùng ca "Tiếng chày trên Sóc Bom Bo".',
+        'Tập quán lao động lâu đời của đồng bào S\'tiêng trở thành biểu tượng rực sáng của chủ nghĩa yêu nước trong kháng chiến chống Mỹ: 3 ngày đêm giã 5 tấn gạo nuôi quân dưới ánh đuốc lồ ô, được ghi danh Di sản văn hóa phi vật thể quốc gia ngày 27/06/2025.',
       location: 'Xã Bom Bo, Thành phố Đồng Nai',
-      eraTag: 'Hơn 100 năm & Dấu ấn 1965',
+      eraTag: 'Dấu son 1965 · Di sản Quốc gia 27/06/2025',
       heroImage: 'public/images/gia-gao-thuc-te.jpg',
-      heroCaption: 'Đồng bào S\'tiêng giã gạo chày tay tập thể trong không gian lễ hội thực tế tại Sóc Bom Bo.',
+      heroCaption: 'Đồng bào S\'tiêng cùng chiến sĩ giã gạo chày tay tập thể trong không gian sinh hoạt văn hóa thực tế tại Sóc Bom Bo.',
       fieldVideo: {
         src: 'public/videos/coi-gia-gao-dai.mp4',
         poster: 'public/images/poster-coi-gia-gao.jpg',
-        title: 'Thước phim khảo sát: Chiếc cối giã gạo dài nguyên khối tại Sóc Bom Bo',
-        caption: 'Ghi hình trực tiếp hiện vật chiếc cối gỗ nguyên khối nhiều hộc giã cùng dàn chày tay trưng bày tại Khu bảo tồn Sóc Bom Bo.'
+        title: 'Thước phim khảo sát: Chiếc cối giã gạo dài nguyên khối nhiều lỗ cối tại Sóc Bom Bo',
+        caption: 'Ghi hình trực tiếp hiện vật thân cây gỗ lớn khoét thành nhiều lỗ cối để nhiều người cùng tham gia giã gạo nuôi quân tại Khu bảo tồn Sóc Bom Bo.'
       },
       specs: [
-        { value: 'Hơn 100 năm', label: 'Mạch nguồn truyền thống' },
-        { value: 'Xã Bom Bo, TP. Đồng Nai', label: 'Địa điểm hiện nay' },
-        { value: 'Gỗ rừng & Lúa rẫy', label: 'Chất liệu nguyên bản' },
-        { value: '2 – 4 người / cối', label: 'Nhịp phối hợp chày tay' }
+        { value: '5 tấn / 3 ngày đêm', label: 'Kỳ tích giã gạo nuôi quân 1965' },
+        { value: '6 tấn gạo / tuần', label: 'Cao điểm chiến dịch Đồng Xoài' },
+        { value: 'Chày đôi · ba · tư', label: 'Và cối gỗ dài nhiều lỗ cối' },
+        { value: '27/06/2025', label: 'Di sản văn hóa cấp Quốc gia' }
       ],
       introQuote:
-        'Giã gạo ở Sóc Bom Bo không chỉ là công việc mưu sinh hàng ngày, mà là bản hòa tấu của cộng đồng — nơi từng nhịp chày lên xuống giữ lửa cho buôn làng và viết nên bản anh hùng ca bất tử.',
+        'Tiếng chày giã gạo trên Sóc Bom Bo không chỉ là âm thanh của lao động làm ra hạt gạo trắng, mà là âm vang của lòng yêu nước thủy chung, của tình quân dân cá nước và sức mạnh đại đoàn kết dân tộc.',
       introParagraphs: [
-        'Từ bao đời nay, người S\'tiêng tại vùng đất Sóc Bom Bo (nay thuộc thôn Bom Bo, xã Bom Bo, Thành phố Đồng Nai — trước đây thuộc huyện Bù Đăng, tỉnh Bình Phước) canh tác lúa rẫy trên những triền đồi đất đỏ bazan. Để biến những hạt lúa rẫy vàng óng thành hạt gạo trắng thơm dẻo, mỗi gia đình đều sở hữu chiếc cối gỗ nguyên khối đẽo từ thân cây rừng cứng cùng những chiếc chày gỗ dài thon eo ở giữa để cầm chắc tay.',
-        'Điểm đặc sắc làm nên hồn cốt của giã gạo chày tay S\'tiêng chính là cách giã tập thể. Thay vì một người giã đơn lẻ, hai đến bốn người đứng quây quanh một chiếc cối, thay phiên thả chày theo tiết tấu nhịp nhàng. Nhịp chày chạm đáy cối kết hợp tiếng gỗ gõ nhẹ vào thành cối tạo nên âm hưởng "cắc cùm cum" vui tai, xua tan mệt nhọc giữa đêm rừng sâu.'
+        'Giữa núi rừng miền Đông Nam Bộ, giã gạo chày tay từ lâu là tập quán lao động gắn với nền nông nghiệp lúa rẫy của đồng bào S\'tiêng và M\'nông tại Sóc Bom Bo (nay thuộc xã Bom Bo, Thành phố Đồng Nai). Tùy số người tham gia, bà con tổ chức giã chày đôi, chày ba hoặc chày tư quanh cối gỗ nguyên khối — đòi hỏi sự khéo léo điều chỉnh lực tay và phối hợp nhịp nhàng để những chiếc chày không va vào nhau.',
+        'Giá trị lịch sử và tinh thần yêu nước của nhịp chày tỏa sáng rực rỡ nhất vào năm 1965, khi chuẩn bị cho Chiến dịch Đồng Xoài – Phước Long. Ban ngày bà con lên rẫy trồng lúa, trồng mì; ban đêm dưới ánh đuốc lồ ô, già trẻ gái trai tập trung giã 5 tấn gạo chỉ trong 3 ngày đêm và đảm bảo tới 6 tấn gạo mỗi tuần lúc cao điểm, thậm chí khoét thân cây gỗ lớn thành nhiều lỗ cối để cả sóc cùng giã gạo tiếp tế bộ đội, kiên cường bám đất, bám làng nuôi giấu cách mạng.',
+        'Từ những đêm đuốc lồ ô ấy, năm 1966 nhạc sĩ Xuân Hồng đã sáng tác ca khúc bất hủ "Tiếng chày trên Sóc Bom Bo". Tiếp nối mạch nguồn tự hào, ngày 27/06/2025, Bộ Văn hóa, Thể thao và Du lịch chính thức đưa "Tập quán giã gạo chày tay của người S\'tiêng và M\'nông" vào Danh mục Di sản văn hóa phi vật thể quốc gia.'
       ],
       soundLab: {
         type: 'pestle',
@@ -73,20 +99,20 @@ window.BOMBO_DATA = {
       ],
       timeline: [
         {
-          era: 'Nguồn gốc từ đời sống nương rẫy đại ngàn',
-          text: 'Gắn liền với tập quán làm rẫy của đồng bào S\'tiêng vùng Đông Nam Bộ. Tiếng chày giã gạo mỗi sáng sớm và chiều tà trở thành nhịp đồng hồ tự nhiên của cả sóc làng.'
+          era: 'Tập quán lao động lâu đời gắn với nương rẫy đại ngàn',
+          text: 'Từ hạt lúa thu hoạch trên triền đồi đất đỏ, qua bàn tay giã, sàng, sảy khéo léo bằng sức người, đồng bào S\'tiêng làm ra hạt gạo nuôi sống gia đình và hun đúc tinh thần hợp tác cộng đồng.'
         },
         {
-          era: 'Năm 1965 — Những đêm sáng đuốc trên Sóc Bom Bo',
-          text: 'Trong chiến dịch Phước Long – Đồng Xoài, đồng bào S\'tiêng Sóc Bom Bo đã huy động toàn bộ cối chày, đốt đuốc lồ ô giã gạo suốt ba ngày đêm liên tục nuôi bộ đội. Xúc động trước khung cảnh ấy, nhạc sĩ Xuân Hồng đã sáng tác ca khúc bất hủ "Tiếng chày trên Sóc Bom Bo".'
+          era: 'Năm 1965 — Kỳ tích 5 tấn gạo trong 3 ngày đêm nuôi quân',
+          text: 'Chuẩn bị Chiến dịch Đồng Xoài – Phước Long, đồng bào S\'tiêng Sóc Bom Bo ngày lên rẫy, đêm thắp đuốc lồ ô giã chày đôi, chày ba, chày tư trên những thân gỗ lớn khoét nhiều lỗ cối — giã 5 tấn gạo trong 3 ngày đêm và bảo đảm 6 tấn gạo/tuần tiếp tế bộ đội.'
         },
         {
-          era: 'Xây dựng Khu bảo tồn Văn hóa Dân tộc S\'tiêng Sóc Bom Bo',
-          text: 'Không gian nhà dài, sân cối chày và hội thi giã gạo nuôi quân được phục dựng nguyên bản trong các dịp lễ hội "Vang mãi tiếng chày trên Sóc Bom Bo".'
+          era: 'Năm 1966 — Ra đời bản hùng ca “Tiếng chày trên Sóc Bom Bo”',
+          text: 'Xúc động trước tấm lòng yêu nước son sắt của bà con và những người con kiên trung như Già làng – Du kích Điểu Lên (1919–2026, Dũng sĩ diệt Mỹ - Ngụy), nhạc sĩ Xuân Hồng sáng tác ca khúc bất hủ đi cùng năm tháng.'
         },
         {
-          era: 'Từ 2025 đến nay — Di sản sống tại Xã Bom Bo, Thành phố Đồng Nai',
-          text: 'Sau đợt sắp xếp đơn vị hành chính năm 2025 (hợp nhất xã Bình Minh và xã Bom Bo cũ, trực thuộc Thành phố Đồng Nai), Khu bảo tồn Sóc Bom Bo tiếp tục là "địa chỉ đỏ" đón đông đảo học sinh, du khách về nguồn và trải nghiệm trực tiếp tiếng chày xưa.'
+          era: 'Ngày 27/06/2025 — Ghi danh Di sản văn hóa phi vật thể quốc gia',
+          text: 'Bộ Văn hóa, Thể thao và Du lịch chính thức đưa “Tập quán giã gạo chày tay của người S\'tiêng và M\'nông” vào Danh mục Di sản văn hóa phi vật thể quốc gia, khẳng định sức sống trường tồn tại Khu bảo tồn Sóc Bom Bo (xã Bom Bo, TP. Đồng Nai).'
         }
       ],
       steps: [
@@ -138,16 +164,16 @@ window.BOMBO_DATA = {
       heroImage: 'public/images/ruou-can.jpg',
       heroCaption: 'Hàng ché rượu cần truyền thống trưng bày bên vách nhà dài tại Khu bảo tồn Sóc Bom Bo.',
       specs: [
-        { value: 'Di sản cấp Quốc gia', label: 'Danh hiệu công nhận' },
-        { value: 'Xã Bom Bo, TP. Đồng Nai', label: 'Địa điểm hiện nay' },
-        { value: 'Nếp rẫy & Vỏ Tôm cray năng', label: 'Nguyên liệu cốt lõi' },
-        { value: '30 ngày – nhiều năm', label: 'Thời gian ủ trong ché' }
+        { value: 'Di sản Quốc gia (2019)', label: 'Tri thức dân gian & Thủ công' },
+        { value: 'Đ\'rắp S\'lung · Rơ nơm Đ\'rắp', label: 'Tên gọi bản địa S\'tiêng' },
+        { value: 'Nếp rẫy & Vỏ Tôm cray năng', label: 'Nguyên liệu rừng cốt lõi' },
+        { value: '20 – 30 ngày trở lên', label: 'Thời gian ủ tùy dòng rượu' }
       ],
       introQuote:
-        'Ché rượu cần mở ra là lòng người mở ra. Không có ly tách riêng biệt — tất cả cùng chung một ché rượu, cùng cúi đầu bên cần trúc như lời hẹn ước bình đẳng và gắn bó của cộng đồng S\'tiêng.',
+        'Ché rượu cần mở ra là lòng người mở ra. Không có ly tách riêng biệt — tất cả cùng quây quần bên một ché rượu, xóa nhòa khoảng cách giữa chủ và khách trong tinh thần bình đẳng, sẻ chia và nghĩa tình đại ngàn.',
       introParagraphs: [
-        'Trong đời sống tinh thần của người S\'tiêng ở Sóc Bom Bo (xã Bom Bo, Thành phố Đồng Nai), rượu cần — theo tiếng địa phương gọi là Đ\'rắp S\'lung hay Rơ nơm Đ\'rắp — là lễ vật không thể thiếu trong lễ Mừng Lúa Mới, lễ cưới hỏi, kết nghĩa anh em, mừng nhà dài mới hay đón khách quý phương xa. Nghề làm rượu cần của đồng bào S\'tiêng đã được Bộ Văn hóa, Thể thao và Du lịch ghi danh vào Danh mục Di sản văn hóa phi vật thể quốc gia.',
-        'Điểm tạo nên hương vị độc đáo hòa quyện giữa vị đắng thanh, ngọt dịu và cay nồng tự nhiên nằm ở bí quyết làm bánh men lá rừng. Các nghệ nhân vào rừng sâu tìm hái vỏ cây rừng đặc trưng (tiêu biểu là vỏ cây Tôm cray năng) cùng các loại rễ, lá thảo mộc đem phơi khô, giã nhuyễn trộn bột gạo vo thành viên men gác bếp, rồi ủ cùng cơm nếp rẫy và trấu sạch trong chiếc ché gốm cổ.'
+        'Trong kho tàng văn hóa của đồng bào S\'tiêng ở Sóc Bom Bo (xã Bom Bo, Thành phố Đồng Nai), rượu cần — theo tiếng S\'tiêng gọi là Đ\'rắp S\'lung hay Rơ nơm Đ\'rắp — hội tụ sáu tầng giá trị sâu sắc: tâm linh tín ngưỡng trong lễ Mừng Lúa Mới, gắn kết cộng đồng, văn hóa ứng xử hiếu khách (cưới hỏi, kết nghĩa anh em, mừng nhà mới), bản sắc ẩm thực, bảo tồn tri thức rừng và phát triển du lịch văn hóa cộng đồng bền vững. Năm 2019, kỹ thuật chế biến rượu cần của người S\'tiêng đã được Bộ Văn hóa, Thể thao và Du lịch ghi danh vào Danh mục Di sản văn hóa phi vật thể quốc gia.',
+        'Nét độc đáo làm nên bản sắc rượu cần S\'tiêng nằm ở hệ thống tri thức dân gian về cây rừng bản địa, tiêu biểu là vỏ cây Tôm cray năng kết hợp thảo mộc làm bánh men truyền thống. Theo tư liệu Cục Di sản văn hóa, mỗi gia đình và địa bàn cư trú lưu giữ bí quyết phối men và thời gian ủ linh hoạt (từ khoảng 20 ngày với rượu cần ngọt đến 30 ngày hoặc lâu hơn trong ché gốm cổ), phản ánh sự phong phú của văn hóa rừng và lòng trân trọng thiên nhiên.'
       ],
       soundLab: {
         type: 'ritual',
@@ -257,16 +283,16 @@ window.BOMBO_DATA = {
         caption: 'Ghi hình thực tế đội nghệ nhân S\'tiêng khoác thổ cẩm diễn tấu nhịp chiêng bằng đối đáp ngoài sân lễ hội Sóc Bom Bo.'
       },
       specs: [
-        { value: 'Bộ 6 chiêng bằng', label: 'Biên chế truyền thống' },
+        { value: '6 Chiêng Ching · 5 Cồng Gong', label: 'Biên chế S\'tiêng Bù Lơ' },
         { value: 'Xã Bom Bo, TP. Đồng Nai', label: 'Địa điểm hiện nay' },
-        { value: 'Hợp kim đồng – thiếc', label: 'Chất liệu chế tác' },
-        { value: '6 nghệ nhân hòa tấu', label: 'Hình thức diễn tấu' }
+        { value: 'Hợp kim đồng – thiếc', label: 'Vật thiêng của buôn sóc' },
+        { value: 'Hòa tấu vòng tròn', label: 'Kết nối tổ tiên & cộng đồng' }
       ],
       introQuote:
-        'Một chiếc chiêng đứng riêng chỉ là một tiếng ngân lẻ loi; sáu chiếc chiêng nắm tay nhau trong vòng tròn mới đánh thức được linh hồn của núi rừng Sóc Bom Bo.',
+        'Nghe tiếng cồng chiêng là nghe thấy cả tâm hồn của một cộng đồng — chừng nào tiếng chiêng còn vang giữa buôn làng, chừng ấy hồn cốt đại ngàn và tình yêu quê hương còn được đánh thức.',
       introParagraphs: [
-        'Nét đặc trưng nổi bật trong kho tàng âm nhạc dân gian của đồng bào S\'tiêng tại Sóc Bom Bo (xã Bom Bo, Thành phố Đồng Nai) là bộ 6 chiếc chiêng bằng không núm có kích thước giảm dần từ lớn đến nhỏ. Bên cạnh bộ 6 chiêng diễn tấu truyền thống, Khu bảo tồn Sóc Bom Bo còn trưng bày bộ cồng chiêng kích thước kỷ lục cùng dàn đàn đá cổ đầy tự hào.',
-        'Khi diễn tấu, sáu nghệ nhân S\'tiêng khoác trang phục thổ cẩm đen – đỏ truyền thống, đứng thành vòng tròn quanh đống lửa hoặc di chuyển nhịp nhàng quanh ché rượu cần. Tay trái giữ vành chiêng để điều tiết độ ngân rung, tay phải dùng dùi bọc vải hoặc nắm tay gõ nhịp lên mặt đồng. Kỹ thuật "ngắt âm" và "buông ngân" tinh tế bằng lòng bàn tay tạo nên lớp hòa âm dày dặn, trầm hùng mà cuốn hút.'
+        'Trong âm nhạc truyền thống của người S\'tiêng, cồng được đồng bào gọi là "gong" và chiêng gọi là "ching". Riêng nhóm S\'tiêng Bù Lơ tại vùng Bù Đăng, Phước Long, Bù Gia Mập trước đây (nay thuộc không gian văn hóa Sóc Bom Bo, Thành phố Đồng Nai) sở hữu biên chế đặc trưng gồm dàn gong 5 chiếc cồng có núm và dàn ching 6 chiếc chiêng bằng không núm. Cồng chiêng không chỉ là tài sản quý mà còn là vật thiêng gắn với niềm tin thần linh, lễ Mừng Lúa Mới, cưới hỏi và mọi dấu mốc trọng đại của buôn sóc.',
+        'Khi ánh chiều buông xuống những triền đồi đất đỏ, các nghệ nhân khoác thổ cẩm đứng thành vòng tròn cùng lắng nghe và phối hợp: tay trái giữ chiêng điều tiết hãm âm – buông ngân, tay phải gõ nhịp hòa cùng tiếng trống, khèn bầu và bước chân múa xoang nối liền người già với lớp trẻ trong sợi dây đoàn kết bền chặt.'
       ],
       soundLab: {
         type: 'gong',
@@ -503,8 +529,8 @@ window.BOMBO_DATA = {
       introQuote:
         'Chiếc gùi trên lưng người S\'tiêng không chỉ chở hạt lúa rẫy, bắp nương hay củi rừng về nhà dài — từng mắt nan lồ ô đan khít còn chở theo cả sự nhẫn nại, tài hoa và hồn cốt của đại ngàn.',
       introParagraphs: [
-        'Trong đời sống nương rẫy trên vùng đồi dốc Sóc Bom Bo (nay thuộc xã Bom Bo, Thành phố Đồng Nai), chiếc gùi đeo vai là người bạn đồng hành gắn bó suốt vòng đời mỗi người dân S\'tiêng, giúp đôi tay rảnh rang cầm dao xà gạc mở lối hay tuốt lúa trên nương. Hoạt động đan gùi — tiếng bản địa gọi là "Tanh" — đã được Bộ Văn hóa, Thể thao và Du lịch chính thức đưa vào Danh mục Di sản văn hóa phi vật thể quốc gia (Quyết định số 479/QĐ-BVHTTDL).',
-        'Điểm độc đáo bậc nhất trong kỹ thuật đan gùi của người S\'tiêng là chuốt nan và đan ngay khi cây lồ ô khoảng hai năm tuổi còn tươi xanh, thay vì phơi khô trước như nhiều nơi khác. Nhờ chọn lồ ô thẳng lóng, cạo tinh vỏ xanh, vót nan đều tăm tắp kết hợp nhuộm màu đen – đỏ tự nhiên từ lá, vỏ cây rừng và hong khói trên gác bếp nhà dài sau khi hoàn thiện, chiếc gùi S\'tiêng vừa dẻo chắc, không co ngót, vừa bền đẹp hàng chục năm.'
+        'Trong đời sống nương rẫy trên vùng đồi đất đỏ Sóc Bom Bo (xã Bom Bo, Thành phố Đồng Nai), chiếc gùi theo người lên nương xuống rẫy, chở lúa, bắp, măng rừng vượt qua nắng gắt và mưa rừng như một người bạn thủy chung. Người S\'tiêng gọi nghề đan gùi là "Tanh" — trao truyền từ ông, cha cho các cậu bé từ khoảng 13 tuổi trở lên ngay bên bếp lửa nhà dài bằng sự kiên nhẫn "bàn tay nối tiếp bàn tay". Ngày 06/03/2023, Bộ Văn hóa, Thể thao và Du lịch đã đưa nghề đan gùi của người S\'tiêng vào Danh mục Di sản văn hóa phi vật thể quốc gia (Quyết định 479/QĐ-BVHTTDL).',
+        'Nét riêng của gùi S\'tiêng nằm ở kỹ thuật chọn lồ ô bánh tẻ 2 năm tuổi chuốt nhẵn và đan ngay khi còn tươi dẻo, đồng thời biến hóa kiểu dáng theo công năng: gùi nan đan khít đựng lúa (Sah, Xá, Khiêu), gùi nan thưa mang củi và rau củ, miệng đứng hoặc loe điểm hoa văn ngang dọc khỏe khoắn, rồi hong khói gác bếp cho bền chắc hàng chục mùa rẫy.'
       ],
       soundLab: {
         type: 'basketry',
@@ -614,16 +640,16 @@ window.BOMBO_DATA = {
         caption: 'Ghi hình trực tiếp các sản phẩm túi, khăn và dải thổ cẩm dệt tay rực rỡ sắc màu tại ngày hội văn hóa Sóc Bom Bo.'
       },
       specs: [
-        { value: 'Di sản cấp Quốc gia', label: 'Quyết định 375/QĐ-BVHTTDL' },
-        { value: 'Khung cửi lưng truyền thống', label: 'Kỹ thuật giữ căng bằng chân' },
-        { value: 'Sợi bông & Màu lá rừng', label: 'Chất liệu & nhuộm tự nhiên' },
-        { value: 'Chàm đen · Đỏ · Xanh lục', label: 'Bảng màu đặc trưng S\'tiêng' }
+        { value: 'Quyết định 375/QĐ (21/02/2024)', label: 'Di sản văn hóa cấp Quốc gia' },
+        { value: 'Khung cửi lưng (Chân – Lưng – Tay)', label: 'Kỹ thuật dệt truyền thống' },
+        { value: 'K\'Nát · T\'Roanh · Niêng Tâk', label: 'Váy, khố & chăn gia truyền' },
+        { value: 'Lá, rễ & vỏ cây rừng', label: 'Tri thức nhuộm màu bản địa' }
       ],
       introQuote:
-        'Ngồi trên chiếc chiếu mộc bên hiên nhà dài, người phụ nữ S\'tiêng dùng chính tấm lưng và đôi bàn chân mình làm khung giữ sợi — mỗi đường con thoi đi qua là một nét ký ức của núi rừng đan vào tấm thổ cẩm.',
+        'Dệt thổ cẩm không chỉ là dệt nên một tấm vải — đó là trang sách bằng sợi dệt ký ức thành hoa văn, dệt tình yêu quê hương thành sắc màu và dệt bản sắc dân tộc thành những giá trị bền lâu.',
       introParagraphs: [
-        'Cùng với nghề đan gùi của nam giới, nghề dệt thổ cẩm truyền thống của phụ nữ S\'tiêng là mạch nguồn sáng tạo song hành giữ gìn bản sắc cộng đồng tại Sóc Bom Bo (xã Bom Bo, Thành phố Đồng Nai). Ngày 21/02/2024, Bộ Văn hóa, Thể thao và Du lịch đã ban hành Quyết định số 375/QĐ-BVHTTDL đưa "Nghề dệt thổ cẩm của người S\'tiêng" vào Danh mục Di sản văn hóa phi vật thể quốc gia.',
-        'Điểm đặc biệt nhất tạo nên sức hấp dẫn của thổ cẩm S\'tiêng nằm ở chiếc khung cửi lưng (khung cửi hở không giá cố định). Một đầu khung buộc dây vòng qua eo lưng người dệt, đầu kia đạp căng bằng đôi bàn chân trần để tự điều chỉnh lực kéo của hàng trăm sợi dọc. Phối hợp nhịp nhàng cùng thanh go tách sợi, thanh đập gỗ và con thoi, nghệ nhân cài từng hoa văn hình thoi, sóng nước, cây cối và hoa rừng bằng màu chàm đen, đỏ thắm, xanh lục, trắng và vàng rực.'
+        'Trong kho tàng văn hóa truyền thống của người S\'tiêng ở Đồng Nai, nghề dệt thổ cẩm được trao truyền từ bà, mẹ cho các thiếu nữ tuổi 13–15 bên mái nhà dài. Ngày 21/02/2024, Bộ Văn hóa, Thể thao và Du lịch đã ban hành Quyết định số 375/QĐ-BVHTTDL đưa "Nghề dệt thổ cẩm của người S\'tiêng" vào Danh mục Di sản văn hóa phi vật thể quốc gia.',
+        'Trên khung dệt tre gỗ mộc mạc, người phụ nữ phối hợp nhịp nhàng cả cơ thể: chân đạp giữ độ căng giàn sợi dọc, lưng tựa đai khung, đôi tay thoăn thoắt luồn thoi sợi nhuộm từ lá, rễ, vỏ cây rừng để dệt nên mô típ hình học, hình người, chim thú, hoa lá và bông lúa rẫy. Từ khung dệt ấy ra đời chiếc váy K\'Nát, chiếc khố T\'Roanh, khăn, túi và đặc biệt là tấm chăn gia truyền Niêng Tâk thiêng liêng gắn với hôn nhân và vòng đời người phụ nữ S\'tiêng.'
       ],
       soundLab: {
         type: 'weaving',
@@ -716,6 +742,110 @@ window.BOMBO_DATA = {
   },
 
   stories: [
+    {
+      id: 'nhip-chay-am-vang-yeu-nuoc',
+      tag: 'Văn hóa Yêu nước',
+      category: 'yeu-nuoc',
+      extraCat: 'gia-gao',
+      date: 'Di sản Quốc gia 27/06/2025',
+      title: 'Nhịp chày giã gạo nuôi quân — Âm vang tình yêu nước bất diệt trên Sóc Bom Bo',
+      excerpt:
+        'Chỉ trong 3 ngày đêm giã 5 tấn gạo, cao điểm bảo đảm 6 tấn gạo mỗi tuần từ những chiếc cối dài nhiều lỗ cối — bản hùng ca lòng yêu nước bình dị mà vĩ đại của đồng bào S\'tiêng.',
+      image: 'public/images/mo-phong-gia-gao-nuoi-quan.jpg',
+      quote:
+        '“Lòng yêu nước ở Sóc Bom Bo không thể hiện bằng những lời nói lớn lao, mà bằng từng hạt gạo thấm mồ hôi, sự sẻ chia và ý chí bám đất giữ làng vì độc lập, tự do.”',
+      content: [
+        'Trong những năm kháng chiến chống Mỹ ác liệt, khi cách mạng cần lương thực chuẩn bị cho Chiến dịch Đồng Xoài – Phước Long năm 1965, đồng bào S\'tiêng tại Sóc Bom Bo đã biến công việc giã gạo thường ngày thành một phong trào cách mạng rộng khắp. Ban ngày bà con lên rẫy trồng lúa, trồng mì; ban đêm dưới ánh đuốc lồ ô, già trẻ gái trai cùng tập trung giã gạo tiếp tế cho bộ đội.',
+        'Theo tư liệu địa phương, chỉ trong 3 ngày đêm liên tục, đồng bào Bom Bo đã giã được 5 tấn gạo phục vụ chiến dịch; vào thời điểm cao điểm, bà con bảo đảm khoảng 6 tấn gạo trong một tuần. Để đáp ứng yêu cầu thần tốc ấy, người dân sáng tạo cách giã chày ba, chày bốn và tận dụng thân cây gỗ rừng lớn khoét thành nhiều lỗ cối để hàng chục người cùng giã một lúc.',
+        'Từ những đêm giã gạo rực ánh đuốc ấy, năm 1966 nhạc sĩ Xuân Hồng đã sáng tác ca khúc bất hủ “Tiếng chày trên Sóc Bom Bo”. Ngày 27/06/2025, Bộ Văn hóa, Thể thao và Du lịch chính thức ghi danh “Tập quán giã gạo chày tay của người S\'tiêng và M\'nông” vào Danh mục Di sản văn hóa phi vật thể quốc gia — khẳng định vị thế trường tồn của một di sản thấm đẫm hồn nước.'
+      ]
+    },
+    {
+      id: 'gia-lang-dieu-len-du-kich',
+      tag: 'Nhân chứng Yêu nước',
+      category: 'yeu-nuoc',
+      extraCat: 'gia-gao',
+      date: 'Ký ức Sóc Bom Bo anh hùng',
+      title: 'Già làng Điểu Lên (1919–2026) và thế hệ du kích Sóc Bom Bo kiên trung theo cách mạng',
+      excerpt:
+        'Câu chuyện về người du kích Sóc Bom Bo được phong danh hiệu Dũng sĩ diệt Mỹ - Ngụy và những thế hệ đồng bào S\'tiêng thủy chung bám đất giữ làng.',
+      image: 'public/images/doi-chay-truyen-nghe-bom-bo.jpg',
+      quote:
+        '“Người dân Sóc Bom Bo không chỉ góp từng gùi gạo trắng nuôi bộ đội mà còn góp máu xương, kiên trì bám đất, bám làng chở che cách mạng.”',
+      content: [
+        'Nhắc đến phong trào kháng chiến và giã gạo nuôi quân tại Sóc Bom Bo, nhiều thế hệ luôn trân trọng khắc ghi hình ảnh Già làng Điểu Lên (1919–2026) — người du kích Sóc Bom Bo anh dũng được phong tặng danh hiệu Dũng sĩ diệt Mỹ - Ngụy.',
+        'Trong hoàn cảnh bom đạn ác liệt và thiếu thốn trăm bề, những người con ưu tú của buôn sóc như Già làng Điểu Lên vừa cầm súng đánh giặc bảo vệ nương rẫy, nuôi giấu cán bộ, vừa cùng bà con tổ chức hàng trăm đêm đốt đuốc lồ ô giã gạo gửi ra tiền tuyến.',
+        'Khi hòa bình lập lại, các già làng và cựu du kích tiếp tục là ngọn đuốc tinh thần tại Khu bảo tồn văn hóa dân tộc S\'tiêng Sóc Bom Bo, kể lại cho học sinh và thế hệ trẻ hiểu rằng những hạt gạo bình dị năm xưa đã góp phần làm nên lịch sử độc lập của dân tộc.'
+      ]
+    },
+    {
+      id: 'soi-chi-nieng-tak-knat',
+      tag: 'Di sản Quốc gia',
+      category: 'det-tho-cam',
+      date: 'Quyết định 375/QĐ-BVHTTDL',
+      title: 'Sợi chỉ kể chuyện đại ngàn: Từ váy K\'Nát, khố T\'Roanh đến tấm chăn gia truyền Niêng Tâk',
+      excerpt:
+        'Mỗi tấm thổ cẩm là một “trang sách bằng sợi” nơi người phụ nữ S\'tiêng dệt hình người, chim thú, bông lúa rẫy và trao truyền kỷ vật vòng đời qua nhiều thế hệ.',
+      image: 'public/images/nghe-nhan-cao-nien-det-tho-cam.jpg',
+      quote:
+        '“Dệt thổ cẩm là dệt ký ức thành hoa văn, dệt tình yêu quê hương thành sắc màu và dệt bản sắc dân tộc thành những giá trị bền lâu.”',
+      content: [
+        'Từ tuổi 13–15, các thiếu nữ S\'tiêng đã được bà và mẹ truyền dạy cách tạo sợi bông, tìm lá, rễ, vỏ cây rừng nhuộm màu và làm quen với khung dệt tre gỗ. Chân giữ căng giàn sợi, lưng tựa đai khung, đôi tay thoăn thoắt đưa thoi tính toán từng sợi màu để dệt nổi mô típ hình học, chim thú, cây cỏ và bông lúa hạt gạo.',
+        'Từ khung dệt mộc mạc ấy, thổ cẩm bước vào đời sống qua chiếc váy truyền thống (K\'Nát), chiếc khố (T\'Roanh), áo, khăn, túi đeo và đặc biệt là tấm chăn truyền thống Niêng Tâk — vật gia truyền thiêng liêng gắn với lễ cưới hỏi và những dấu mốc trọng đại trong cuộc đời người phụ nữ S\'tiêng.',
+        'Sự kiện ngày 21/02/2024 Bộ Văn hóa, Thể thao và Du lịch ban hành Quyết định số 375/QĐ-BVHTTDL ghi danh Nghề dệt thổ cẩm của người S\'tiêng là Di sản văn hóa phi vật thể quốc gia đã tiếp thêm động lực để sắc màu đại ngàn vươn xa trong đời sống mới.'
+      ]
+    },
+    {
+      id: 'hon-dai-ngan-nan-gui-tanh',
+      tag: 'Di sản Quốc gia',
+      category: 'dan-gui',
+      date: 'Ghi danh ngày 06/03/2023',
+      title: 'Hồn đại ngàn trong từng nan gùi “Tanh” — Bàn tay nối tiếp bàn tay bên bếp lửa',
+      excerpt:
+        'Không giáo trình giấy tờ, từ năm 13 tuổi các chàng trai S\'tiêng đã học chuốt lồ ô, mây rừng bên bếp lửa để nối giữ nghề đan gùi Di sản quốc gia.',
+      image: 'public/images/truyen-nghe-dan-gui-thanh-nien.jpg',
+      quote:
+        '“Trong từng nan đan có bóng dáng người cha, người ông, có nhịp lao động của buôn sóc và tình yêu thủy chung dành cho núi rừng.”',
+      content: [
+        'Người S\'tiêng gọi nghề đan gùi là “Tanh”. Theo truyền thống, những cậu bé từ khoảng 13 tuổi trở lên được ông, cha hướng dẫn bên bếp lửa từng cách chọn lồ ô, tre, nứa, mây rừng và chuốt nhẵn từng thanh nan đều tăm tắp.',
+        'Mỗi dáng gùi gắn chặt với một công năng lao động: loại nan đan khít vững chãi để đựng lúa rẫy, loại nan thưa thoáng nhẹ để mang củi, măng, rau rừng; miệng đứng hoặc miệng loe với đường nét ngang dọc giản dị mà khỏe khoắn.',
+        'Ngày 06/03/2023, nghề đan gùi của người S\'tiêng được đưa vào Danh mục Di sản văn hóa phi vật thể quốc gia — nhắc nhở thế hệ hôm nay tiếp tục truyền nghề trong trường học và không gian trải nghiệm thực tế tại Sóc Bom Bo.'
+      ]
+    },
+    {
+      id: 'tieng-gong-tieng-ching-bu-lo',
+      tag: 'Âm nhạc tâm linh',
+      category: 'cong-chieng',
+      date: 'Di sản S\'tiêng Bù Lơ',
+      title: 'Tiếng Gong, tiếng Ching gọi hồn đại ngàn — Nhịp đập đoàn kết của người S\'tiêng',
+      excerpt:
+        'Khám phá sự hòa quyện giữa dàn 5 cồng có núm (gong) và dàn 6 chiêng bằng (ching) của nhóm S\'tiêng Bù Lơ trong không gian văn hóa Đồng Nai.',
+      image: 'public/images/doi-chieng-bu-lo-trinh-dien.jpg',
+      quote:
+        '“Chừng nào tiếng chiêng còn vang giữa buôn làng, chừng ấy hồn cốt đại ngàn và lời gọi của tổ tiên còn ngân vọng.”',
+      content: [
+        'Theo cách gọi của đồng bào S\'tiêng, cồng được gọi là gong và chiêng là ching. Nhóm S\'tiêng Bù Lơ tại vùng Bù Đăng, Phước Long, Bù Gia Mập lưu giữ dàn gong gồm 5 chiếc cồng có núm và dàn ching gồm 6 chiếc chiêng bằng không núm — mỗi chiếc mang một âm sắc trầm bổng riêng biệt.',
+        'Trong quan niệm cổ truyền, cồng chiêng vừa là tài sản quý vừa là vật thiêng kết nối con người với thần linh tự nhiên và tổ tiên trong lễ Mừng Lúa Mới, cưới hỏi hay ngày hội đại đoàn kết.',
+        'Trước thách thức lớp nghệ nhân lớn tuổi thưa dần, các câu lạc bộ cồng chiêng và chương trình truyền dạy thanh thiếu niên tại Đồng Nai đang thắp tiếp ngọn lửa đam mê cho thế hệ trẻ S\'tiêng.'
+      ]
+    },
+    {
+      id: 'sau-tang-gia-tri-ruou-can',
+      tag: 'Di sản Quốc gia',
+      category: 'ruou-can',
+      date: 'Di sản Quốc gia năm 2019',
+      title: 'Hương men giữ hồn núi rừng: Sáu giá trị văn hóa của rượu cần Đ\'rắp S\'lung',
+      excerpt:
+        'Từ tri thức vỏ cây Tôm cray năng và lễ Mừng Lúa Mới đến biểu tượng bình đẳng, hiếu khách quanh bếp lửa nhà dài S\'tiêng.',
+      image: 'public/images/quay-quan-ben-che-ruou-can.jpg',
+      quote:
+        '“Nếu cồng chiêng là âm thanh thể hiện tâm hồn buôn làng thì ché rượu cần là biểu tượng của sự sum họp, lòng hiếu khách và tình đoàn kết.”',
+      content: [
+        'Được công nhận là Di sản văn hóa phi vật thể quốc gia năm 2019, rượu cần của người S\'tiêng (Đ\'rắp S\'lung hay Rơ nơm Đ\'rắp) không đơn thuần là thức uống mà kết tinh cả hệ tri thức rừng từ vỏ cây Tôm cray năng, thảo mộc bản địa và nếp rẫy.',
+        'Ché rượu đặt giữa nhà dài xóa nhòa mọi khoảng cách giữa già và trẻ, giữa khách phương xa và chủ nhà — thể hiện trọn vẹn 6 giá trị: tín ngưỡng tâm linh, gắn kết cộng đồng, phong tục vòng đời, bản sắc ẩm thực, trao truyền tri thức giữa các thế hệ và sinh kế du lịch văn hóa bền vững không thương mại hóa.',
+        'Việc số hóa lời kể của nghệ nhân và tư liệu thực hành tại Sóc Bom Bo giúp thế hệ trẻ hiểu sâu bối cảnh văn hóa ẩn sau mỗi ché rượu truyền thống.'
+      ]
+    },
     {
       id: 'tieng-chay-1965',
       tag: 'Lịch sử',
@@ -940,10 +1070,10 @@ window.BOMBO_DATA = {
     },
     {
       num: '02',
-      en: 'Historical Memory',
-      vi: 'KÝ ỨC HÀO HÙNG BOM BO',
+      en: 'Patriotic Spirit',
+      vi: 'VĂN HÓA YÊU NƯỚC & GIÃ GẠO NUÔI QUÂN',
       icon: 'flame',
-      desc: 'Lưu giữ trang sử vàng năm 1965 về những đêm sáng đuốc lồ ô giã gạo nuôi quân trên Sóc Bom Bo, truyền ngọn lửa tự hào dân tộc đến các thế hệ hôm nay.'
+      desc: 'Tôn vinh truyền thống yêu nước bất khuất của đồng bào S\'tiêng Sóc Bom Bo: kỳ tích 3 ngày đêm giã 5 tấn gạo nuôi quân năm 1965, tấm gương các du kích bám đất giữ làng như Già làng Điểu Lên và dấu mốc Di sản quốc gia 27/06/2025.'
     },
     {
       num: '03',
