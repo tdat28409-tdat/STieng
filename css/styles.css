@@ -2479,6 +2479,26 @@ button {
   color: #fff;
 }
 
+.rpg-full-cta {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--crimson);
+  border: 1.5px solid var(--crimson-deep);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(158, 27, 36, 0.22);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.rpg-full-cta:hover {
+  background: var(--crimson-deep);
+  transform: translateY(-1px);
+}
+
 /* Main Immersive 3D Viewport */
 .rpg-viewport {
   position: relative;
@@ -2493,8 +2513,14 @@ button {
   user-select: none;
 }
 
-.rpg-viewport:fullscreen {
+.rpg-viewport:fullscreen,
+.rpg-viewport.is-pseudo-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
   height: 100vh;
+  max-height: none;
+  z-index: 9999;
   border-radius: 0;
   border: none;
 }
@@ -2724,8 +2750,38 @@ button {
   flex-direction: column;
   align-items: flex-end;
   gap: 8px;
-  max-width: 285px;
+  max-width: 310px;
   pointer-events: none;
+}
+
+.rpg-tr-toprow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.rpg-inner-full-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(24, 17, 14, 0.86);
+  border: 1.5px solid rgba(236, 203, 136, 0.78);
+  color: #FFFDF8;
+  font-size: 0.76rem;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  transition: background 0.16s ease, transform 0.16s ease, border-color 0.16s ease;
+}
+
+.rpg-inner-full-btn:hover,
+.rpg-inner-full-btn.is-active {
+  background: var(--crimson);
+  border-color: #FFE082;
+  transform: translateY(-1px);
 }
 
 .rpg-radar-wrap {

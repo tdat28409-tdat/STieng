@@ -556,12 +556,12 @@
                 <button type="button" class="rpg-chip-btn" id="rpgCodexBtn" title="Phím B">📖 Sổ tay (B)</button>
                 <button type="button" class="rpg-chip-btn" id="rpgProfileBtn" title="Phím P">👤 Cư dân &amp; Hạng (P)</button>
                 <button type="button" class="rpg-chip-btn" id="rpgSoundBtn">🔊 Âm thanh</button>
-                <button type="button" class="rpg-chip-btn" id="rpgFullBtn">⛶ Toàn màn hình</button>
+                <button type="button" class="rpg-full-cta" id="rpgFullBtn" title="Phím Z">⛶ Toàn màn hình (Z)</button>
               </div>
             </div>
 
             <!-- MAIN IMMERSIVE 3D RPG STAGE -->
-            <div class="rpg-viewport" id="rpgViewport">
+            <div class="rpg-viewport" id="rpgViewport" tabindex="-1">
               <canvas id="rpgCanvas" class="rpg-canvas"></canvas>
 
               <!-- 3D Projected World Pins -->
@@ -601,11 +601,16 @@
                 <div class="rpg-bag-strip" id="rpgBagStrip" title="Nguyên liệu trong Gùi Sah đeo lưng"></div>
               </div>
 
-              <!-- TOP-RIGHT HUD: LIVE MINIMAP RADAR + ACTIVE QUEST TRACKER -->
+              <!-- TOP-RIGHT HUD: FULLSCREEN BUTTON + LIVE MINIMAP RADAR + ACTIVE QUEST TRACKER -->
               <div class="rpg-hud-tr">
-                <div class="rpg-radar-wrap">
-                  <canvas id="rpgMinimap" width="136" height="136" class="rpg-minimap"></canvas>
-                  <span class="rpg-radar-north">BẮC</span>
+                <div class="rpg-tr-toprow">
+                  <button type="button" class="rpg-inner-full-btn" id="rpgInnerFullBtn" title="Bật / Tắt toàn màn hình (Phím Z)">
+                    <span>⛶</span> <b id="rpgInnerFullText">Toàn màn hình</b> <kbd>Z</kbd>
+                  </button>
+                  <div class="rpg-radar-wrap">
+                    <canvas id="rpgMinimap" width="136" height="136" class="rpg-minimap"></canvas>
+                    <span class="rpg-radar-north">BẮC</span>
+                  </div>
                 </div>
                 <div class="rpg-tracker-box" id="rpgTrackerBox">
                   <div class="rpg-tracker-head">★ MỤC TIÊU HIỆN TẠI</div>
@@ -647,10 +652,10 @@
 
                 <div class="rpg-key-legend">
                   <span><kbd>WASD</kbd> Đi bộ</span>
-                  <span><kbd>Shift</kbd> Chạy nhanh</span>
+                  <span><kbd>Shift</kbd> Chạy</span>
                   <span><kbd>Space</kbd> Nhảy</span>
                   <span><kbd>Q/C</kbd> Xoay cam</span>
-                  <span><kbd>M</kbd> Khóa chuột</span>
+                  <span><kbd>Z</kbd> Toàn màn hình</span>
                   <span><kbd>E</kbd> Tương tác</span>
                 </div>
               </div>
@@ -1558,6 +1563,25 @@
         if (this.destroyed) return;
         if (e.target && e.target.matches('input, textarea, select')) return;
 
+        // Prevent Space & Arrow keys from EVER scrolling the page while on #nhap-vai!
+        if (
+          e.code === 'Space' ||
+          e.key === ' ' ||
+          e.key === 'ArrowUp' ||
+          e.key === 'ArrowDown' ||
+          e.key === 'ArrowLeft' ||
+          e.key === 'ArrowRight'
+        ) {
+          e.preventDefault();
+        }
+
+        // Pseudo-fullscreen Esc exit when in explore mode and no modal open
+        if (e.key === 'Escape' && this.mode === 'explore' && this.modalEl.hidden && this.viewport.classList.contains('is-pseudo-fullscreen')) {
+          e.preventDefault();
+          this._toggleFullscreen(false);
+          return;
+        }
+
         // 1. Modal open
         if (!this.modalEl.hidden) {
           if (e.key === 'Escape' || e.key === 'j' || e.key === 'J' || e.key === 'b' || e.key === 'B') {
@@ -1661,6 +1685,10 @@
           this._openProfilesAndRank();
           return;
         }
+        if (e.key === 'z' || e.key === 'Z') {
+          this._toggleFullscreen();
+          return;
+        }
         if (e.key === 'm' || e.key === 'M') {
           if (document.pointerLockElement === this.canvas) {
             document.exitPointerLock?.();
@@ -1672,6 +1700,8 @@
       };
 
       this._onKeyUp = (e) => {
+        if (e.target && e.target.matches('input, textarea, select')) return;
+        if (e.code === 'Space' || e.key === ' ') e.preventDefault();
         const dir = moveMap[e.key];
         if (dir) this.keys.delete(dir);
         if (e.key === 'Shift') this.keys.delete('sprint');
@@ -1681,9 +1711,22 @@
 
       this._onBlur = () => this.keys.clear();
 
-      window.addEventListener('keydown', this._onKeyDown);
-      window.addEventListener('keyup', this._onKeyUp);
+      this._onFullscreenChange = () => {
+        this._syncFullscreenUI();
+        this._onResize();
+        requestAnimationFrame(() => this._onResize());
+      };
+
+      // Blur clicked buttons inside RPG so Space never re-clicks focused buttons
+      this.root.addEventListener('click', (ev) => {
+        const b = ev.target && ev.target.closest && ev.target.closest('button');
+        if (b && document.activeElement === b) b.blur();
+      });
+
+      window.addEventListener('keydown', this._onKeyDown, { capture: true });
+      window.addEventListener('keyup', this._onKeyUp, { capture: true });
       window.addEventListener('blur', this._onBlur);
+      document.addEventListener('fullscreenchange', this._onFullscreenChange);
 
       // Pointer drag OR PointerLock mouse-look + click ground to walk
       let isDown = false;
@@ -1804,19 +1847,57 @@
         });
       }
 
-      this.root.querySelector('#rpgFullBtn')?.addEventListener('click', () => {
-        if (!document.fullscreenElement) {
-          this.viewport.requestFullscreen?.();
-        } else {
-          document.exitFullscreen?.();
-        }
-      });
+      this.root.querySelector('#rpgFullBtn')?.addEventListener('click', () => this._toggleFullscreen());
+      this.root.querySelector('#rpgInnerFullBtn')?.addEventListener('click', () => this._toggleFullscreen());
 
       this.root.querySelector('#rpgCraftExitBtn')?.addEventListener('click', () => this._exitSubMode());
       this.root.querySelector('#rpgModalClose')?.addEventListener('click', () => this._closeModal());
       this.modalEl.addEventListener('click', (e) => {
         if (e.target === this.modalEl) this._closeModal();
       });
+    }
+
+    _isFullscreen() {
+      return document.fullscreenElement === this.viewport || this.viewport.classList.contains('is-pseudo-fullscreen');
+    }
+
+    _syncFullscreenUI() {
+      const full = this._isFullscreen();
+      const topBtn = this.root.querySelector('#rpgFullBtn');
+      const innerTxt = this.root.querySelector('#rpgInnerFullText');
+      const innerBtn = this.root.querySelector('#rpgInnerFullBtn');
+      if (topBtn) topBtn.textContent = full ? '🗗 Thu nhỏ màn hình (Z)' : '⛶ Toàn màn hình (Z)';
+      if (innerTxt) innerTxt.textContent = full ? 'Thu nhỏ' : 'Toàn màn hình';
+      if (innerBtn) innerBtn.classList.toggle('is-active', full);
+    }
+
+    _toggleFullscreen(forceState) {
+      const currentlyFull = this._isFullscreen();
+      const wantFull = typeof forceState === 'boolean' ? forceState : !currentlyFull;
+
+      if (wantFull) {
+        if (this.viewport.requestFullscreen) {
+          this.viewport.requestFullscreen().catch(() => {
+            this.viewport.classList.add('is-pseudo-fullscreen');
+            document.body.style.overflow = 'hidden';
+            this._syncFullscreenUI();
+            this._onResize();
+          });
+        } else {
+          this.viewport.classList.add('is-pseudo-fullscreen');
+          document.body.style.overflow = 'hidden';
+        }
+      } else {
+        if (document.fullscreenElement) {
+          document.exitFullscreen?.().catch(() => {});
+        }
+        this.viewport.classList.remove('is-pseudo-fullscreen');
+        document.body.style.overflow = '';
+      }
+
+      this._syncFullscreenUI();
+      this._onResize();
+      setTimeout(() => this._onResize(), 80);
     }
 
     _cycleCameraMode() {
@@ -3595,10 +3676,13 @@
       if (this.craftCleanup) this.craftCleanup();
       clearTimeout(this._toastTimer);
       if (document.pointerLockElement === this.canvas) document.exitPointerLock?.();
+      if (document.fullscreenElement === this.viewport) document.exitFullscreen?.().catch(() => {});
+      document.body.style.overflow = '';
       window.removeEventListener('resize', this._onResize);
-      window.removeEventListener('keydown', this._onKeyDown);
-      window.removeEventListener('keyup', this._onKeyUp);
+      window.removeEventListener('keydown', this._onKeyDown, { capture: true });
+      window.removeEventListener('keyup', this._onKeyUp, { capture: true });
       window.removeEventListener('blur', this._onBlur);
+      document.removeEventListener('fullscreenchange', this._onFullscreenChange);
       window.removeEventListener('pointermove', this._onPointerMove);
       window.removeEventListener('pointerup', this._onPointerUp);
       if (this.renderer) this.renderer.dispose();

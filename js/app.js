@@ -365,8 +365,8 @@
 
             <div class="testimonials-grid">
               ${DATA.reflections
-                .map(
-                  (r) => `
+        .map(
+          (r) => `
                 <article class="testimonial-card reveal">
                   <div>
                     <div class="testimonial-stars" aria-label="5 sao">★★★★★</div>
@@ -378,8 +378,8 @@
                   </div>
                 </article>
               `
-                )
-                .join('')}
+        )
+        .join('')}
             </div>
           </div>
         </section>
@@ -519,8 +519,8 @@
 
             <div class="villages-3-grid">
               ${items
-                .map(
-                  (item) => `
+        .map(
+          (item) => `
                 <article class="village-card reveal">
                   <a href="#villages/${item.id}" class="village-card-media">
                     <img src="${item.heroImage}" alt="${item.name}" loading="lazy" />
@@ -537,8 +537,8 @@
                   </div>
                 </article>
               `
-                )
-                .join('')}
+        )
+        .join('')}
             </div>
           </div>
         </section>
@@ -570,19 +570,18 @@
               <div class="tiny-rule tiny-rule--left"></div>
               <div class="detail-left-quick">
                 <a href="#soundLabAnchor" class="btn-rect-burgundy" id="btnJumpLab">
-                  ${
-                    item.id === 'cong-chieng'
-                      ? '♪ Thử gõ bộ 6 chiêng bằng'
-                      : item.id === 'gia-gao'
-                        ? '♪ Nghe nhịp chày Bom Bo'
-                        : item.id === 'nha-dai'
-                          ? '✦ Khám phá cấu trúc nhà dài trệt'
-                          : item.id === 'dan-gui'
-                            ? '✦ Khám phá bí quyết đan lồ ô tươi'
-                            : item.id === 'det-tho-cam'
-                              ? '✦ Khám phá kỹ nghệ khung cửi lưng'
-                              : '✦ Khám phá nghi thức mời cần'
-                  }
+                  ${item.id === 'cong-chieng'
+        ? '♪ Thử gõ bộ 6 chiêng bằng'
+        : item.id === 'gia-gao'
+          ? '♪ Nghe nhịp chày Bom Bo'
+          : item.id === 'nha-dai'
+            ? '✦ Khám phá cấu trúc nhà dài trệt'
+            : item.id === 'dan-gui'
+              ? '✦ Khám phá bí quyết đan lồ ô tươi'
+              : item.id === 'det-tho-cam'
+                ? '✦ Khám phá kỹ nghệ khung cửi lưng'
+                : '✦ Khám phá nghi thức mời cần'
+      }
                 </a>
               </div>
             </div>
@@ -601,12 +600,12 @@
                 <!-- Green-ringed interactive 3D hotspot dots matching t_22.0 -->
                 <div class="diorama-hotspots">
                   ${item.dioramaHotspots
-                    .map(
-                      (h, idx) => `
+        .map(
+          (h, idx) => `
                     <button type="button" class="hotspot-dot ${idx === 0 ? 'is-selected' : ''}" data-hotspot="${h.id}" title="${h.title}">${h.label}</button>
                   `
-                    )
-                    .join('')}
+        )
+        .join('')}
                 </div>
 
                 <!-- Floating Info Tooltip Card (matches 00:14 & 00:23) -->
@@ -629,15 +628,15 @@
           <div class="container">
             <div class="detail-spec-grid">
               ${item.specs
-                .map(
-                  (s) => `
+        .map(
+          (s) => `
                 <div>
                   <div class="detail-spec-val">${s.value}</div>
                   <div class="detail-spec-lbl">${s.label}</div>
                 </div>
               `
-                )
-                .join('')}
+        )
+        .join('')}
             </div>
           </div>
         </section>
@@ -651,8 +650,8 @@
 
               <div class="chapter-body">
                 ${item.introParagraphs
-                  .map((p, idx) => `<p class="${idx === 0 ? 'dropcap-para' : ''}">${p}</p>`)
-                  .join('')}
+        .map((p, idx) => `<p class="${idx === 0 ? 'dropcap-para' : ''}">${p}</p>`)
+        .join('')}
               </div>
             </div>
 
@@ -661,9 +660,8 @@
               ${renderSoundLab(item)}
             </div>
 
-            ${
-              item.fieldVideo
-                ? `
+            ${item.fieldVideo
+        ? `
               <div class="field-video-card reveal">
                 <div class="field-video-head">
                   <span class="field-video-badge">● GHI HÌNH KHẢO SÁT THỰC TẾ</span>
@@ -678,8 +676,8 @@
                 </div>
               </div>
             `
-                : ''
-            }
+        : ''
+      }
           </div>
         </section>
 
@@ -692,16 +690,16 @@
 
               <div class="timeline-list">
                 ${item.timeline
-                  .map(
-                    (t) => `
+        .map(
+          (t) => `
                   <div class="timeline-item reveal">
                     <span class="timeline-dot" aria-hidden="true"></span>
                     <h3 class="timeline-era">${t.era}</h3>
                     <p class="timeline-text">${t.text}</p>
                   </div>
                 `
-                  )
-                  .join('')}
+        )
+        .join('')}
               </div>
             </div>
           </div>
@@ -717,8 +715,8 @@
 
             <div class="steps-stack">
               ${item.steps
-                .map(
-                  (st, idx) => `
+        .map(
+          (st, idx) => `
                 <article class="step-row ${idx % 2 === 1 ? 'step-row--rev' : ''} reveal">
                   <div class="step-media">
                     <span class="step-badge">${st.num}</span>
@@ -732,8 +730,8 @@
                   </div>
                 </article>
               `
-                )
-                .join('')}
+        )
+        .join('')}
             </div>
           </div>
         </section>
@@ -746,8 +744,8 @@
 
             <div class="other-row">
               ${others
-                .map(
-                  (o) => `
+        .map(
+          (o) => `
                 <a href="#villages/${o.id}" class="other-card">
                   <img src="${o.heroImage}" alt="${o.name}" loading="lazy" />
                   <div>
@@ -756,8 +754,8 @@
                   </div>
                 </a>
               `
-                )
-                .join('')}
+        )
+        .join('')}
             </div>
 
             <a href="#villages" class="btn-pill-white">Xem Tất Cả Di Sản →</a>
@@ -825,14 +823,14 @@
         </div>
         <div class="gong-rack">
           ${AUDIO.GONG_SCALE.map(
-            (g, i) => `
+        (g, i) => `
             <button type="button" class="gong-pad" data-gong-idx="${i}">
               <span class="gong-disc" style="width:${Math.round(g.size * 0.85)}px; height:${Math.round(g.size * 0.85)}px;"></span>
               <span class="gong-name">${g.name}</span>
               <span class="gong-note">${g.note}</span>
             </button>
           `
-          ).join('')}
+      ).join('')}
         </div>
       `;
     }
@@ -1148,8 +1146,8 @@
 
             <div class="cv-list">
               ${DATA.coreValues
-                .map(
-                  (v) => `
+        .map(
+          (v) => `
                 <article class="cv-row reveal">
                   <div class="cv-num">${v.num}</div>
                   <div class="cv-icon" aria-hidden="true">${iconSvg(v.icon)}</div>
@@ -1162,8 +1160,8 @@
                   </div>
                 </article>
               `
-                )
-                .join('')}
+        )
+        .join('')}
             </div>
           </div>
         </section>
@@ -1214,30 +1212,29 @@
 
             <div class="filter-pills">
               ${cats
-                .map(
-                  (c) => `
+        .map(
+          (c) => `
                 <button type="button" class="filter-pill ${activeStoryCat === c.id ? 'is-active' : ''}" data-cat="${c.id}">
                   ${c.label}
                 </button>
               `
-                )
-                .join('')}
+        )
+        .join('')}
             </div>
 
             <div class="stories-grid">
               ${list.map(renderStoryCard).join('')}
             </div>
 
-            ${
-              vidList.length
-                ? `
+            ${vidList.length
+        ? `
               <div class="field-videos-block reveal">
                 <h2 class="display-heading-coral" style="margin-top: 64px;">Thước Phim Khảo Sát Thực Tế Sóc Bom Bo</h2>
                 <div class="tiny-rule tiny-rule--left"></div>
                 <div class="field-videos-grid">
                   ${vidList
-                    .map(
-                      (v) => `
+          .map(
+            (v) => `
                     <article class="video-tile reveal">
                       <div class="video-tile-media">
                         <video controls preload="metadata" playsinline poster="${v.poster}">
@@ -1251,13 +1248,13 @@
                       </div>
                     </article>
                   `
-                    )
-                    .join('')}
+          )
+          .join('')}
                 </div>
               </div>
             `
-                : ''
-            }
+        : ''
+      }
           </div>
         </section>
       </div>
