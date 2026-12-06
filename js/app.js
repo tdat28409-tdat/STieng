@@ -324,12 +324,12 @@
               <div>
                 <h2 class="display-heading-coral">Sóc Bom Bo — Nhịp Làng 3D</h2>
                 <p class="home-rpg-desc">
-                  Hóa thân thành cư dân S'tiêng dạo bước tự do trong không gian buôn sóc 3D thời gian thực: gặp gỡ 6 nghệ nhân, tự tay đầm nền dựng nhà dài trệt sát đất, dệt khung cửi buộc lưng, giã gạo nhịp chày đôi, ủ rượu cần men lá rừng, chuốt nan đan gùi lồ ô tươi và hòa tấu bộ 6 chiêng bằng.
+                  Hóa thân thành cư dân S'tiêng góc nhìn sau vai hoặc thứ nhất: cầm dao xà gạc và đuốc lồ ô đi rừng chặt lồ ô tươi, lên đồi gặt lúa nếp rẫy, múc nước suối cang tre rồi dùng tổ hợp phím thực hành dựng nhà dài trệt sát đất, dệt khung cửi lưng, giã gạo J–K–L và đánh bộ 6 chiêng bằng phím 1–6.
                 </p>
                 <div class="home-rpg-badges">
-                  <span>🏃 Đi bộ 3D &amp; Xoay góc nhìn 360°</span>
-                  <span>🔥 6 nhiệm vụ nghề truyền thống</span>
-                  <span>📖 Mở khóa Sổ tay &amp; Cấp bậc tay nghề</span>
+                  <span>🎮 Góc nhìn Sau vai / Thứ nhất (Phím V)</span>
+                  <span>⌨ Làm nghề bằng tổ hợp phím trực tiếp</span>
+                  <span>🏹 Đi rừng &amp; suối thu hoạch vào Gùi Sah</span>
                 </div>
                 <a href="#nhap-vai" class="btn-pill-crimson">Bước vào làng 3D ngay →</a>
               </div>
@@ -1355,9 +1355,9 @@
     }
   });
 
-  function renderVillageRPG() {
+  function renderVillageRPG(subTarget) {
     if (window.BomboVillageRPG) {
-      activeRPG = new window.BomboVillageRPG(appMain);
+      activeRPG = new window.BomboVillageRPG(appMain, subTarget || '');
     }
   }
 
@@ -1380,7 +1380,7 @@
       renderVillages();
     } else if (head === 'nhap-vai' || head === 'game') {
       updateNavState('nhap-vai');
-      renderVillageRPG();
+      renderVillageRPG(parts[1]);
     } else if (head === 'gioi-thieu' || head === 've-bom-bo') {
       updateNavState('gioi-thieu');
       renderAbout();
