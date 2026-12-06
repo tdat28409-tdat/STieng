@@ -421,6 +421,23 @@
     } catch (_) {}
   }
 
+  // Physical scan-code normalizer (100% immune to Vietnamese UniKey/EVKey Telex & Shift/CapsLock!)
+  function normKey(e) {
+    const c = e.code || '';
+    if (c === 'ArrowUp') return 'ARROWUP';
+    if (c === 'ArrowDown') return 'ARROWDOWN';
+    if (c === 'ArrowLeft') return 'ARROWLEFT';
+    if (c === 'ArrowRight') return 'ARROWRIGHT';
+    if (c.startsWith('Key') && c.length === 4) return c.slice(3);
+    if (c.startsWith('Digit') && c.length === 6) return c.slice(5);
+    if (c.startsWith('Numpad') && c.length === 7 && c[6] >= '0' && c[6] <= '9') return c.slice(6);
+    if (c === 'Space') return 'SPACE';
+    if (c === 'ShiftLeft' || c === 'ShiftRight') return 'SHIFT';
+    if (c === 'Escape') return 'ESCAPE';
+    if (c === 'Enter' || c === 'NumpadEnter') return 'ENTER';
+    return (e.key || '').toUpperCase();
+  }
+
   function sfxTone(freq = 440, dur = 0.14, type = 'triangle', vol = 0.12) {
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -455,6 +472,8 @@
 
       // Movement & Physics state
       this.keys = new Set();
+      this.keyLastSeen = {};
+      this.touchDirs = new Set();
       this.playerPos = new THREE.Vector3(0, 0, -2.2);
       this.playerVelY = 0;
       this.onGround = true;
@@ -1552,31 +1571,40 @@
       };
       window.addEventListener('resize', this._onResize);
 
-      const moveMap = {
-        w: 'up', W: 'up', ArrowUp: 'up',
-        s: 'down', S: 'down', ArrowDown: 'down',
-        a: 'left', A: 'left', ArrowLeft: 'left',
-        d: 'right', D: 'right', ArrowRight: 'right'
+      const moveCodeMap = {
+        KeyW: 'up', ArrowUp: 'up',
+        KeyS: 'down', ArrowDown: 'down',
+        KeyA: 'left', ArrowLeft: 'left',
+        KeyD: 'right', ArrowRight: 'right'
       };
+      const moveKeyFallback = {
+        w: 'up', W: 'up', ư: 'up', Ư: 'up', ArrowUp: 'up',
+        s: 'down', S: 'down', ArrowDown: 'down',
+        a: 'left', A: 'left', ă: 'left', Ă: 'left', â: 'left', Â: 'left', ArrowLeft: 'left',
+        d: 'right', D: 'right', đ: 'right', Đ: 'right', ArrowRight: 'right'
+      };
+      const getMoveDir = (e) => moveCodeMap[e.code] || moveKeyFallback[e.key] || null;
 
       this._onKeyDown = (e) => {
         if (this.destroyed) return;
         if (e.target && e.target.matches('input, textarea, select')) return;
 
+        const nk = normKey(e);
+
         // Prevent Space & Arrow keys from EVER scrolling the page while on #nhap-vai!
         if (
-          e.code === 'Space' ||
+          nk === 'SPACE' ||
           e.key === ' ' ||
-          e.key === 'ArrowUp' ||
-          e.key === 'ArrowDown' ||
-          e.key === 'ArrowLeft' ||
-          e.key === 'ArrowRight'
+          nk === 'ARROWUP' ||
+          nk === 'ARROWDOWN' ||
+          nk === 'ARROWLEFT' ||
+          nk === 'ARROWRIGHT'
         ) {
           e.preventDefault();
         }
 
         // Pseudo-fullscreen Esc exit when in explore mode and no modal open
-        if (e.key === 'Escape' && this.mode === 'explore' && this.modalEl.hidden && this.viewport.classList.contains('is-pseudo-fullscreen')) {
+        if (nk === 'ESCAPE' && this.mode === 'explore' && this.modalEl.hidden && this.viewport.classList.contains('is-pseudo-fullscreen')) {
           e.preventDefault();
           this._toggleFullscreen(false);
           return;
@@ -1584,7 +1612,7 @@
 
         // 1. Modal open
         if (!this.modalEl.hidden) {
-          if (e.key === 'Escape' || e.key === 'j' || e.key === 'J' || e.key === 'b' || e.key === 'B') {
+          if (nk === 'ESCAPE' || nk === 'J' || nk === 'B') {
             this._closeModal();
           }
           return;
@@ -1592,16 +1620,16 @@
 
         // 2. NPC Dialogue choices via keyboard!
         if (this.mode === 'dialogue') {
-          if (e.key === 'Escape') {
+          if (nk === 'ESCAPE') {
             e.preventDefault();
             this._exitSubMode();
-          } else if (e.key === '1' || e.key === 'e' || e.key === 'E' || e.key === 'Enter') {
+          } else if (nk === '1' || nk === 'E' || nk === 'ENTER') {
             e.preventDefault();
             this.dlgPanel.querySelector('[data-dlg-idx="0"]')?.click();
-          } else if (e.key === '2') {
+          } else if (nk === '2') {
             e.preventDefault();
             this.dlgPanel.querySelector('[data-dlg-idx="1"]')?.click();
-          } else if (e.key === '3') {
+          } else if (nk === '3') {
             e.preventDefault();
             this.dlgPanel.querySelector('[data-dlg-idx="2"]')?.click();
           }
@@ -1610,16 +1638,16 @@
 
         // 3. Active 3D Craft or Win Banner
         if (this.mode === 'craft' || this.mode === 'win') {
-          if (e.key === 'Escape') {
+          if (nk === 'ESCAPE') {
             e.preventDefault();
             this._exitSubMode();
             return;
           }
           if (this.mode === 'win') {
-            if (e.key === 'e' || e.key === 'E' || e.key === 'Enter' || e.code === 'Space') {
+            if (nk === 'E' || nk === 'ENTER' || nk === 'SPACE') {
               e.preventDefault();
               this._exitSubMode();
-            } else if (e.key === 'r' || e.key === 'R') {
+            } else if (nk === 'R') {
               e.preventDefault();
               this.craftBody.querySelector('#rpgWinRetry')?.click();
             }
@@ -1627,27 +1655,31 @@
           return;
         }
 
-        // 4. Explore Mode Global Hotkeys
-        const dir = moveMap[e.key];
+        // 4. Explore Mode Global Hotkeys (using physical e.code so UniKey/Telex never sticks!)
+        const dir = getMoveDir(e);
         if (dir) {
           this.keys.add(dir);
+          this.keyLastSeen[dir] = performance.now();
           this.walkTarget = null;
           e.preventDefault();
           return;
         }
-        if (e.key === 'Shift') {
+        if (nk === 'SHIFT') {
           this.keys.add('sprint');
+          this.keyLastSeen.sprint = performance.now();
           return;
         }
-        if (e.key === 'q' || e.key === 'Q') {
+        if (nk === 'Q') {
           this.keys.add('camL');
+          this.keyLastSeen.camL = performance.now();
           return;
         }
-        if (e.key === 'c' || e.key === 'C') {
+        if (nk === 'C') {
           this.keys.add('camR');
+          this.keyLastSeen.camR = performance.now();
           return;
         }
-        if (e.code === 'Space') {
+        if (nk === 'SPACE') {
           e.preventDefault();
           if (this.onGround) {
             this.playerVelY = 4.9;
@@ -1656,40 +1688,40 @@
           }
           return;
         }
-        if (e.key >= '1' && e.key <= '4') {
-          this._selectTool(Number(e.key) - 1);
+        if (nk >= '1' && nk <= '4' && nk.length === 1) {
+          this._selectTool(Number(nk) - 1);
           return;
         }
-        if (e.key === 'e' || e.key === 'E' || e.key === 'f' || e.key === 'F') {
+        if (nk === 'E' || nk === 'F') {
           e.preventDefault();
           this._interactNearest();
           return;
         }
-        if (e.key === 'v' || e.key === 'V') {
+        if (nk === 'V') {
           this._cycleCameraMode();
           return;
         }
-        if (e.key === 'n' || e.key === 'N') {
+        if (nk === 'N') {
           this._toggleNight();
           return;
         }
-        if (e.key === 'j' || e.key === 'J') {
+        if (nk === 'J') {
           this._openQuestLogModal();
           return;
         }
-        if (e.key === 'b' || e.key === 'B') {
+        if (nk === 'B') {
           this._openCodex();
           return;
         }
-        if (e.key === 'p' || e.key === 'P') {
+        if (nk === 'P') {
           this._openProfilesAndRank();
           return;
         }
-        if (e.key === 'z' || e.key === 'Z') {
+        if (nk === 'Z') {
           this._toggleFullscreen();
           return;
         }
-        if (e.key === 'm' || e.key === 'M') {
+        if (nk === 'M') {
           if (document.pointerLockElement === this.canvas) {
             document.exitPointerLock?.();
           } else {
@@ -1701,17 +1733,30 @@
 
       this._onKeyUp = (e) => {
         if (e.target && e.target.matches('input, textarea, select')) return;
-        if (e.code === 'Space' || e.key === ' ') e.preventDefault();
-        const dir = moveMap[e.key];
-        if (dir) this.keys.delete(dir);
-        if (e.key === 'Shift') this.keys.delete('sprint');
-        if (e.key === 'q' || e.key === 'Q') this.keys.delete('camL');
-        if (e.key === 'c' || e.key === 'C') this.keys.delete('camR');
+        const nk = normKey(e);
+        if (nk === 'SPACE' || e.key === ' ') e.preventDefault();
+        const dirByCode = moveCodeMap[e.code];
+        const dirByKey = moveKeyFallback[e.key];
+        if (dirByCode) this.keys.delete(dirByCode);
+        if (dirByKey) this.keys.delete(dirByKey);
+        if (nk === 'SHIFT' || e.key === 'Shift') this.keys.delete('sprint');
+        if (nk === 'Q') this.keys.delete('camL');
+        if (nk === 'C') this.keys.delete('camR');
       };
 
-      this._onBlur = () => this.keys.clear();
+      this._clearAllMove = () => {
+        this.keys.clear();
+        this.touchDirs.clear();
+        this.keyLastSeen = {};
+        this.walkTarget = null;
+      };
+
+      this._onVisibility = () => {
+        if (document.hidden) this._clearAllMove();
+      };
 
       this._onFullscreenChange = () => {
+        this._clearAllMove();
         this._syncFullscreenUI();
         this._onResize();
         requestAnimationFrame(() => this._onResize());
@@ -1725,7 +1770,10 @@
 
       window.addEventListener('keydown', this._onKeyDown, { capture: true });
       window.addEventListener('keyup', this._onKeyUp, { capture: true });
-      window.addEventListener('blur', this._onBlur);
+      window.addEventListener('blur', this._clearAllMove);
+      window.addEventListener('contextmenu', this._clearAllMove);
+      document.addEventListener('visibilitychange', this._onVisibility);
+      document.addEventListener('pointerlockchange', this._clearAllMove);
       document.addEventListener('fullscreenchange', this._onFullscreenChange);
 
       // Pointer drag OR PointerLock mouse-look + click ground to walk
@@ -1760,27 +1808,8 @@
         }
       };
 
-      this._onPointerUp = (e) => {
-        if (!isDown) return;
+      this._onPointerUp = () => {
         isDown = false;
-        if (!dragged && e.target === this.canvas && this.mode === 'explore' && document.pointerLockElement !== this.canvas) {
-          const rect = this.canvas.getBoundingClientRect();
-          const ndc = new THREE.Vector2(
-            ((e.clientX - rect.left) / rect.width) * 2 - 1,
-            -((e.clientY - rect.top) / rect.height) * 2 + 1
-          );
-          this.raycaster.setFromCamera(ndc, this.camera);
-          const hits = this.raycaster.intersectObject(this.groundMesh);
-          if (hits.length) {
-            const pt = hits[0].point;
-            this.walkTarget = new THREE.Vector3(
-              Math.max(-21, Math.min(21, pt.x)),
-              0,
-              Math.max(-16, Math.min(13.2, pt.z))
-            );
-            this._spawnShockwave(this.walkTarget.x, this._terrainHeight(this.walkTarget.x, this.walkTarget.z) + 0.06, this.walkTarget.z);
-          }
-        }
       };
 
       window.addEventListener('pointermove', this._onPointerMove);
@@ -1802,10 +1831,10 @@
         btn.addEventListener('pointerdown', (e) => {
           e.preventDefault();
           btn.setPointerCapture(e.pointerId);
-          this.keys.add(dir);
+          this.touchDirs.add(dir);
           this.walkTarget = null;
         });
-        const clr = () => this.keys.delete(dir);
+        const clr = () => this.touchDirs.delete(dir);
         btn.addEventListener('pointerup', clr);
         btn.addEventListener('pointercancel', clr);
         btn.addEventListener('lostpointercapture', clr);
@@ -2105,6 +2134,8 @@
         this.craftCleanup = null;
       }
       this.craftSession++;
+      this.keys.clear();
+      this.walkTarget = null;
       this.mode = 'explore';
       this.camFocusOverride = null;
       this.dlgPanel.hidden = true;
@@ -2123,6 +2154,8 @@
         this.craftCleanup = null;
       }
       this.craftSession++;
+      this.keys.clear();
+      this.walkTarget = null;
       this.mode = 'craft';
       this.dlgPanel.hidden = true;
       this.exploreHud.hidden = true;
@@ -2382,11 +2415,12 @@
       raf = requestAnimationFrame(tick);
 
       const onKey = (e) => {
-        if (e.code === 'Space') {
+        const nk = normKey(e);
+        if (nk === 'SPACE') {
           e.preventDefault();
           handleInput('SPACE');
         } else {
-          handleInput(e.key.toUpperCase());
+          handleInput(nk);
         }
       };
       window.addEventListener('keydown', onKey);
@@ -2493,8 +2527,9 @@
       };
 
       const onKey = (e) => {
-        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
-        onInput(e.key.toUpperCase());
+        const nk = normKey(e);
+        if (['ARROWUP', 'ARROWDOWN', 'ARROWLEFT', 'ARROWRIGHT'].includes(nk)) e.preventDefault();
+        onInput(nk);
       };
       window.addEventListener('keydown', onKey);
       this.craftCleanup = () => window.removeEventListener('keydown', onKey);
@@ -2649,9 +2684,10 @@
       raf = requestAnimationFrame(tick);
 
       const onKey = (e) => {
-        if (['ArrowLeft', 'ArrowDown', 'ArrowRight', 'ArrowUp'].includes(e.key)) e.preventDefault();
-        if (phase === 1 && e.key === 'ArrowRight') onHit('D');
-        else onHit(e.key.toUpperCase());
+        const nk = normKey(e);
+        if (['ARROWLEFT', 'ARROWDOWN', 'ARROWRIGHT', 'ARROWUP'].includes(nk)) e.preventDefault();
+        if (phase === 1 && nk === 'ARROWRIGHT') onHit('D');
+        else onHit(nk);
       };
       window.addEventListener('keydown', onKey);
       this.craftCleanup = () => {
@@ -2801,7 +2837,8 @@
       raf = requestAnimationFrame(tick);
 
       const onDown = (e) => {
-        if (e.code === 'Space') {
+        const nk = normKey(e);
+        if (nk === 'SPACE') {
           e.preventDefault();
           if (stage === 2) {
             if (!e.repeat) pouring = true;
@@ -2809,11 +2846,11 @@
             hitKey('SPACE');
           }
         } else {
-          hitKey(e.key.toUpperCase());
+          hitKey(nk);
         }
       };
       const onUp = (e) => {
-        if (e.code === 'Space' && stage === 2) releasePour();
+        if (normKey(e) === 'SPACE' && stage === 2) releasePour();
       };
       window.addEventListener('keydown', onDown);
       window.addEventListener('keyup', onUp);
@@ -2929,8 +2966,9 @@
       };
 
       const onKey = (e) => {
-        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
-        onKeyHit(e.code === 'Space' ? 'SPACE' : e.key.toUpperCase());
+        const nk = normKey(e);
+        if (['ARROWUP', 'ARROWDOWN', 'ARROWLEFT', 'ARROWRIGHT', 'SPACE'].includes(nk)) e.preventDefault();
+        onKeyHit(nk);
       };
       window.addEventListener('keydown', onKey);
       this.craftCleanup = () => window.removeEventListener('keydown', onKey);
@@ -3099,25 +3137,26 @@
       };
 
       const onDown = (e) => {
-        if (e.key >= '1' && e.key <= '6') {
+        const nk = normKey(e);
+        if (nk >= '1' && nk <= '6' && nk.length === 1) {
           e.preventDefault();
-          strikeGong(Number(e.key) - 1);
-        } else if (e.code === 'Space') {
+          strikeGong(Number(nk) - 1);
+        } else if (nk === 'SPACE') {
           e.preventDefault();
           mutedMode = !mutedMode;
           renderUI();
-        } else if (e.key === 'Shift' && !shiftHeld) {
+        } else if (nk === 'SHIFT' && !shiftHeld) {
           shiftHeld = true;
           renderUI();
-        } else if (e.key === 'r' || e.key === 'R') {
+        } else if (nk === 'R') {
           playDemo();
-        } else if (e.key === 'g' || e.key === 'G') {
+        } else if (nk === 'G') {
           freeJam = !freeJam;
           renderUI();
         }
       };
       const onUp = (e) => {
-        if (e.key === 'Shift') {
+        if (normKey(e) === 'SHIFT') {
           shiftHeld = false;
           if (this.mode === 'craft') renderUI();
         }
@@ -3425,6 +3464,13 @@
       this.lastTime = now;
       const t = now * 0.001;
 
+      // Self-heal any dropped OS/IME keyup (Windows max repeat delay is 1.0s; >1.35s without repeat = released)
+      ['up', 'down', 'left', 'right', 'sprint', 'camL', 'camR'].forEach((k) => {
+        if (this.keys.has(k) && now - (this.keyLastSeen[k] || 0) > 1350) {
+          this.keys.delete(k);
+        }
+      });
+
       // Keyboard camera yaw [Q] / [C]
       if (this.mode === 'explore' && this.modalEl.hidden) {
         if (this.keys.has('camL')) this.targetCamYaw += 1.9 * dt;
@@ -3436,8 +3482,12 @@
       const sprinting = this.keys.has('sprint') && this.stamina > 4;
 
       if (this.mode === 'explore' && this.modalEl.hidden) {
-        const fwd = (this.keys.has('up') ? 1 : 0) - (this.keys.has('down') ? 1 : 0);
-        const side = (this.keys.has('right') ? 1 : 0) - (this.keys.has('left') ? 1 : 0);
+        const hasUp = this.keys.has('up') || this.touchDirs.has('up');
+        const hasDown = this.keys.has('down') || this.touchDirs.has('down');
+        const hasRight = this.keys.has('right') || this.touchDirs.has('right');
+        const hasLeft = this.keys.has('left') || this.touchDirs.has('left');
+        const fwd = (hasUp ? 1 : 0) - (hasDown ? 1 : 0);
+        const side = (hasRight ? 1 : 0) - (hasLeft ? 1 : 0);
 
         if (fwd || side) {
           const moveAngle = Math.atan2(side, -fwd) + this.camYaw;
@@ -3453,11 +3503,13 @@
             }
           }
         } else if (this.walkTarget) {
-          const dx = this.walkTarget.x - this.playerPos.x;
-          const dz = this.walkTarget.z - this.playerPos.z;
+          const prevX = this.playerPos.x;
+          const prevZ = this.playerPos.z;
+          const dx = this.walkTarget.x - prevX;
+          const dz = this.walkTarget.z - prevZ;
           const dist = Math.hypot(dx, dz);
           const step = 6.2 * dt;
-          if (dist <= Math.max(step, 0.16)) {
+          if (dist <= Math.max(step, 0.2)) {
             this.playerPos.x = this.walkTarget.x;
             this.playerPos.z = this.walkTarget.z;
             this.walkTarget = null;
@@ -3470,9 +3522,14 @@
         }
 
         // Clamp bounds (can walk down to stream bank z = 12.8, or cross central bridge x in [-1.1, 1.1])
+        const unclampedX = this.playerPos.x;
+        const unclampedZ = this.playerPos.z;
         this.playerPos.x = Math.max(-21.5, Math.min(21.5, this.playerPos.x));
         const maxZ = Math.abs(this.playerPos.x) < 1.2 ? 16.5 : 12.7;
         this.playerPos.z = Math.max(-16.5, Math.min(maxZ, this.playerPos.z));
+        if (this.walkTarget && (this.playerPos.x !== unclampedX || this.playerPos.z !== unclampedZ)) {
+          this.walkTarget = null;
+        }
       }
 
       if (!sprinting || !moving) {
@@ -3681,7 +3738,10 @@
       window.removeEventListener('resize', this._onResize);
       window.removeEventListener('keydown', this._onKeyDown, { capture: true });
       window.removeEventListener('keyup', this._onKeyUp, { capture: true });
-      window.removeEventListener('blur', this._onBlur);
+      window.removeEventListener('blur', this._clearAllMove);
+      window.removeEventListener('contextmenu', this._clearAllMove);
+      document.removeEventListener('visibilitychange', this._onVisibility);
+      document.removeEventListener('pointerlockchange', this._clearAllMove);
       document.removeEventListener('fullscreenchange', this._onFullscreenChange);
       window.removeEventListener('pointermove', this._onPointerMove);
       window.removeEventListener('pointerup', this._onPointerUp);
