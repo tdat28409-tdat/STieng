@@ -4794,6 +4794,7 @@ button {
 }
 
 .contrib-form input[type='text'],
+.contrib-form input[type='password'],
 .contrib-form select,
 .contrib-form textarea {
   padding: 10px 13px;
