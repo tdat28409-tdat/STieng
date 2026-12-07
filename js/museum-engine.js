@@ -274,47 +274,25 @@
     const src = ctx.getImageData(0, 0, w, h);
     const sData = src.data;
 
-    // 1. Find 1% - 99% luminance bounds for gentle auto-contrast & clarity
-    const hist = new Uint32Array(256);
-    for (let i = 0; i < sData.length; i += 4) {
-      const l = Math.min(255, Math.round(0.299 * sData[i] + 0.587 * sData[i + 1] + 0.114 * sData[i + 2]));
-      hist[l]++;
-    }
-    const totalPx = w * h;
-    let lo = 0;
-    let hi = 255;
-    let acc = 0;
-    for (let i = 0; i < 256; i++) {
-      acc += hist[i];
-      if (acc >= totalPx * 0.01) {
-        lo = i;
-        break;
-      }
-    }
-    acc = 0;
-    for (let i = 255; i >= 0; i--) {
-      acc += hist[i];
-      if (acc >= totalPx * 0.01) {
-        hi = i;
-        break;
-      }
-    }
-    const span = Math.max(48, hi - lo);
-    const gain = Math.min(1.45, 245 / span);
-
-    // Build contrast-stretched buffer
+    // 1. Preserve natural exposure; apply only mild contrast lift if image is genuinely hazy
     const stretched = new Uint8ClampedArray(sData.length);
-    for (let i = 0; i < sData.length; i += 4) {
-      stretched[i] = Math.min(255, Math.max(0, (sData[i] - lo) * gain + 4));
-      stretched[i + 1] = Math.min(255, Math.max(0, (sData[i + 1] - lo) * gain + 4));
-      stretched[i + 2] = Math.min(255, Math.max(0, (sData[i + 2] - lo) * gain + 2));
-      stretched[i + 3] = 255;
+    if (metrics.stdDev < 30) {
+      const cFactor = 1.08;
+      for (let i = 0; i < sData.length; i += 4) {
+        for (let c = 0; c < 3; c++) {
+          const v = 128 + (sData[i + c] - 128) * cFactor;
+          stretched[i + c] = v < 0 ? 0 : v > 255 ? 255 : v;
+        }
+        stretched[i + 3] = 255;
+      }
+    } else {
+      stretched.set(sData);
     }
 
-    // 2. 3x3 Unsharp-mask sharpening kernel for crisp heritage details
+    // 2. Crisp 3x3 Unsharp-mask sharpening kernel without blowing out highlights
     const out = ctx.createImageData(w, h);
     const oData = out.data;
-    const amount = 0.38;
+    const amount = 0.42;
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
         const idx = (y * w + x) * 4;
@@ -422,6 +400,9 @@
       });
       const ct = res.headers.get('content-type') || '';
       if (!ct.includes('application/json')) {
+        if (res.status >= 500) {
+          throw new Error(`Máy chủ gặp lỗi (HTTP ${res.status}). Vui lòng thử lại hoặc báo quản trị viên.`);
+        }
         throw new Error('NO_BACKEND');
       }
       const data = await res.json();
@@ -548,34 +529,34 @@
 
       const st = loadStore();
 
-      // Prefer real Backend AI + Pillow Screening when server.py is connected
-      if (_server.connected) {
+      // Send unmodified natural origDataUrl to Server so Pillow performs a single clean sharpening pass
+      if (_server.connected || location.protocol.startsWith('http')) {
         try {
-          const pre = applyClarityEnhancement(img);
           const sres = await apiJson('/api/ai/screen', {
             method: 'POST',
             body: JSON.stringify({
-              imageDataUrl: pre.enhancedDataUrl,
+              imageDataUrl: origDataUrl,
               cat,
               hint: userHint,
               geminiKey: st.geminiKey || ''
             })
           });
           if (sres && sres.ok) {
+            _server.connected = true;
             if (!sres.approved) {
               return { approved: false, reason: sres.reason || 'Ảnh chưa đạt bộ lọc.' };
             }
             return {
               approved: true,
               origDataUrl,
-              enhancedDataUrl: sres.enhancedDataUrl || pre.enhancedDataUrl,
-              width: sres.width || pre.width,
-              height: sres.height || pre.height,
+              enhancedDataUrl: sres.enhancedDataUrl || origDataUrl,
+              width: sres.width || natW,
+              height: sres.height || natH,
               title: sres.title,
               description: sres.description,
               aiEngine: sres.aiEngine,
               aiReason: sres.aiReason || '',
-              metrics: sres.metrics || pre.metrics
+              metrics: sres.metrics
             };
           }
         } catch (_) {

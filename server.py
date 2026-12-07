@@ -20,7 +20,7 @@ from typing import Any
 
 import requests
 from flask import Flask, jsonify, request, send_from_directory
-from PIL import Image, ImageFilter, ImageOps, ImageStat
+from PIL import Image, ImageEnhance, ImageFilter, ImageOps, ImageStat
 
 try:
     from dotenv import load_dotenv
@@ -109,7 +109,10 @@ def query_db(sql: str, params: tuple[Any, ...] = (), fetch: str = "all"):
     conn = get_conn()
     try:
         cur = conn.cursor()
-        cur.execute(adapted, params)
+        if params:
+            cur.execute(adapted, params)
+        else:
+            cur.execute(adapted)
         if fetch == "one":
             row = cur.fetchone()
             out = dict(row) if row is not None else None
@@ -263,7 +266,7 @@ def serialize_review(row: dict[str, Any]) -> dict[str, Any]:
 
 
 def next_contrib_code() -> str:
-    rows = query_db("SELECT code FROM exhibits WHERE code LIKE 'SBB-CD-%'", fetch="all")
+    rows = query_db("SELECT code FROM exhibits WHERE code LIKE %s", ("SBB-CD-%",), fetch="all")
     max_num = 0
     for r in rows:
         try:
@@ -309,9 +312,10 @@ def enhance_and_measure_image(img: Image.Image) -> tuple[str, int, int, dict[str
     r_m, g_m, b_m = rgb_stat.mean
     warm_ratio = max(0.0, min(1.0, 0.5 + ((r_m + g_m) * 0.5 - b_m) / 90.0))
 
-    # Clarity enhancement: 1% autocontrast + gentle unsharp mask
-    enhanced = ImageOps.autocontrast(img, cutoff=1)
-    enhanced = enhanced.filter(ImageFilter.UnsharpMask(radius=1.4, percent=125, threshold=2))
+    # Gentle detail clarity preserving original natural exposure (never over-brighten)
+    enhanced = img.filter(ImageFilter.UnsharpMask(radius=1.2, percent=95, threshold=3))
+    if std_dev < 32:
+        enhanced = ImageEnhance.Contrast(enhanced).enhance(1.06)
 
     buf = io.BytesIO()
     enhanced.save(buf, format="JPEG", quality=86, optimize=True)
