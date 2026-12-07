@@ -1499,7 +1499,7 @@
                 Không gian trưng bày toàn bộ tư liệu ảnh thực tế, thước phim khảo sát và những khoảnh khắc do cộng đồng đóng góp (đã qua AI lọc nội dung &amp; tăng độ sắc nét). Mỗi hiện vật mang một mã lưu trữ riêng biệt.
               </p>
               <div class="museum-hero-actions">
-                <a href="#dong-gop" class="btn-pill-crimson">📷 Đăng nhập &amp; Gửi ảnh vào Bảo tàng →</a>
+                <a href="#dong-gop" class="btn-pill-crimson">Đăng nhập &amp; Gửi ảnh vào Bảo tàng →</a>
                 <a href="#dong-gop/gop-y" class="btn-pill-outline-crimson">★ Góp ý &amp; Đánh giá</a>
               </div>
             </div>
