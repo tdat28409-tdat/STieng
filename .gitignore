@@ -22,3 +22,8 @@ node_modules/
 Hinhanh/
 Noidung/
 
+# Local SQLite database & Python cache
+data/
+__pycache__/
+*.pyc
+

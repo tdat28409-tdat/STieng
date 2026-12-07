@@ -372,8 +372,39 @@
   }
 
   // =========================================================================
-  // PUBLIC MUSEUM API (window.BOMBO_MUSEUM)
+  // SERVER DATABASE SYNC & PUBLIC MUSEUM API (window.BOMBO_MUSEUM)
   // =========================================================================
+  const ADMIN_SS_KEY = 'stieng_bombo_admin_auth';
+  const _server = {
+    checked: false,
+    connected: false,
+    dbMode: 'local',
+    geminiConfigured: false,
+    pendingCount: 0,
+    approvedContributions: [],
+    myContributions: [],
+    reviews: null
+  };
+
+  async function apiJson(url, options = {}) {
+    const res = await fetch(url, {
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(options.headers || {})
+      }
+    });
+    const ct = res.headers.get('content-type') || '';
+    if (!ct.includes('application/json')) {
+      throw new Error('NO_BACKEND');
+    }
+    const data = await res.json();
+    if (!res.ok && data && data.error) {
+      return { _httpError: true, status: res.status, ...data };
+    }
+    return data;
+  }
+
   const Museum = {
     CAT_LABELS,
     CAT_META,
@@ -382,20 +413,66 @@
       return loadStore();
     },
 
+    getServerStatus() {
+      return {
+        checked: _server.checked,
+        connected: _server.connected,
+        dbMode: _server.dbMode,
+        geminiConfigured: _server.geminiConfigured,
+        pendingCount: _server.pendingCount
+      };
+    },
+
+    async syncFromServer() {
+      const user = this.getCurrentUser();
+      const contact = user ? user.contact : '';
+      try {
+        const q = contact ? `?contact=${encodeURIComponent(contact)}` : '';
+        const data = await apiJson(`/api/museum/bootstrap${q}`, { method: 'GET' });
+        if (data && data.ok) {
+          _server.checked = true;
+          _server.connected = true;
+          _server.dbMode = data.dbMode || 'sqlite';
+          _server.geminiConfigured = Boolean(data.geminiConfigured);
+          _server.pendingCount = Number(data.pendingCount || 0);
+          _server.approvedContributions = Array.isArray(data.approvedContributions) ? data.approvedContributions : [];
+          _server.myContributions = Array.isArray(data.myContributions) ? data.myContributions : [];
+          _server.reviews = Array.isArray(data.reviews) ? data.reviews : null;
+          return true;
+        }
+      } catch (_) {
+        _server.checked = true;
+        _server.connected = false;
+        _server.dbMode = 'local';
+      }
+      return false;
+    },
+
     getCurrentUser() {
       return loadStore().currentUser;
     },
 
-    loginOrRegister(displayName, contact) {
+    async loginOrRegister(displayName, contact) {
       const name = (displayName || '').trim();
       const idKey = (contact || '').trim().toLowerCase();
       if (!name || !idKey) {
         return { ok: false, error: 'Vui lòng nhập đầy đủ Tên hiển thị và Email / SĐT!' };
       }
+
+      let serverUser = null;
+      try {
+        const res = await apiJson('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ name, contact: idKey })
+        });
+        if (res && res._httpError) return { ok: false, error: res.error };
+        if (res && res.ok && res.user) serverUser = res.user;
+      } catch (_) {}
+
       const st = loadStore();
       let acc = st.accounts.find((a) => a.contact === idKey);
       if (!acc) {
-        acc = {
+        acc = serverUser || {
           id: `u-${Date.now()}`,
           name,
           contact: idKey,
@@ -407,6 +484,7 @@
       }
       st.currentUser = acc;
       saveStore(st);
+      if (serverUser) await this.syncFromServer();
       return { ok: true, user: acc };
     },
 
@@ -414,6 +492,7 @@
       const st = loadStore();
       st.currentUser = null;
       saveStore(st);
+      _server.myContributions = [];
     },
 
     setGeminiKey(key) {
@@ -433,6 +512,43 @@
           approved: false,
           reason: `Ảnh quá nhỏ (${natW}×${natH}px). Bộ lọc AI yêu cầu ảnh rõ tối thiểu ${origW_min}×${origW_min}px.`
         };
+      }
+
+      const st = loadStore();
+
+      // Prefer real Backend AI + Pillow Screening when server.py is connected
+      if (_server.connected) {
+        try {
+          const pre = applyClarityEnhancement(img);
+          const sres = await apiJson('/api/ai/screen', {
+            method: 'POST',
+            body: JSON.stringify({
+              imageDataUrl: pre.enhancedDataUrl,
+              cat,
+              hint: userHint,
+              geminiKey: st.geminiKey || ''
+            })
+          });
+          if (sres && sres.ok) {
+            if (!sres.approved) {
+              return { approved: false, reason: sres.reason || 'Ảnh chưa đạt bộ lọc.' };
+            }
+            return {
+              approved: true,
+              origDataUrl,
+              enhancedDataUrl: sres.enhancedDataUrl || pre.enhancedDataUrl,
+              width: sres.width || pre.width,
+              height: sres.height || pre.height,
+              title: sres.title,
+              description: sres.description,
+              aiEngine: sres.aiEngine,
+              aiReason: sres.aiReason || '',
+              metrics: sres.metrics || pre.metrics
+            };
+          }
+        } catch (_) {
+          // Fallback to client pipeline if transient error
+        }
       }
 
       const { enhancedDataUrl, width, height, metrics } = applyClarityEnhancement(img);
@@ -457,7 +573,6 @@
         };
       }
 
-      const st = loadStore();
       let title = (userHint || '').trim() || `Hiện vật ${CAT_LABELS[cat] || "S'tiêng"}`;
       if (title.length > 56) title = `${title.slice(0, 53)}...`;
       let description = smartLocalDescription(cat, userHint, metrics);
@@ -486,13 +601,40 @@
         title,
         description,
         aiEngine,
+        aiReason: '',
         metrics
       };
     },
 
-    publishContribution({ cat, title, desc, enhancedDataUrl, aiEngine }) {
+    async publishContribution({ cat, title, desc, enhancedDataUrl, aiEngine, aiReason }) {
       const st = loadStore();
       if (!st.currentUser) return { ok: false, error: 'Bạn cần đăng nhập để đóng góp ảnh!' };
+
+      if (_server.connected) {
+        try {
+          const res = await apiJson('/api/contributions', {
+            method: 'POST',
+            body: JSON.stringify({
+              author: st.currentUser.name,
+              contact: st.currentUser.contact,
+              cat: cat || 'cong-dong',
+              title,
+              desc,
+              enhancedDataUrl,
+              aiEngine: aiEngine || 'Bộ lọc server',
+              aiReason: aiReason || ''
+            })
+          });
+          if (res && res.ok && res.item) {
+            await this.syncFromServer();
+            return { ok: true, item: res.item, pendingModeration: true };
+          }
+          return { ok: false, error: (res && res.error) || 'Không thể lưu ảnh vào cơ sở dữ liệu.' };
+        } catch (err) {
+          return { ok: false, error: err.message || 'Lỗi kết nối cơ sở dữ liệu.' };
+        }
+      }
+
       const now = new Date();
       const num = 1 + st.contributions.length;
       const code = `SBB-CD-${String(num).padStart(3, '0')}`;
@@ -505,6 +647,7 @@
         img: enhancedDataUrl,
         author: st.currentUser.name,
         authorContact: st.currentUser.contact,
+        status: 'pending',
         date: now.toLocaleDateString('vi-VN'),
         time: timeStr,
         createdAt: now.getTime(),
@@ -514,12 +657,16 @@
       };
       st.contributions.unshift(item);
       saveStore(st);
-      return { ok: true, item };
+      return { ok: true, item, pendingModeration: true };
     },
 
     getAllExhibits() {
+      if (_server.connected) {
+        return [..._server.approvedContributions, ...BASE_EXHIBITS];
+      }
       const st = loadStore();
-      return [...st.contributions, ...BASE_EXHIBITS];
+      const approvedLocal = st.contributions.filter((x) => !x.status || x.status === 'approved');
+      return [...approvedLocal, ...BASE_EXHIBITS];
     },
 
     getCollections() {
@@ -545,12 +692,25 @@
 
     getContributionHistory() {
       const st = loadStore();
-      const communityLogs = st.contributions.map((x) => ({
+      let communitySource = [];
+      if (_server.connected) {
+        const byCode = new Map();
+        _server.myContributions.forEach((x) => byCode.set(x.code, x));
+        _server.approvedContributions.forEach((x) => {
+          if (!byCode.has(x.code)) byCode.set(x.code, x);
+        });
+        communitySource = Array.from(byCode.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      } else {
+        communitySource = st.contributions;
+      }
+
+      const communityLogs = communitySource.map((x) => ({
         code: x.code,
         cat: x.cat,
         title: x.title,
         img: x.img,
         author: x.author,
+        status: x.status || 'approved',
         date: x.date || 'Hôm nay',
         time: x.time || '',
         note: x.aiEngine || 'Đã qua AI lọc & làm nét',
@@ -562,6 +722,7 @@
         title: x.title,
         img: x.img,
         author: x.author,
+        status: 'approved',
         date: x.date || '05/12/2026',
         time: '',
         note: x.video ? 'Thước phim khảo sát gốc' : 'Ảnh tư liệu bảo tàng gốc',
@@ -587,14 +748,34 @@
     },
 
     getReviews() {
+      if (_server.connected && Array.isArray(_server.reviews)) {
+        return _server.reviews;
+      }
       return loadStore().reviews;
     },
 
-    addReview(name, stars, comment) {
+    async addReview(name, stars, comment) {
       const cleanName = (name || '').trim();
       const s = Math.max(1, Math.min(5, Number(stars) || 5));
       const cleanComment = (comment || '').trim();
       if (!cleanName) return { ok: false, error: 'Vui lòng nhập tên của bạn!' };
+
+      if (_server.connected) {
+        try {
+          const res = await apiJson('/api/reviews', {
+            method: 'POST',
+            body: JSON.stringify({ name: cleanName, stars: s, comment: cleanComment })
+          });
+          if (res && res.ok && res.review) {
+            await this.syncFromServer();
+            return { ok: true, review: res.review };
+          }
+          return { ok: false, error: (res && res.error) || 'Không thể lưu đánh giá.' };
+        } catch (err) {
+          return { ok: false, error: err.message || 'Lỗi kết nối cơ sở dữ liệu.' };
+        }
+      }
+
       const st = loadStore();
       const rev = {
         id: `rev-${Date.now()}`,
@@ -606,6 +787,117 @@
       st.reviews.unshift(rev);
       saveStore(st);
       return { ok: true, review: rev };
+    },
+
+    // =========================================================================
+    // ADMIN MODERATION HELPERS (#quan-tri)
+    // =========================================================================
+    getAdminSession() {
+      try {
+        return JSON.parse(sessionStorage.getItem(ADMIN_SS_KEY) || 'null');
+      } catch (_) {
+        return null;
+      }
+    },
+
+    logoutAdmin() {
+      try {
+        sessionStorage.removeItem(ADMIN_SS_KEY);
+      } catch (_) {}
+    },
+
+    async loginAdmin(passcode, adminName) {
+      const code = (passcode || '').trim();
+      const name = (adminName || '').trim() || 'Quản trị viên Bảo tàng';
+      if (!code) return { ok: false, error: 'Vui lòng nhập mã truy cập nội bộ!' };
+
+      if (_server.connected) {
+        try {
+          const res = await apiJson('/api/admin/login', {
+            method: 'POST',
+            body: JSON.stringify({ passcode: code, adminName: name })
+          });
+          if (!res || !res.ok) {
+            return { ok: false, error: (res && res.error) || 'Sai mã truy cập nội bộ!' };
+          }
+          sessionStorage.setItem(ADMIN_SS_KEY, JSON.stringify({ passcode: code, adminName: res.adminName || name }));
+          return { ok: true, adminName: res.adminName || name };
+        } catch (err) {
+          return { ok: false, error: err.message || 'Không thể xác thực máy chủ.' };
+        }
+      }
+
+      if (code !== 'stiengbombo2026') {
+        return { ok: false, error: 'Sai mã truy cập nội bộ (local: stiengbombo2026)!' };
+      }
+      sessionStorage.setItem(ADMIN_SS_KEY, JSON.stringify({ passcode: code, adminName: name }));
+      return { ok: true, adminName: name };
+    },
+
+    async getAdminQueue() {
+      const sess = this.getAdminSession();
+      if (!sess) return { ok: false, error: 'Chưa đăng nhập khu vực nội bộ.' };
+
+      if (_server.connected) {
+        try {
+          const res = await apiJson('/api/admin/queue', {
+            method: 'GET',
+            headers: { 'X-Admin-Key': sess.passcode }
+          });
+          if (res && res._httpError) {
+            this.logoutAdmin();
+            return { ok: false, error: res.error || 'Phiên quản trị hết hạn.' };
+          }
+          return res;
+        } catch (err) {
+          return { ok: false, error: err.message };
+        }
+      }
+
+      const st = loadStore();
+      return {
+        ok: true,
+        pending: st.contributions.filter((x) => x.status === 'pending'),
+        reviewed: st.contributions.filter((x) => x.status === 'approved' || x.status === 'rejected')
+      };
+    },
+
+    async submitAdminDecision({ code, action, cat, title, desc }) {
+      const sess = this.getAdminSession();
+      if (!sess) return { ok: false, error: 'Chưa đăng nhập khu vực nội bộ.' };
+
+      if (_server.connected) {
+        try {
+          const res = await apiJson('/api/admin/decision', {
+            method: 'POST',
+            headers: { 'X-Admin-Key': sess.passcode },
+            body: JSON.stringify({
+              code,
+              action,
+              cat,
+              title,
+              desc,
+              adminName: sess.adminName
+            })
+          });
+          if (res && res.ok) await this.syncFromServer();
+          return res;
+        } catch (err) {
+          return { ok: false, error: err.message };
+        }
+      }
+
+      const st = loadStore();
+      const target = st.contributions.find((x) => x.code === code);
+      if (!target) return { ok: false, error: 'Không tìm thấy ảnh trong bộ nhớ tạm.' };
+      target.status = action === 'approve' ? 'approved' : 'rejected';
+      if (cat) target.cat = cat;
+      if (title) target.title = title;
+      if (desc) target.desc = desc;
+      target.reviewedBy = sess.adminName;
+      target.reviewedAt = new Date().toLocaleString('vi-VN');
+      saveStore(st);
+      return { ok: true, item: target };
     }
   };
 

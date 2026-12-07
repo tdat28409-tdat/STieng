@@ -1459,9 +1459,16 @@
   //   • Lightbox with "Xem tất cả ảnh liên quan"
   //   • Contributor Leaderboard
   // =========================================================================
-  function renderMuseum() {
+  function renderMuseum(skipSync = false) {
     const M = window.BOMBO_MUSEUM;
     if (!M) return;
+    if (!skipSync && M.syncFromServer) {
+      M.syncFromServer().then(() => {
+        if ((location.hash || '').includes('bao-tang')) {
+          renderMuseum(true);
+        }
+      });
+    }
     const allItems = M.getAllExhibits();
     const collections = M.getCollections ? M.getCollections() : [];
     const leaderboard = M.getLeaderboard();
@@ -1688,7 +1695,7 @@
     appMain.querySelectorAll('[data-mcat]').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeMuseumCat = btn.getAttribute('data-mcat');
-        renderMuseum();
+        renderMuseum(true);
       });
     });
 
@@ -1696,26 +1703,26 @@
       el.addEventListener('click', (e) => {
         if (e.target.closest('[data-exhibit-code]') || e.target.closest('a')) return;
         activeMuseumCat = el.getAttribute('data-open-col');
-        renderMuseum();
+        renderMuseum(true);
       });
     });
 
     document.getElementById('btnBackAllCols')?.addEventListener('click', () => {
       activeMuseumCat = 'all';
       museumSearch = '';
-      renderMuseum();
+      renderMuseum(true);
     });
 
     document.getElementById('btnClearMuseumSearch')?.addEventListener('click', () => {
       museumSearch = '';
-      renderMuseum();
+      renderMuseum(true);
     });
 
     const searchInp = document.getElementById('museumSearchInput');
     if (searchInp) {
       searchInp.addEventListener('input', () => {
         museumSearch = searchInp.value;
-        renderMuseum();
+        renderMuseum(true);
         const nextInp = document.getElementById('museumSearchInput');
         if (nextInp) {
           nextInp.focus();
@@ -1851,6 +1858,7 @@
     const renderPage = () => {
       const user = M.getCurrentUser();
       const state = M.getState();
+      const srv = M.getServerStatus ? M.getServerStatus() : { connected: false, dbMode: 'local', geminiConfigured: false, pendingCount: 0 };
       const reviews = M.getReviews();
       const leaderboard = M.getLeaderboard();
       const allHistory = M.getContributionHistory ? M.getContributionHistory() : [];
@@ -1865,6 +1873,12 @@
         ? (reviews.reduce((s, r) => s + r.stars, 0) / reviews.length).toFixed(1)
         : '5.0';
 
+      const dbLabel = srv.connected
+        ? srv.dbMode === 'postgres'
+          ? 'PostgreSQL (CSDL chung)'
+          : 'SQLite (CSDL máy chủ)'
+        : 'Bộ nhớ tạm trên trình duyệt (chạy python server.py để dùng CSDL chung)';
+
       appMain.innerHTML = `
         <div class="view-enter">
           <section class="contrib-page-sec">
@@ -1873,10 +1887,17 @@
                 <div>
                   <h1 class="display-heading-coral">Đóng Góp Tư Liệu &amp; Góp Ý Cộng Đồng</h1>
                   <p class="contrib-sub">
-                    Gửi ảnh khảo sát văn hóa S'tiêng để AI lọc kiểm duyệt, tăng độ rõ nét và lưu mã hiện vật vào <a href="#bao-tang" style="color:var(--crimson);font-weight:700;text-decoration:underline;">Bảo tàng thu nhỏ</a> — hoặc để lại đánh giá 1–5 sao ở mục bên dưới.
+                    Gửi ảnh khảo sát văn hóa S'tiêng để AI lọc kiểm duyệt, làm rõ nét rồi đưa vào hàng đợi duyệt. Khi quản trị viên duyệt xong, <b>tất cả mọi người</b> đều thấy ảnh trong <a href="#bao-tang" style="color:var(--crimson);font-weight:700;text-decoration:underline;">Bảo tàng thu nhỏ</a>.
                   </p>
+                  <div class="contrib-db-status ${srv.connected ? 'is-online' : 'is-local'}">
+                    <span>${srv.connected ? '● Đã kết nối' : '⚠ Chưa nối máy chủ'}: <b>${dbLabel}</b></span>
+                    ${srv.geminiConfigured ? '<span>· ✦ Gemini Vision AI đang bật</span>' : ''}
+                  </div>
                 </div>
-                <a href="#bao-tang" class="btn-pill-outline-crimson">🏛 Xem Bảo tàng thu nhỏ →</a>
+                <div class="contrib-header-btns">
+                  <a href="#quan-tri" class="btn-pill-outline-crimson">🛡️ Duyệt ảnh nội bộ${srv.pendingCount ? ` (${srv.pendingCount})` : ''}</a>
+                  <a href="#bao-tang" class="btn-pill-outline-crimson">🏛 Bảo tàng thu nhỏ →</a>
+                </div>
               </div>
 
               <!-- PART 1: PHOTO CONTRIBUTION WITH LOGIN + AI FILTER & ENHANCER -->
@@ -2018,15 +2039,23 @@
                     ${
                       filteredHistory.length
                         ? filteredHistory
-                            .map(
-                              (h) => `
+                            .map((h) => {
+                              const stBadge =
+                                h.status === 'pending'
+                                  ? '<span class="contrib-hist-status is-pending">⏳ Chờ quản trị viên duyệt</span>'
+                                  : h.status === 'rejected'
+                                  ? '<span class="contrib-hist-status is-rejected">✕ Đã từ chối</span>'
+                                  : h.isCommunity
+                                  ? `<span class="contrib-hist-status is-ai">✓ Đã duyệt công khai · ${h.note}</span>`
+                                  : `<span class="contrib-hist-status">✓ ${h.note}</span>`;
+                              return `
                           <article class="contrib-history-row" data-hist-code="${h.code}">
                             <img src="${h.img}" alt="${h.title}" loading="lazy" />
                             <div class="contrib-history-info">
                               <div class="contrib-history-badges">
                                 <span class="museum-code-inline">${h.code}</span>
                                 <span class="contrib-hist-cat">${M.CAT_LABELS[h.cat] || "S'tiêng"}</span>
-                                <span class="contrib-hist-status ${h.isCommunity ? 'is-ai' : ''}">${h.isCommunity ? `✦ ${h.note}` : `✓ ${h.note}`}</span>
+                                ${stBadge}
                               </div>
                               <h3>${h.title}</h3>
                               <div class="contrib-history-meta">
@@ -2036,8 +2065,8 @@
                             </div>
                             <button type="button" class="rpg-chip-btn contrib-hist-view-btn">Xem ảnh →</button>
                           </article>
-                        `
-                            )
+                        `;
+                            })
                             .join('')
                         : `<p class="contrib-history-empty">Chưa có lượt đóng góp nào trong mục lọc này.</p>`
                     }
@@ -2117,9 +2146,9 @@
       `;
 
       // Bind Login
-      document.getElementById('contribLoginForm')?.addEventListener('submit', (e) => {
+      document.getElementById('contribLoginForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const res = M.loginOrRegister(
+        const res = await M.loginOrRegister(
           document.getElementById('loginName').value,
           document.getElementById('loginContact').value
         );
@@ -2191,17 +2220,20 @@
                 <span>Miêu tả súc tích do AI đề xuất:</span>
                 <textarea id="aiDescEdit" rows="2" maxlength="200">${res.description}</textarea>
               </label>
-              <button type="button" class="btn-pill-crimson" id="btnPublishMuseum">🏛 Lưu Mã Hiện Vật &amp; Đưa Vào Bảo Tàng</button>
+              <button type="button" class="btn-pill-crimson" id="btnPublishMuseum">📤 Gửi Ảnh Vào Hàng Đợi Chờ Duyệt</button>
             </div>
           `;
 
-          document.getElementById('btnPublishMuseum').addEventListener('click', () => {
-            const pub = M.publishContribution({
+          document.getElementById('btnPublishMuseum').addEventListener('click', async () => {
+            const btnPub = document.getElementById('btnPublishMuseum');
+            if (btnPub) btnPub.disabled = true;
+            const pub = await M.publishContribution({
               cat: pendingAI.cat,
               title: document.getElementById('aiTitleEdit').value.trim() || pendingAI.title,
               desc: document.getElementById('aiDescEdit').value.trim() || pendingAI.description,
               enhancedDataUrl: pendingAI.enhancedDataUrl,
-              aiEngine: pendingAI.aiEngine
+              aiEngine: pendingAI.aiEngine,
+              aiReason: pendingAI.aiReason || ''
             });
             if (pub.ok) {
               pendingAI = null;
@@ -2209,9 +2241,13 @@
               renderPage();
               const um = document.getElementById('uploadMsg');
               if (um) {
-                um.innerHTML = `✓ Đã lưu vào Lịch sử đóng góp &amp; trưng bày với mã <b>${pub.item.code}</b>! <a href="#bao-tang" style="text-decoration:underline;color:var(--crimson);">Xem ngay trong Bảo tàng thu nhỏ →</a>`;
+                um.innerHTML = `✓ Đã lưu vào Cơ sở dữ liệu (mã <b>${pub.item.code}</b> — trạng thái <b>Chờ duyệt</b>). Khi quản trị viên duyệt tại <a href="#quan-tri" style="text-decoration:underline;color:var(--crimson);">Khu nội bộ duyệt ảnh</a>, tất cả mọi người sẽ thấy ảnh trong Bảo tàng!`;
                 um.className = 'contrib-msg is-ok';
               }
+            } else {
+              if (btnPub) btnPub.disabled = false;
+              msg.textContent = pub.error || 'Không thể gửi ảnh lên cơ sở dữ liệu.';
+              msg.className = 'contrib-msg is-err';
             }
           });
         } catch (err) {
@@ -2244,11 +2280,11 @@
         });
       });
 
-      document.getElementById('reviewForm')?.addEventListener('submit', (e) => {
+      document.getElementById('reviewForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('revName').value;
         const cmt = document.getElementById('revComment').value;
-        const res = M.addReview(name, selectedStars, cmt);
+        const res = await M.addReview(name, selectedStars, cmt);
         if (!res.ok) {
           const rm = document.getElementById('reviewMsg');
           rm.textContent = res.error;
@@ -2258,18 +2294,297 @@
         renderPage();
         const rm = document.getElementById('reviewMsg');
         if (rm) {
-          rm.textContent = '✓ Cảm ơn bạn! Đánh giá đã được hiển thị ở bảng bên cạnh.';
+          rm.textContent = '✓ Cảm ơn bạn! Đánh giá đã được lưu vào Cơ sở dữ liệu chung.';
           rm.className = 'contrib-msg is-ok';
         }
       });
     };
 
     renderPage();
+    if (M.syncFromServer) {
+      M.syncFromServer().then((ok) => {
+        if (ok && ((location.hash || '').includes('dong-gop') || (location.hash || '').includes('gop-y'))) {
+          renderPage();
+          if (focusSection === 'gop-y') {
+            document.getElementById('gopYSection')?.scrollIntoView({ behavior: 'smooth' });
+          } else if (focusSection === 'lich-su') {
+            document.getElementById('lichSuDongGopSection')?.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    }
     if (focusSection === 'gop-y') {
       setTimeout(() => document.getElementById('gopYSection')?.scrollIntoView({ behavior: 'smooth' }), 60);
     } else if (focusSection === 'lich-su') {
       setTimeout(() => document.getElementById('lichSuDongGopSection')?.scrollIntoView({ behavior: 'smooth' }), 60);
     }
+  }
+
+  // =========================================================================
+  // PAGE 8: KHU VỰC NỘI BỘ DUYỆT ẢNH (#quan-tri)
+  // =========================================================================
+  function renderAdminModeration() {
+    const M = window.BOMBO_MUSEUM;
+    if (!M) return;
+
+    let activeTab = 'pending';
+    let queueData = { pending: [], reviewed: [] };
+    let loading = false;
+    let statusMsg = '';
+    let statusType = '';
+
+    const loadAndRender = async () => {
+      if (M.syncFromServer) await M.syncFromServer();
+      const sess = M.getAdminSession();
+      if (sess) {
+        loading = true;
+        renderView();
+        const res = await M.getAdminQueue();
+        loading = false;
+        if (res && res.ok) {
+          queueData = { pending: res.pending || [], reviewed: res.reviewed || [] };
+        } else {
+          statusMsg = (res && res.error) || 'Không tải được hàng đợi duyệt ảnh.';
+          statusType = 'is-err';
+        }
+      }
+      renderView();
+    };
+
+    const renderView = () => {
+      const sess = M.getAdminSession();
+      const srv = M.getServerStatus();
+      const isLocalHost = ['localhost', '127.0.0.1'].includes(location.hostname);
+
+      appMain.innerHTML = `
+        <div class="view-enter">
+          <section class="contrib-page-sec">
+            <div class="container">
+              <div class="contrib-header">
+                <div>
+                  <h1 class="display-heading-coral">Khu Vực Nội Bộ Duyệt Ảnh</h1>
+                  <p class="contrib-sub">
+                    Kiểm tra các bức ảnh cộng đồng gửi lên sau bước lọc AI. Khi bấm <b>Duyệt lên Bảo tàng</b>, ảnh sẽ được lưu công khai vào Cơ sở dữ liệu để tất cả người dùng cùng xem.
+                  </p>
+                  <div class="contrib-db-status ${srv.connected ? 'is-online' : 'is-local'}">
+                    <span>${srv.connected ? '● Đã kết nối CSDL chung' : '⚠ Đang chạy bộ nhớ tạm local'}: <b>${srv.dbMode.toUpperCase()}</b></span>
+                    <span>· ${srv.geminiConfigured ? '✦ Gemini Vision AI sẵn sàng' : '✦ Đang dùng bộ lọc kỹ thuật + Pillow CV'}</span>
+                  </div>
+                </div>
+                <div class="contrib-header-btns">
+                  <a href="#dong-gop" class="btn-pill-outline-crimson">← Về trang Đóng góp</a>
+                  <a href="#bao-tang" class="btn-pill-outline-crimson">🏛 Xem Bảo tàng công khai</a>
+                </div>
+              </div>
+
+              ${
+                !sess
+                  ? `
+                <div class="contrib-panel admin-login-card">
+                  <div class="contrib-panel-head">
+                    <h2>🛡️ Đăng Nhập Quản Trị Viên</h2>
+                    <span>Quyền duyệt nội bộ</span>
+                  </div>
+                  <p class="contrib-hint-p">
+                    Nhập tên thành viên ban quản trị và mã truy cập nội bộ (${isLocalHost ? 'mặc định local: <code>stiengbombo2026</code>' : 'cấu hình trong biến môi trường <code>ADMIN_PASSCODE</code>'}).
+                  </p>
+                  <form id="adminLoginForm" class="contrib-form">
+                    <label>
+                      <span>Tên người duyệt *</span>
+                      <input type="text" id="adminNameInp" required maxlength="40" placeholder="Ví dụ: Nguyễn Ngọc Quỳnh Châu" />
+                    </label>
+                    <label>
+                      <span>Mã truy cập nội bộ *</span>
+                      <input type="password" id="adminPassInp" required placeholder="Nhập mã truy cập..." />
+                    </label>
+                    <button type="submit" class="btn-pill-crimson">Mở Bảng Duyệt Ảnh →</button>
+                  </form>
+                  <div class="contrib-msg ${statusType}" id="adminMsg">${statusMsg}</div>
+                </div>
+              `
+                  : `
+                <div class="contrib-panel">
+                  <div class="contrib-user-bar">
+                    <div>
+                      <strong>🛡️ Đang duyệt dưới tên: ${sess.adminName}</strong>
+                      <small>${queueData.pending.length} ảnh đang chờ duyệt · ${queueData.reviewed.length} ảnh đã xử lý</small>
+                    </div>
+                    <div class="contrib-header-btns">
+                      <button type="button" class="rpg-chip-btn" id="btnAdminRefresh">↻ Làm mới</button>
+                      <button type="button" class="rpg-chip-btn" id="btnAdminLogout">Đăng xuất</button>
+                    </div>
+                  </div>
+
+                  <div class="filter-pills" style="margin-bottom:18px;">
+                    <button type="button" class="filter-pill ${activeTab === 'pending' ? 'is-active' : ''}" data-atab="pending">
+                      ⏳ Chờ duyệt (${queueData.pending.length})
+                    </button>
+                    <button type="button" class="filter-pill ${activeTab === 'reviewed' ? 'is-active' : ''}" data-atab="reviewed">
+                      📋 Đã xử lý (${queueData.reviewed.length})
+                    </button>
+                  </div>
+
+                  ${statusMsg ? `<div class="contrib-msg ${statusType}" style="margin-bottom:14px;">${statusMsg}</div>` : ''}
+
+                  ${
+                    loading
+                      ? '<p class="contrib-history-empty">Đang tải dữ liệu từ cơ sở dữ liệu...</p>'
+                      : activeTab === 'pending'
+                      ? queueData.pending.length
+                        ? `<div class="admin-queue-list">
+                            ${queueData.pending
+                              .map(
+                                (item) => `
+                              <article class="admin-item-card" data-acode="${item.code}">
+                                <div class="admin-item-media">
+                                  <img src="${item.img}" alt="${item.title}" />
+                                  <span class="museum-code-pill">${item.code}</span>
+                                </div>
+                                <div class="admin-item-body">
+                                  <div class="contrib-history-badges">
+                                    <span class="contrib-hist-status is-pending">⏳ Chờ duyệt</span>
+                                    <span class="contrib-hist-status is-ai">✦ ${item.aiEngine || 'AI lọc'}</span>
+                                  </div>
+                                  <div class="contrib-history-meta" style="margin:6px 0 10px;">
+                                    <span>👤 Người gửi: <b>${item.author}</b> (${item.authorContact || ''})</span>
+                                    <span>🕒 ${item.date || ''}${item.time ? ` lúc ${item.time}` : ''}</span>
+                                  </div>
+                                  ${item.aiReason ? `<p class="admin-ai-note">Đánh giá AI: ${item.aiReason}</p>` : ''}
+                                  <div class="admin-edit-grid">
+                                    <label>
+                                      <span>Mục trưng bày:</span>
+                                      <select class="adm-cat">
+                                        ${Object.entries(M.CAT_LABELS)
+                                          .filter(([k]) => k !== 'all')
+                                          .map(([k, v]) => `<option value="${k}" ${item.cat === k ? 'selected' : ''}>${v}</option>`)
+                                          .join('')}
+                                      </select>
+                                    </label>
+                                    <label>
+                                      <span>Tiêu đề hiện vật:</span>
+                                      <input type="text" class="adm-title" value="${(item.title || '').replaceAll('"', '&quot;')}" maxlength="80" />
+                                    </label>
+                                  </div>
+                                  <label class="admin-desc-label">
+                                    <span>Mô tả bảo tàng (có thể sửa gọn lại trước khi duyệt):</span>
+                                    <textarea class="adm-desc" rows="2" maxlength="320">${item.desc || ''}</textarea>
+                                  </label>
+                                  <div class="admin-item-actions">
+                                    <button type="button" class="btn-admin-approve" data-act="approve" data-code="${item.code}">✓ Duyệt lên Bảo tàng</button>
+                                    <button type="button" class="btn-admin-reject" data-act="reject" data-code="${item.code}">✕ Từ chối</button>
+                                  </div>
+                                </div>
+                              </article>
+                            `
+                              )
+                              .join('')}
+                          </div>`
+                        : '<p class="contrib-history-empty">🎉 Hiện không còn bức ảnh nào đang chờ duyệt.</p>'
+                      : queueData.reviewed.length
+                      ? `<div class="admin-queue-list">
+                          ${queueData.reviewed
+                            .map(
+                              (item) => `
+                            <article class="admin-item-card admin-item-card--compact" data-acode="${item.code}">
+                              <div class="admin-item-media">
+                                <img src="${item.img}" alt="${item.title}" />
+                                <span class="museum-code-pill">${item.code}</span>
+                              </div>
+                              <div class="admin-item-body">
+                                <div class="contrib-history-badges">
+                                  <span class="contrib-hist-status ${item.status === 'approved' ? 'is-ai' : 'is-rejected'}">
+                                    ${item.status === 'approved' ? '✓ Đang trưng bày công khai' : '✕ Đã từ chối'}
+                                  </span>
+                                  <span class="contrib-hist-cat">${M.CAT_LABELS[item.cat] || ''}</span>
+                                </div>
+                                <h3>${item.title}</h3>
+                                <p>${item.desc}</p>
+                                <div class="contrib-history-meta" style="margin:6px 0 10px;">
+                                  <span>👤 Gửi bởi: <b>${item.author}</b></span>
+                                  <span>🛡️ Duyệt bởi: <b>${item.reviewedBy || 'Quản trị viên'}</b> (${item.reviewedAt || ''})</span>
+                                </div>
+                                <div class="admin-item-actions">
+                                  ${
+                                    item.status !== 'approved'
+                                      ? `<button type="button" class="btn-admin-approve" data-act="approve" data-code="${item.code}">✓ Duyệt lại lên Bảo tàng</button>`
+                                      : `<button type="button" class="btn-admin-reject" data-act="reject" data-code="${item.code}">✕ Gỡ khỏi Bảo tàng</button>`
+                                  }
+                                </div>
+                              </div>
+                            </article>
+                          `
+                            )
+                            .join('')}
+                        </div>`
+                      : '<p class="contrib-history-empty">Chưa có lịch sử duyệt ảnh nào.</p>'
+                  }
+                </div>
+              `
+              }
+            </div>
+          </section>
+        </div>
+      `;
+
+      document.getElementById('adminLoginForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const res = await M.loginAdmin(
+          document.getElementById('adminPassInp').value,
+          document.getElementById('adminNameInp').value
+        );
+        if (!res.ok) {
+          statusMsg = res.error;
+          statusType = 'is-err';
+          renderView();
+          return;
+        }
+        statusMsg = '';
+        await loadAndRender();
+      });
+
+      document.getElementById('btnAdminLogout')?.addEventListener('click', () => {
+        M.logoutAdmin();
+        statusMsg = '';
+        renderView();
+      });
+
+      document.getElementById('btnAdminRefresh')?.addEventListener('click', () => loadAndRender());
+
+      appMain.querySelectorAll('[data-atab]').forEach((b) => {
+        b.addEventListener('click', () => {
+          activeTab = b.getAttribute('data-atab');
+          renderView();
+        });
+      });
+
+      appMain.querySelectorAll('[data-act]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const code = btn.getAttribute('data-code');
+          const action = btn.getAttribute('data-act');
+          const card = btn.closest('[data-acode]');
+          const cat = card?.querySelector('.adm-cat')?.value;
+          const title = card?.querySelector('.adm-title')?.value?.trim();
+          const desc = card?.querySelector('.adm-desc')?.value?.trim();
+          btn.disabled = true;
+          const res = await M.submitAdminDecision({ code, action, cat, title, desc });
+          if (res && res.ok) {
+            statusMsg =
+              action === 'approve'
+                ? `✓ Đã duyệt ảnh ${code} lên Bảo tàng thu nhỏ — tất cả mọi người đều đã xem được!`
+                : `Đã chuyển ảnh ${code} sang trạng thái từ chối.`;
+            statusType = 'is-ok';
+            await loadAndRender();
+          } else {
+            btn.disabled = false;
+            statusMsg = (res && res.error) || 'Không cập nhật được trạng thái duyệt.';
+            statusType = 'is-err';
+            renderView();
+          }
+        });
+      });
+    };
+
+    loadAndRender();
   }
 
   // =========================================================================
@@ -2298,6 +2613,9 @@
     } else if (head === 'dong-gop' || head === 'gop-y') {
       updateNavState('dong-gop');
       renderContribute(head === 'gop-y' ? 'gop-y' : parts[1]);
+    } else if (head === 'quan-tri' || head === 'admin') {
+      updateNavState('dong-gop');
+      renderAdminModeration();
     } else if (head === 'gioi-thieu' || head === 've-bom-bo') {
       updateNavState('gioi-thieu');
       renderAbout();

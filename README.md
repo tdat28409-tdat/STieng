@@ -7,25 +7,28 @@ Trang web tĩnh (Static SPA) giới thiệu di sản văn hóa dân tộc S'tiê
 - `index.html` — Entry point của ứng dụng
 - `css/styles.css` — Giao diện & responsive styles
 - `js/app.js`, `js/data.js`, `js/diorama-3d.js`, `js/village-rpg-3d.js`, `js/audio-engine.js` — Logic SPA, dữ liệu di sản, mô hình tiểu cảnh 3D, game nhập vai buôn sóc 3D (`#nhap-vai`) và âm thanh truyền thống
+- `server.py` — Máy chủ Python Flask + cơ sở dữ liệu (SQLite cục bộ `data/museum.db` hoặc PostgreSQL qua `DATABASE_URL` trên Render), API kiểm duyệt/làm nét ảnh & trang nội bộ duyệt ảnh (`#quan-tri`)
+- `requirements.txt` — Thư viện Python cho backend (`Flask`, `gunicorn`, `psycopg2-binary`, `Pillow`, `requests`)
 - `js/vendor/three.min.js` — Thư viện Three.js
 - `public/images/` — Hình ảnh tư liệu
-- `render.yaml` — Cấu hình Render Blueprint (Static Site)
+- `render.yaml` — Cấu hình Render Blueprint (Python Web Service + PostgreSQL miễn phí)
 
-## Chạy local
-
-Mở bằng bất kỳ HTTP server tĩnh nào tại thư mục gốc:
+## Chạy local (kết nối đầy đủ Cơ sở dữ liệu & Duyệt ảnh)
 
 ```bash
-npx serve .
-# hoặc
-python -m http.server 8080
+pip install -r requirements.txt
+python server.py
+# Mở http://127.0.0.1:8080
 ```
 
-## Deploy lên Render
+- Trang đóng góp ảnh & góp ý: `#dong-gop`
+- Trang nội bộ duyệt ảnh: `#quan-tri` (mã mặc định khi chạy local: `stiengbombo2026`, có thể đổi bằng biến môi trường `ADMIN_PASSCODE`)
+
+## Deploy lên Render (kèm PostgreSQL để tất cả cùng thấy ảnh đã duyệt)
 
 1. Đẩy repository lên GitHub.
-2. Vào [Render Dashboard](https://dashboard.render.com/) -> **New +** -> **Blueprint** (hoặc **Static Site**).
-3. Kết nối repo GitHub:
-   - Nếu dùng **Blueprint**: Render tự đọc file `render.yaml`.
-   - Nếu tạo **Static Site** thủ công: để **Build Command** trống, **Publish Directory** là `.`.
+2. Vào [Render Dashboard](https://dashboard.render.com/) -> **New +** -> **Blueprint** (Render tự đọc `render.yaml`, tạo Web Service Python + Database PostgreSQL `soc-bom-bo-db`).
+3. Trong mục **Environment Variables** của Web Service trên Render, đặt thêm:
+   - `ADMIN_PASSCODE`: mật khẩu riêng cho trang duyệt nội bộ `#quan-tri`.
+   - `GEMINI_API_KEY` *(tùy chọn)*: key Gemini Vision để AI thật tự lọc & viết mô tả cho ảnh người dùng gửi.
 
