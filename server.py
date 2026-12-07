@@ -330,32 +330,82 @@ def enhance_and_measure_image(img: Image.Image) -> tuple[str, int, int, dict[str
     }
 
 
+def local_title_template(cat: str, hint: str) -> str:
+    clean = (hint or "").strip()
+    if clean:
+        return clean[:53] + ("..." if len(clean) > 56 else "")
+    titles = {
+        "gia-gao": "Giã gạo chày tay ở Sóc Bom Bo",
+        "nha-dai": "Nếp nhà dài trệt người S'tiêng",
+        "det-tho-cam": "Khung cửi dệt thổ cẩm S'tiêng",
+        "dan-gui": "Chiếc gùi đan nan lồ ô S'tiêng",
+        "ruou-can": "Ché rượu cần Đ'rắp S'lung",
+        "cong-chieng": "Diễn tấu cồng chiêng Sóc Bom Bo",
+        "cong-dong": "Nếp sống văn hóa ở Sóc Bom Bo",
+    }
+    return titles.get(cat, titles["cong-dong"])
+
+
 def local_description_template(cat: str, hint: str, metrics: dict[str, float]) -> str:
     clean = (hint or "").strip()
-    tone = "ánh sáng ấm áp tự nhiên" if metrics.get("naturalRatio", 0.5) > 0.52 else "chi tiết hiện vật rõ nét"
-    templates = {
-        "gia-gao": f"Tư liệu cộng đồng ghi lại không gian giã gạo chày tay Sóc Bom Bo ({tone}), gợi nhắc nhịp chày nuôi quân bất diệt.",
-        "nha-dai": f"Hình ảnh kiến trúc nhà dài trệt mái tranh S'tiêng tại vùng đất đỏ ({tone}), giữ trọn nếp sinh hoạt đại gia đình.",
-        "det-tho-cam": f"Khoảnh khắc dệt thổ cẩm khung cửi lưng và hoa văn kỷ hà S'tiêng ({tone}), tôn vinh đôi tay nghệ nhân.",
-        "dan-gui": f"Tư liệu nghề đan gùi (\"Tanh\") bằng nan lồ ô tươi S'tiêng ({tone}), gắn bó với đời sống nương rẫy.",
-        "ruou-can": f"Hình ảnh ché rượu cần Đ'rắp S'lung và không gian sum họp cộng đồng ({tone}), đậm tình hiếu khách đại ngàn.",
-        "cong-chieng": f"Khoảnh khắc trình diễn cồng gong – chiêng ching truyền thống của đồng bào S'tiêng ({tone}).",
-        "cong-dong": f"Ảnh tư liệu văn hóa dân tộc S'tiêng tại Sóc Bom Bo do thành viên đóng góp ({tone}).",
+    variants = {
+        "gia-gao": [
+            "Nhịp chày đôi – chày tư vang lên bên chiếc cối gỗ đẽo tay, gợi lại ký ức bà con S'tiêng giã gạo nuôi quân năm xưa.",
+            "Bà con quây quần bên cối gỗ Tơ-pal giã từng mẻ gạo nếp rẫy, giữ trọn nhịp sống gắn bó của buôn sóc Bom Bo.",
+            "Những chiếc chày gỗ thon eo và hạt gạo nếp mới giã tái hiện nét sinh hoạt quen thuộc dưới mái nhà dài S'tiêng.",
+        ],
+        "nha-dai": [
+            "Ngôi nhà dài dựng nền đất trệt không chân sàn, mái tranh buông sát đất để che chắn gió sương vùng đồi Sóc Bom Bo.",
+            "Bên trong nếp nhà dài còn nguyên bếp lửa ấm, sạp nan tre và giàn gác bếp hong lúa nếp qua nhiều mùa rẫy.",
+            "Kiến trúc nhà dài mộc mạc kết bằng tre lồ ô và dây mây rừng, nơi nhiều thế hệ gia đình S'tiêng quây quần chung sống.",
+        ],
+        "det-tho-cam": [
+            "Người phụ nữ S'tiêng ngồi bên khung cửi buộc lưng, tỉ mỉ gảy từng sợi chỉ dệt nên hoa văn thổ cẩm truyền thống.",
+            "Đôi tay khéo léo xếp từng đường chỉ đỏ, đen và xanh trên mặt vải, lưu giữ họa tiết kỷ hà quen thuộc của đồng bào S'tiêng.",
+            "Từng sợi bông rẫy được căng đều qua thanh gỗ trên khung dệt tay, tạo nên tấm váy K'Nát và khố T'Roanh bền đẹp qua năm tháng.",
+        ],
+        "dan-gui": [
+            "Từng thanh nan lồ ô tươi được vót mỏng đều tay rồi đan cài khéo léo từ phần đế gỗ vuông vắn vững chãi.",
+            "Chiếc gùi thân thuộc gắn liền với mỗi chuyến lên nương rẫy hái măng, cõng lúa của bà con người S'tiêng ở Bom Bo.",
+            "Sau khi đan xong, chiếc gùi được gác trên bếp lửa hong khói cho nan ngả màu vàng sẫm, bền chắc và không bị mối mọt.",
+        ],
+        "ruou-can": [
+            "Những ché đất nung cổ đặt trang trọng bên vách nhà dài, ủ cơm nếp cùng men lá rừng suốt nhiều tuần trước ngày khai ché.",
+            "Mỗi khi buôn sóc có việc vui hay đón khách quý, bà con lại cắm cần trúc quanh ché rượu cần cùng trò chuyện thâu đêm.",
+            "Hương men lá rừng Tôm cray năng hòa quyện trong từng ché rượu Đ'rắp S'lung, giữ trọn nét hiếu khách chân tình của người S'tiêng.",
+        ],
+        "cong-chieng": [
+            "Đội nghệ nhân S'tiêng trong trang phục thổ cẩm trình diễn bộ sáu chiếc chiêng đồng, hòa nhịp cùng tiếng bước chân quanh sân hội.",
+            "Âm thanh trầm ấm của chiêng mẹ hòa với tiếng chiêng út ngân vang, khi thả tự do, khi dùng lòng bàn tay trái hãm âm gọn ghẽ.",
+            "Tiếng cồng chiêng cất lên trong những ngày lễ hội truyền thống như lời nhắc nhớ cội nguồn giữa đại ngàn Sóc Bom Bo.",
+        ],
+        "cong-dong": [
+            "Bức ảnh ghi lại một khoảnh khắc sinh hoạt văn hóa chân thực của đồng bào S'tiêng tại Sóc Bom Bo do cộng đồng gửi về lưu giữ.",
+            "Tư liệu mộc mạc góp thêm góc nhìn gần gũi về đời sống, con người và nét đẹp truyền thống nơi vùng đất đỏ Bom Bo.",
+            "Hình ảnh được thành viên ghi nhận từ thực tế, góp phần làm phong phú thêm kho tư liệu di sản văn hóa S'tiêng.",
+        ],
     }
-    base = templates.get(cat, templates["cong-dong"])
-    return f"{clean} — {base}" if clean else base
+    pool = variants.get(cat, variants["cong-dong"])
+    idx = int(round(metrics.get("meanLum", 0) + metrics.get("sharpness", 0))) % len(pool)
+    base = pool[idx]
+    if clean:
+        clean_no_dot = clean.rstrip(". ")
+        return f"{clean_no_dot}. {base}"
+    return base
 
 
 def call_gemini_vision(api_key: str, enhanced_url: str, cat: str, hint: str) -> dict[str, Any]:
     b64 = enhanced_url.split(",", 1)[1] if "," in enhanced_url else enhanced_url
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
     prompt = (
-        "Bạn là chuyên gia thẩm định hiện vật Bảo tàng Văn hóa Dân tộc S'tiêng Sóc Bom Bo. "
+        "Bạn là người phụ trách viết chú thích trưng bày tại Bảo tàng Văn hóa Dân tộc S'tiêng Sóc Bom Bo. "
         "Hãy kiểm tra bức ảnh này xem có hợp lệ để đưa vào hàng đợi duyệt trưng bày không "
         "(từ chối ảnh trống, ảnh chụp màn hình spam, nội dung phản cảm, bạo lực hoặc hoàn toàn không liên quan đến văn hóa/đời sống/thiên nhiên/lịch sử Việt Nam). "
+        "Viết tiêu đề và đoạn mô tả thật tự nhiên, chân thực như người thật ghi chú cho khách tham quan bảo tàng: "
+        "tả đúng người, vật dụng hoặc cảnh đang thấy trong ảnh; tránh sáo rỗng, tránh ngoặc đơn chú thích kiểu máy móc và viết chuẩn chữ S'tiêng. "
         f'Chủ đề người gửi chọn: "{CAT_LABELS.get(cat, cat)}". Ghi chú: "{hint or "Không có"}". '
         'Trả về JSON thuần (không markdown): {"approved": true/false, "reason": "lý do ngắn gọn", '
-        '"title": "Tiêu đề súc tích dưới 10 chữ", "description": "Mô tả súc tích dưới 35 chữ bằng tiếng Việt đúng chính tả S\'tiêng"}.'
+        '"title": "Tiêu đề tự nhiên dưới 10 chữ", "description": "Mô tả súc tích tự nhiên dưới 35 chữ bằng tiếng Việt"}.'
     )
     resp = requests.post(
         url,
@@ -522,10 +572,10 @@ def api_ai_screen():
             }
         )
 
-    title = hint[:53] + ("..." if len(hint) > 56 else "") if hint else f"Hiện vật {CAT_LABELS.get(cat, 'S\'tiêng')}"
+    title = local_title_template(cat, hint)
     description = local_description_template(cat, hint, metrics)
     ai_engine = "Pillow CV Sắc Nét + Bộ Lọc Chất Lượng Server"
-    ai_reason = "Đạt chuẩn độ nét & tương phản, sẵn sàng chuyển quản trị viên duyệt."
+    ai_reason = "Ảnh rõ nét, đủ điều kiện đưa vào danh sách chờ duyệt."
 
     if active_key:
         try:

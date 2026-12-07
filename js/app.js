@@ -2445,13 +2445,13 @@
                     Kiểm tra các bức ảnh cộng đồng gửi lên sau bước lọc AI. Khi bấm <b>Duyệt lên Bảo tàng</b>, ảnh sẽ được lưu công khai vào Cơ sở dữ liệu để tất cả người dùng cùng xem.
                   </p>
                   <div class="contrib-db-status ${srv.connected ? 'is-online' : 'is-local'}">
-                    <span>${srv.connected ? '● Đã kết nối CSDL chung' : '⚠ Đang chạy bộ nhớ tạm local'}: <b>${srv.dbMode.toUpperCase()}</b></span>
-                    <span>· ${srv.geminiConfigured ? '✦ Gemini Vision AI sẵn sàng' : '✦ Đang dùng bộ lọc kỹ thuật + Pillow CV'}</span>
+                    <span>${srv.connected ? 'Đã kết nối CSDL chung' : 'Đang chạy bộ nhớ tạm local'}: <b>${srv.dbMode.toUpperCase()}</b></span>
+                    <span>· ${srv.geminiConfigured ? 'Gemini Vision AI sẵn sàng' : 'Đang dùng bộ lọc kỹ thuật + Pillow CV'}</span>
                   </div>
                 </div>
                 <div class="contrib-header-btns">
                   <a href="#dong-gop" class="btn-pill-outline-crimson">← Về trang Đóng góp</a>
-                  <a href="#bao-tang" class="btn-pill-outline-crimson">🏛 Xem Bảo tàng công khai</a>
+                  <a href="#bao-tang" class="btn-pill-outline-crimson">Xem Bảo tàng công khai</a>
                 </div>
               </div>
 
@@ -2460,7 +2460,7 @@
                   ? `
                 <div class="contrib-panel admin-login-card">
                   <div class="contrib-panel-head">
-                    <h2>🛡️ Đăng Nhập Quản Trị Viên</h2>
+                    <h2>Đăng Nhập Quản Trị Viên</h2>
                     <span>Quyền duyệt nội bộ</span>
                   </div>
                   <p class="contrib-hint-p">
@@ -2484,11 +2484,11 @@
                 <div class="contrib-panel">
                   <div class="contrib-user-bar">
                     <div>
-                      <strong>🛡️ Đang duyệt dưới tên: ${sess.adminName}</strong>
+                      <strong>Đang duyệt dưới tên: ${sess.adminName}</strong>
                       <small>${queueData.pending.length} ảnh chờ duyệt · ${queueData.reviewed.length} lượt trong lịch sử duyệt</small>
                     </div>
                     <div class="contrib-header-btns">
-                      <button type="button" class="rpg-chip-btn" id="btnAdminRefresh">↻ Làm mới</button>
+                      <button type="button" class="rpg-chip-btn" id="btnAdminRefresh">Làm mới</button>
                       <button type="button" class="rpg-chip-btn" id="btnAdminLogout">Đăng xuất</button>
                     </div>
                   </div>
@@ -2496,7 +2496,7 @@
                   <!-- AI AUTO-APPROVE TOGGLE CARD -->
                   <div class="admin-auto-box ${queueData.aiAutoApprove ? 'is-on' : ''}">
                     <div class="admin-auto-info">
-                      <strong>🤖 Cho phép AI tự duyệt ảnh lên Bảo tàng</strong>
+                      <strong>Cho phép AI tự duyệt ảnh lên Bảo tàng</strong>
                       <p>
                         ${
                           queueData.aiAutoApprove
@@ -2513,10 +2513,10 @@
 
                   <div class="filter-pills" style="margin-bottom:18px;">
                     <button type="button" class="filter-pill ${activeTab === 'pending' ? 'is-active' : ''}" data-atab="pending">
-                      ⏳ Ảnh chờ duyệt (${queueData.pending.length})
+                      Ảnh chờ duyệt (${queueData.pending.length})
                     </button>
                     <button type="button" class="filter-pill ${activeTab === 'reviewed' ? 'is-active' : ''}" data-atab="reviewed">
-                      📜 Lịch sử duyệt ảnh (${queueData.reviewed.length})
+                      Lịch sử duyệt ảnh (${queueData.reviewed.length})
                     </button>
                   </div>
 
@@ -2538,14 +2538,14 @@
                                 </div>
                                 <div class="admin-item-body">
                                   <div class="contrib-history-badges">
-                                    <span class="contrib-hist-status is-pending">⏳ Chờ duyệt</span>
-                                    <span class="contrib-hist-status is-ai">✦ ${item.aiEngine || 'AI lọc'}</span>
+                                    <span class="contrib-hist-status is-pending">Chờ duyệt</span>
+                                    <span class="contrib-hist-status is-ai">${item.aiEngine || 'Bộ lọc ảnh'}</span>
                                   </div>
                                   <div class="contrib-history-meta" style="margin:6px 0 10px;">
-                                    <span>👤 Người gửi: <b>${item.author}</b> (${item.authorContact || ''})</span>
-                                    <span>🕒 ${item.date || ''}${item.time ? ` lúc ${item.time}` : ''}</span>
+                                    <span>Người gửi: <b>${item.author}</b> (${item.authorContact || ''})</span>
+                                    <span>${item.date || ''}${item.time ? ` lúc ${item.time}` : ''}</span>
                                   </div>
-                                  ${item.aiReason ? `<p class="admin-ai-note">Đánh giá AI: ${item.aiReason}</p>` : ''}
+                                  ${item.aiReason ? `<p class="admin-ai-note">Đánh giá chất lượng: ${item.aiReason}</p>` : ''}
                                   <div class="admin-edit-grid">
                                     <label>
                                       <span>Mục trưng bày:</span>
@@ -2566,8 +2566,8 @@
                                     <textarea class="adm-desc" rows="2" maxlength="320">${item.desc || ''}</textarea>
                                   </label>
                                   <div class="admin-item-actions">
-                                    <button type="button" class="btn-admin-approve" data-act="approve" data-code="${item.code}">✓ Duyệt lên Bảo tàng</button>
-                                    <button type="button" class="btn-admin-reject" data-act="reject" data-code="${item.code}">✕ Từ chối</button>
+                                    <button type="button" class="btn-admin-approve" data-act="approve" data-code="${item.code}">Duyệt lên Bảo tàng</button>
+                                    <button type="button" class="btn-admin-reject" data-act="reject" data-code="${item.code}">Từ chối</button>
                                   </div>
                                 </div>
                               </article>
@@ -2575,7 +2575,7 @@
                               )
                               .join('')}
                           </div>`
-                        : '<p class="contrib-history-empty">🎉 Hiện không còn bức ảnh nào đang chờ duyệt.</p>'
+                        : '<p class="contrib-history-empty">Hiện không còn bức ảnh nào đang chờ duyệt.</p>'
                       : (() => {
                           const allRev = queueData.reviewed;
                           const manualCount = allRev.filter((x) => x.status === 'approved' && !(x.reviewedBy || '').includes('AI Tự Duyệt')).length;
@@ -2590,9 +2590,9 @@
                           return `
                             <div class="filter-pills" style="margin-bottom:14px;">
                               <button type="button" class="filter-pill ${revFilter === 'all' ? 'is-active' : ''}" data-rfilter="all">Tất cả (${allRev.length})</button>
-                              <button type="button" class="filter-pill ${revFilter === 'manual' ? 'is-active' : ''}" data-rfilter="manual">✓ Admin duyệt (${manualCount})</button>
-                              <button type="button" class="filter-pill ${revFilter === 'ai' ? 'is-active' : ''}" data-rfilter="ai">🤖 AI tự duyệt (${aiCount})</button>
-                              <button type="button" class="filter-pill ${revFilter === 'rejected' ? 'is-active' : ''}" data-rfilter="rejected">✕ Đã từ chối (${rejCount})</button>
+                              <button type="button" class="filter-pill ${revFilter === 'manual' ? 'is-active' : ''}" data-rfilter="manual">Admin duyệt (${manualCount})</button>
+                              <button type="button" class="filter-pill ${revFilter === 'ai' ? 'is-active' : ''}" data-rfilter="ai">AI tự duyệt (${aiCount})</button>
+                              <button type="button" class="filter-pill ${revFilter === 'rejected' ? 'is-active' : ''}" data-rfilter="rejected">Đã từ chối (${rejCount})</button>
                             </div>
                             ${
                               shownRev.length
@@ -2602,10 +2602,10 @@
                                         const isAiRev = item.status === 'approved' && (item.reviewedBy || '').includes('AI Tự Duyệt');
                                         const revBadge =
                                           item.status === 'rejected'
-                                            ? '<span class="contrib-hist-status is-rejected">✕ Đã từ chối</span>'
+                                            ? '<span class="contrib-hist-status is-rejected">Đã từ chối</span>'
                                             : isAiRev
-                                            ? '<span class="contrib-hist-status is-ai-auto">🤖 AI tự duyệt công khai</span>'
-                                            : '<span class="contrib-hist-status is-ai">✓ Admin duyệt công khai</span>';
+                                            ? '<span class="contrib-hist-status is-ai-auto">AI tự duyệt công khai</span>'
+                                            : '<span class="contrib-hist-status is-ai">Admin duyệt công khai</span>';
                                         return `
                                         <article class="admin-item-card admin-item-card--compact" data-acode="${item.code}">
                                           <div class="admin-item-media">
@@ -2620,14 +2620,14 @@
                                             <h3>${item.title}</h3>
                                             <p>${item.desc}</p>
                                             <div class="contrib-history-meta" style="margin:6px 0 10px;">
-                                              <span>👤 Gửi bởi: <b>${item.author}</b> (${item.date || ''}${item.time ? ` lúc ${item.time}` : ''})</span>
-                                              <span>${isAiRev ? '🤖' : '🛡️'} Duyệt bởi: <b>${item.reviewedBy || 'Quản trị viên'}</b> · ⏰ ${item.reviewedAt || ''}</span>
+                                              <span>Gửi bởi: <b>${item.author}</b> (${item.date || ''}${item.time ? ` lúc ${item.time}` : ''})</span>
+                                              <span>Duyệt bởi: <b>${item.reviewedBy || 'Quản trị viên'}</b> · ${item.reviewedAt || ''}</span>
                                             </div>
                                             <div class="admin-item-actions">
                                               ${
                                                 item.status !== 'approved'
-                                                  ? `<button type="button" class="btn-admin-approve" data-act="approve" data-code="${item.code}">✓ Duyệt lại lên Bảo tàng</button>`
-                                                  : `<button type="button" class="btn-admin-reject" data-act="reject" data-code="${item.code}">✕ Gỡ khỏi Bảo tàng</button>`
+                                                  ? `<button type="button" class="btn-admin-approve" data-act="approve" data-code="${item.code}">Duyệt lại lên Bảo tàng</button>`
+                                                  : `<button type="button" class="btn-admin-reject" data-act="reject" data-code="${item.code}">Gỡ khỏi Bảo tàng</button>`
                                               }
                                             </div>
                                           </div>
@@ -2695,8 +2695,8 @@
         if (res && res.ok) {
           queueData.aiAutoApprove = Boolean(res.aiAutoApprove);
           statusMsg = queueData.aiAutoApprove
-            ? '🤖 Đã BẬT chế độ AI tự duyệt — ảnh qua bộ lọc AI sẽ lên thẳng Bảo tàng công khai!'
-            : '🛡️ Đã TẮT AI tự duyệt — ảnh mới sẽ chờ quản trị viên duyệt thủ công.';
+            ? 'Đã BẬT chế độ AI tự duyệt — ảnh qua bộ lọc AI sẽ lên thẳng Bảo tàng công khai.'
+            : 'Đã TẮT AI tự duyệt — ảnh mới sẽ chờ quản trị viên duyệt thủ công.';
           statusType = 'is-ok';
           renderView();
         } else {
@@ -2720,7 +2720,7 @@
           if (res && res.ok) {
             statusMsg =
               action === 'approve'
-                ? `✓ Đã duyệt ảnh ${code} lên Bảo tàng thu nhỏ — tất cả mọi người đều đã xem được!`
+                ? `Đã duyệt ảnh ${code} lên Bảo tàng thu nhỏ — tất cả mọi người đều đã xem được.`
                 : `Đã chuyển ảnh ${code} sang trạng thái từ chối.`;
             statusType = 'is-ok';
             await loadAndRender();
