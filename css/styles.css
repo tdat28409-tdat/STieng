@@ -212,19 +212,24 @@ button {
 }
 
 .brand-square {
-  width: 40px;
-  height: 40px;
-  border-radius: 6px;
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
   background: #FDF8EE;
-  padding: 3px;
+  padding: 2px;
   display: grid;
   place-items: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s var(--ease);
+}
+
+.brand-lockup:hover .brand-square {
+  transform: scale(1.05);
 }
 
 .brand-title {
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   letter-spacing: 0.08em;
   color: #fff;
 }
