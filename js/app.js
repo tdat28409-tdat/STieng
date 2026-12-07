@@ -1512,7 +1512,7 @@
               </div>
               <div class="museum-rank-list">
                 ${leaderboard
-                  .slice(0, 5)
+                  .slice(0, 3)
                   .map(
                     (row, idx) => `
                   <div class="museum-rank-row ${idx === 0 ? 'is-top' : ''}">
@@ -1777,7 +1777,7 @@
                   <p class="contrib-hint-p">Mỗi ảnh được AI duyệt sẽ nhận mã hiện vật <b>SBB-CD-XXX</b> và cộng điểm đóng góp ngay lập tức.</p>
                   <div class="museum-rank-list">
                     ${leaderboard
-                      .slice(0, 6)
+                      .slice(0, 3)
                       .map(
                         (row, idx) => `
                       <div class="museum-rank-row ${idx === 0 ? 'is-top' : ''}">
