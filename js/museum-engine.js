@@ -805,19 +805,22 @@
       const cleanComment = (comment || '').trim();
       if (!cleanName) return { ok: false, error: 'Vui lòng nhập tên của bạn!' };
 
-      if (_server.connected) {
+      if (_server.connected || location.protocol.startsWith('http')) {
         try {
           const res = await apiJson('/api/reviews', {
             method: 'POST',
             body: JSON.stringify({ name: cleanName, stars: s, comment: cleanComment })
           });
           if (res && res.ok && res.review) {
+            _server.connected = true;
             await this.syncFromServer();
             return { ok: true, review: res.review };
           }
           return { ok: false, error: (res && res.error) || 'Không thể lưu đánh giá.' };
         } catch (err) {
-          return { ok: false, error: err.message || 'Lỗi kết nối cơ sở dữ liệu.' };
+          if (err && err.message !== 'NO_BACKEND') {
+            return { ok: false, error: err.message || 'Lỗi kết nối cơ sở dữ liệu.' };
+          }
         }
       }
 
@@ -856,7 +859,7 @@
       const name = (adminName || '').trim() || 'Quản trị viên Bảo tàng';
       if (!code) return { ok: false, error: 'Vui lòng nhập mã truy cập nội bộ!' };
 
-      if (_server.connected) {
+      if (_server.connected || location.protocol.startsWith('http')) {
         try {
           const res = await apiJson('/api/admin/login', {
             method: 'POST',
@@ -865,10 +868,13 @@
           if (!res || !res.ok) {
             return { ok: false, error: (res && res.error) || 'Sai mã truy cập nội bộ!' };
           }
+          _server.connected = true;
           sessionStorage.setItem(ADMIN_SS_KEY, JSON.stringify({ passcode: code, adminName: res.adminName || name }));
           return { ok: true, adminName: res.adminName || name };
         } catch (err) {
-          return { ok: false, error: err.message || 'Không thể xác thực máy chủ.' };
+          if (err && err.message !== 'NO_BACKEND') {
+            return { ok: false, error: err.message || 'Không thể xác thực máy chủ.' };
+          }
         }
       }
 
@@ -883,7 +889,7 @@
       const sess = this.getAdminSession();
       if (!sess) return { ok: false, error: 'Chưa đăng nhập khu vực nội bộ.' };
 
-      if (_server.connected) {
+      if (_server.connected || location.protocol.startsWith('http')) {
         try {
           const res = await apiJson('/api/admin/queue', {
             method: 'GET',
@@ -893,9 +899,12 @@
             this.logoutAdmin();
             return { ok: false, error: res.error || 'Phiên quản trị hết hạn.' };
           }
+          _server.connected = true;
           return res;
         } catch (err) {
-          return { ok: false, error: err.message };
+          if (err && err.message !== 'NO_BACKEND') {
+            return { ok: false, error: err.message };
+          }
         }
       }
 
@@ -913,7 +922,7 @@
       if (!sess) return { ok: false, error: 'Chưa đăng nhập khu vực nội bộ.' };
       const flag = Boolean(enabled);
 
-      if (_server.connected) {
+      if (_server.connected || location.protocol.startsWith('http')) {
         try {
           const res = await apiJson('/api/admin/settings', {
             method: 'POST',
@@ -921,11 +930,14 @@
             body: JSON.stringify({ aiAutoApprove: flag })
           });
           if (res && res.ok) {
+            _server.connected = true;
             _server.aiAutoApprove = Boolean(res.aiAutoApprove);
           }
           return res;
         } catch (err) {
-          return { ok: false, error: err.message };
+          if (err && err.message !== 'NO_BACKEND') {
+            return { ok: false, error: err.message };
+          }
         }
       }
 
@@ -939,7 +951,7 @@
       const sess = this.getAdminSession();
       if (!sess) return { ok: false, error: 'Chưa đăng nhập khu vực nội bộ.' };
 
-      if (_server.connected) {
+      if (_server.connected || location.protocol.startsWith('http')) {
         try {
           const res = await apiJson('/api/admin/decision', {
             method: 'POST',
@@ -953,10 +965,15 @@
               adminName: sess.adminName
             })
           });
-          if (res && res.ok) await this.syncFromServer();
+          if (res && res.ok) {
+            _server.connected = true;
+            await this.syncFromServer();
+          }
           return res;
         } catch (err) {
-          return { ok: false, error: err.message };
+          if (err && err.message !== 'NO_BACKEND') {
+            return { ok: false, error: err.message };
+          }
         }
       }
 
