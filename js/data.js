@@ -146,7 +146,7 @@ window.BOMBO_DATA = {
           title: 'Giã trắng lần hai và sẻ chia cùng buôn sóc',
           desc: 'Gạo sau khi sẩy được đưa lại vào cối giã nhẹ tay lần cuối để bóng hạt, sau đó nấu cơm lam ống tre hoặc đồ xôi nếp rẫy dâng cúng thần linh trong lễ Mừng Lúa Mới và quây quần cùng cả sóc bên nhà dài.',
           note: 'Ý nghĩa cộng đồng: Hạt gạo giã tay là sợi dây gắn kết gia đình, hàng xóm và lòng hiếu khách nồng hậu.',
-          image: 'public/images/san-gia-gao-tuong.jpg'
+          image: 'public/images/doi-chay-truyen-nghe-bom-bo.jpg'
         }
       ]
     },
@@ -249,17 +249,17 @@ window.BOMBO_DATA = {
           num: '03',
           label: 'BƯỚC 3',
           title: 'Trộn cơm nếp rẫy, trấu sạch và ủ kín trong ché cổ',
-          desc: 'Gạo nếp rẫy đồ chín để thật nguội, trộn đều với vỏ trấu sạch và bột men giã nhỏ rồi nén nhẹ vào ché gốm cổ. Miệng ché phủ kín lá chuối rừng, ủ tối thiểu 30 ngày; ủ càng lâu rượu càng sánh vàng và êm dịu.',
+          desc: 'Gạo nếp rẫy đồ chín để thật nguội, trộn đều với vỏ trấu sạch và bột men giã nhỏ rồi nén nhẹ vào ché gốm cổ. Miệng ché phủ kín lá chuối rừng, ủ từ 20 đến 30 ngày trở lên; ủ càng lâu rượu càng sánh vàng và êm dịu.',
           note: 'Dấu hiệu rượu chín: Khi mở lá bịt, hương thơm nồng ấm của nếp và thảo mộc lan tỏa khắp gian nhà dài.',
-          image: 'public/images/nong-san-nuong-ray.jpg'
+          image: 'public/images/u-che-ruou-can-co.jpg'
         },
         {
           num: '04',
           label: 'BƯỚC 4',
           title: 'Cắm cần trúc, châm nước suối và khai ché mời khách',
           desc: 'Trước khi dùng, chủ nhà phủ lớp lá xanh mới, gài thanh tre chặn cái rồi cắm cần trúc xuyên xuống đáy ché. Nước suối trong được châm đầy miệng; già làng khấn tạ ơn Yàng rồi trao cần đầu tiên cho khách quý.',
-          note: 'Nét đẹp ứng xử: Cả cộng đồng uống chung một ché theo thứ tự bình đẳng — Kỹ thuật chế biến rượu cần S\'tiêng đã được ghi danh Di sản văn hóa phi vật thể quốc gia.',
-          image: 'public/images/chung-nhan-ruou-can.jpg'
+          note: 'Nét đẹp ứng xử: Cả cộng đồng quây quần chung một ché theo thứ tự bình đẳng, hiếu khách — Di sản văn hóa phi vật thể quốc gia từ năm 2019.',
+          image: 'public/images/khai-che-cam-can-truc.jpg'
         }
       ]
     },
@@ -352,9 +352,9 @@ window.BOMBO_DATA = {
           num: '01',
           label: 'BƯỚC 1',
           title: 'Chọn bộ chiêng đồng và nghi lễ chỉnh âm',
-          desc: 'Một bộ chiêng chuẩn gồm 6 chiếc chiêng bằng có độ dày và tỷ lệ hợp kim đồng – thiếc đồng đều. Trước ngày hội, nghệ nhân cao tuổi lắng nghe từng chiếc, điều chỉnh cao độ để cả 6 âm tạo thành chuỗi hòa thanh chặt chẽ.',
+          desc: 'Một bộ chiêng chuẩn gồm 6 chiếc chiêng bằng (ching) có độ dày và tỷ lệ hợp kim đồng – thiếc đồng đều. Trước ngày hội, nghệ nhân cao tuổi lắng nghe từng chiếc, điều chỉnh cao độ để cả 6 âm tạo thành chuỗi hòa thanh chặt chẽ.',
           note: 'Kỹ nghệ tinh vi: Người chỉnh chiêng nắm giữ bí quyết cân bằng từng tần số cộng hưởng nên luôn được cả sóc kính trọng.',
-          image: 'public/images/bo-chieng-can-canh.jpg'
+          image: 'public/images/dan-chieng-truyen-thong.jpg'
         },
         {
           num: '02',
@@ -589,10 +589,10 @@ window.BOMBO_DATA = {
         {
           num: '01',
           label: 'BƯỚC 1',
-          title: 'Vào rừng chọn lồ ô bánh tẻ 2 năm tuổi và dây mây',
+          title: 'Vào rừng chọn lồ ô bánh tẻ 2 năm tuổi và chuốt nan tươi',
           desc: 'Nghệ nhân mang dao xà gạc vào rừng tìm những cây lồ ô thẳng tắp, lóng dài, độ tuổi khoảng 2 năm (không quá non để khỏi giòn gãy, không quá già để giữ độ dẻo) cùng những sợi dây mây rừng dẻo bền.',
           note: 'Bí quyết riêng có: Lồ ô được cạo lớp phấn vỏ ngoài và chẻ chuốt nan đan ngay lúc còn tươi xanh để sợi nan mềm mượt nhất.',
-          image: 'public/images/gui-may-vach-nua.jpg'
+          image: 'public/images/chuot-nan-lo-o-tuoi.jpg'
         },
         {
           num: '02',
@@ -613,10 +613,10 @@ window.BOMBO_DATA = {
         {
           num: '04',
           label: 'BƯỚC 4',
-          title: 'Hong khói gác bếp và theo chân lên nương chở nông sản',
-          desc: 'Chiếc gùi đan từ lồ ô tươi sau khi hoàn thiện được hong khói bếp củi trong nhà dài vài tuần cho khô đều, ngả màu vàng bóng chống mối mọt — rồi bền bỉ theo chân đồng bào lên rẫy gùi lúa, bắp và hoa trái đại ngàn.',
+          title: 'Hong khói gác bếp và treo bảo quản bên vách nhà dài',
+          desc: 'Chiếc gùi đan từ lồ ô tươi sau khi hoàn thiện được hong khói bếp củi trong nhà dài vài tuần cho khô đều, ngả màu vàng bóng chống mối mọt — rồi treo gọn bên vách nứa cùng cuộn dây mây sẵn sàng cho mỗi mùa lên rẫy.',
           note: 'Vòng đời gắn bó: Một chiếc gùi hong khói bếp kỹ có thể bền bỉ theo chân chủ nhân qua hàng chục mùa lúa rẫy.',
-          image: 'public/images/gui-dung-nong-san.jpg'
+          image: 'public/images/gui-may-vach-nua.jpg'
         }
       ]
     },
@@ -768,8 +768,8 @@ window.BOMBO_DATA = {
       date: 'Ký ức Sóc Bom Bo anh hùng',
       title: 'Già làng Điểu Lên (1919–2026) và thế hệ du kích Sóc Bom Bo kiên trung theo cách mạng',
       excerpt:
-        'Câu chuyện về người du kích Sóc Bom Bo được phong danh hiệu Dũng sĩ diệt Mỹ - Ngụy và những thế hệ đồng bào S\'tiêng thủy chung bám đất giữ làng.',
-      image: 'public/images/doi-chay-truyen-nghe-bom-bo.jpg',
+        'Chân dung người du kích Sóc Bom Bo được phong danh hiệu Dũng sĩ diệt Mỹ - Ngụy và những thế hệ đồng bào S\'tiêng thủy chung bám đất giữ làng.',
+      image: 'public/images/gia-lang-dieu-len.jpg',
       quote:
         '“Người dân Sóc Bom Bo không chỉ góp từng gùi gạo trắng nuôi bộ đội mà còn góp máu xương, kiên trì bám đất, bám làng chở che cách mạng.”',
       content: [
@@ -870,8 +870,8 @@ window.BOMBO_DATA = {
       date: 'Nghệ nhân xã Bom Bo',
       title: 'Vào rừng tìm vỏ cây Tôm cray năng: Bí quyết ủ nên ché rượu cần Đ\'rắp S\'lung',
       excerpt:
-        'Không dùng phụ gia công nghiệp, hương vị đắng dịu – ngọt sâu của rượu cần S\'tiêng bắt đầu từ những chuyến vào rừng hái vỏ cây và lá thuốc bản địa.',
-      image: 'public/images/cong-che-ruou-can.jpg',
+        'Không dùng phụ gia công nghiệp, hương vị đắng dịu – ngọt sâu của rượu cần S\'tiêng (Di sản quốc gia 2019) bắt đầu từ vỏ cây rừng và lá thuốc bản địa.',
+      image: 'public/images/chung-nhan-ruou-can.jpg',
       quote:
         'Làm men rượu cần cũng như giữ lửa bếp nhà dài — vội vàng một bước là mất đi hương rừng nguyên sơ.',
       content: [
@@ -905,7 +905,7 @@ window.BOMBO_DATA = {
       title: 'Vì sao nhà dài người S\'tiêng vùng cao Sóc Bom Bo nằm sát mặt đất, không có chân sàn?',
       excerpt:
         'Khám phá nét độc đáo của kiến trúc nhà dài trệt mái tranh buông sát đất — sự thích ứng tinh tế của người S\'tiêng Bù Lơ với vùng đồi cao đất đỏ bazan.',
-      image: 'public/images/sung-trau-mai-nha.jpg',
+      image: 'public/images/san-gia-gao-tuong.jpg',
       quote:
         '“Mái tranh buông thấp ôm lấy nền đất đỏ, che gió lạnh đại ngàn và giữ trọn hơi ấm bếp lửa đại gia đình.”',
       content: [
