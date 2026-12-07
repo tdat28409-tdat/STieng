@@ -1889,19 +1889,19 @@
                   <p class="contrib-sub">
                     ${
                       srv.aiAutoApprove
-                        ? 'Gửi ảnh khảo sát văn hóa S\'tiêng — chế độ <b>🤖 AI Tự Duyệt đang BẬT</b>: ảnh đạt kiểm duyệt AI sẽ tự động lên <a href="#bao-tang" style="color:var(--crimson);font-weight:700;text-decoration:underline;">Bảo tàng thu nhỏ</a> ngay.'
+                        ? 'Gửi ảnh khảo sát văn hóa S\'tiêng — chế độ <b>AI Tự Duyệt đang BẬT</b>: ảnh đạt kiểm duyệt AI sẽ tự động lên <a href="#bao-tang" style="color:var(--crimson);font-weight:700;text-decoration:underline;">Bảo tàng thu nhỏ</a> ngay.'
                         : 'Gửi ảnh khảo sát văn hóa S\'tiêng để AI lọc kiểm duyệt, làm rõ nét rồi đưa vào hàng đợi duyệt. Khi quản trị viên duyệt xong, <b>tất cả mọi người</b> đều thấy ảnh trong <a href="#bao-tang" style="color:var(--crimson);font-weight:700;text-decoration:underline;">Bảo tàng thu nhỏ</a>.'
                     }
                   </p>
                   <div class="contrib-db-status ${srv.connected ? 'is-online' : 'is-local'}">
-                    <span>${srv.connected ? '● Đã kết nối' : '⚠ Chưa nối máy chủ'}: <b>${dbLabel}</b></span>
-                    ${srv.geminiConfigured ? '<span>· ✦ Gemini Vision AI đang bật</span>' : ''}
-                    <span>· ${srv.aiAutoApprove ? '🤖 AI Tự Duyệt: BẬT' : '🛡️ Duyệt thủ công nội bộ'}</span>
+                    <span>${srv.connected ? 'Đã kết nối' : 'Chưa nối máy chủ'}: <b>${dbLabel}</b></span>
+                    ${srv.geminiConfigured ? '<span>· Gemini Vision AI đang bật</span>' : ''}
+                    <span>· ${srv.aiAutoApprove ? 'AI Tự Duyệt: BẬT' : 'Duyệt thủ công nội bộ'}</span>
                   </div>
                 </div>
                 <div class="contrib-header-btns">
-                  <a href="#quan-tri" class="btn-pill-outline-crimson">🛡️ Duyệt ảnh nội bộ${srv.pendingCount ? ` (${srv.pendingCount})` : ''}</a>
-                  <a href="#bao-tang" class="btn-pill-outline-crimson">🏛 Bảo tàng thu nhỏ →</a>
+                  <a href="#quan-tri" class="btn-pill-outline-crimson">Duyệt ảnh nội bộ${srv.pendingCount ? ` (${srv.pendingCount})` : ''}</a>
+                  <a href="#bao-tang" class="btn-pill-outline-crimson">Bảo tàng thu nhỏ →</a>
                 </div>
               </div>
 
@@ -1935,7 +1935,7 @@
                       : `
                     <div class="contrib-user-bar">
                       <div>
-                        <strong>👤 ${user.name}</strong>
+                        <strong>${user.name}</strong>
                         <small>${user.contact} · Đã đăng nhập</small>
                       </div>
                       <button type="button" class="rpg-chip-btn" id="btnContribLogout">Đăng xuất</button>
@@ -1962,7 +1962,7 @@
 
                       <label class="contrib-file-drop" for="contribFile">
                         <input type="file" id="contribFile" accept="image/*" />
-                        <span id="contribFileLabel">📷 Chạm vào đây để chọn ảnh từ điện thoại hoặc máy tính</span>
+                        <span id="contribFileLabel">Chạm vào đây để chọn ảnh từ điện thoại hoặc máy tính</span>
                         <small id="contribFileInfo" class="contrib-file-info"></small>
                       </label>
 
@@ -1974,7 +1974,7 @@
                         </div>
                       </details>
 
-                      <button type="submit" class="btn-pill-crimson" id="btnRunAI">✦ Chạy AI Lọc, Làm Rõ &amp; Tạo Mô Tả</button>
+                      <button type="submit" class="btn-pill-crimson" id="btnRunAI">Chạy AI Lọc, Làm Rõ &amp; Tạo Mô Tả</button>
                     </form>
                     <div class="contrib-msg" id="uploadMsg"></div>
 
@@ -2014,7 +2014,7 @@
               <section id="lichSuDongGopSection" class="contrib-history-sec">
                 <div class="contrib-panel">
                   <div class="contrib-panel-head">
-                    <h2>📜 Lịch Sử Đóng Góp Hiện Vật</h2>
+                    <h2>Lịch Sử Đóng Góp Hiện Vật</h2>
                     <span>${filteredHistory.length} lượt lưu trữ</span>
                   </div>
                   <div class="filter-pills" style="margin-bottom:14px;">
@@ -2048,12 +2048,12 @@
                             .map((h) => {
                               const stBadge =
                                 h.status === 'pending'
-                                  ? '<span class="contrib-hist-status is-pending">⏳ Chờ quản trị viên duyệt</span>'
+                                  ? '<span class="contrib-hist-status is-pending">Chờ quản trị viên duyệt</span>'
                                   : h.status === 'rejected'
-                                  ? '<span class="contrib-hist-status is-rejected">✕ Đã từ chối</span>'
+                                  ? '<span class="contrib-hist-status is-rejected">Đã từ chối</span>'
                                   : h.isCommunity
-                                  ? `<span class="contrib-hist-status is-ai">✓ Đã duyệt công khai · ${h.note}</span>`
-                                  : `<span class="contrib-hist-status">✓ ${h.note}</span>`;
+                                  ? `<span class="contrib-hist-status is-ai">Đã duyệt công khai · ${h.note}</span>`
+                                  : `<span class="contrib-hist-status">${h.note}</span>`;
                               return `
                           <article class="contrib-history-row" data-hist-code="${h.code}">
                             <img src="${h.img}" alt="${h.title}" loading="lazy" />
@@ -2065,8 +2065,8 @@
                               </div>
                               <h3>${h.title}</h3>
                               <div class="contrib-history-meta">
-                                <span>👤 Đóng góp bởi: <b>${h.author}</b></span>
-                                <span>🕒 ${h.date}${h.time ? ` lúc ${h.time}` : ''}</span>
+                                <span>Đóng góp bởi: <b>${h.author}</b></span>
+                                <span>${h.date}${h.time ? ` lúc ${h.time}` : ''}</span>
                               </div>
                             </div>
                             <button type="button" class="rpg-chip-btn contrib-hist-view-btn">Xem ảnh →</button>
@@ -2184,7 +2184,7 @@
         const info = document.getElementById('contribFileInfo');
         const msg = document.getElementById('uploadMsg');
         if (info) {
-          info.textContent = f ? `✓ Đã chọn: ${f.name} (${Math.max(1, Math.round(f.size / 1024))} KB)` : '';
+          info.textContent = f ? `Đã chọn: ${f.name} (${Math.max(1, Math.round(f.size / 1024))} KB)` : '';
         }
         if (f && msg) {
           msg.textContent = 'Ảnh đã sẵn sàng — bấm nút đỏ bên dưới để AI kiểm duyệt & làm rõ.';
@@ -2201,14 +2201,14 @@
         const preview = document.getElementById('aiPreviewBox');
         const file = fileInp.files && fileInp.files[0];
         if (!file) {
-          msg.textContent = '⚠ Vui lòng chọn 1 bức ảnh từ điện thoại hoặc máy tính trước khi bấm!';
+          msg.textContent = 'Vui lòng chọn 1 bức ảnh từ điện thoại hoặc máy tính trước khi bấm!';
           msg.className = 'contrib-msg is-err';
           return;
         }
 
         if (btnRun) {
           btnRun.disabled = true;
-          btnRun.textContent = '⏳ AI đang xử lý & làm rõ ảnh...';
+          btnRun.textContent = 'AI đang xử lý & làm rõ ảnh...';
         }
         msg.textContent = 'AI đang kiểm duyệt nội dung, làm rõ nét ảnh và viết mô tả...';
         msg.className = 'contrib-msg';
@@ -2219,13 +2219,13 @@
           const hint = document.getElementById('contribHint').value;
           const res = await M.processPhotoWithAI(file, cat, hint);
           if (!res.approved) {
-            msg.textContent = `✕ Không đạt bộ lọc AI: ${res.reason}`;
+            msg.textContent = `Không đạt bộ lọc AI: ${res.reason}`;
             msg.className = 'contrib-msg is-err';
             return;
           }
 
           pendingAI = { cat, ...res };
-          msg.textContent = `✓ Đã qua bộ lọc (${res.aiEngine})! Kiểm tra ảnh bên dưới rồi bấm Gửi Ảnh Vào Hàng Đợi Chờ Duyệt.`;
+          msg.textContent = `Đã qua bộ lọc (${res.aiEngine}). Kiểm tra ảnh bên dưới rồi bấm Xác Nhận Gửi Ảnh.`;
           msg.className = 'contrib-msg is-ok';
 
           preview.hidden = false;
@@ -2236,7 +2236,7 @@
                 <img src="${res.origDataUrl}" alt="Ảnh gốc" />
               </div>
               <div>
-                <span>✦ Sau khi AI làm rõ nét</span>
+                <span>Sau khi AI làm rõ nét</span>
                 <img src="${res.enhancedDataUrl}" alt="Ảnh đã làm rõ" />
               </div>
             </div>
@@ -2252,7 +2252,7 @@
                 <span>Miêu tả súc tích do AI đề xuất:</span>
                 <textarea id="aiDescEdit" rows="2" maxlength="200">${res.description}</textarea>
               </label>
-              <button type="button" class="btn-pill-crimson" id="btnPublishMuseum" style="width:100%;">${srv.aiAutoApprove ? '🤖 Xác Nhận Gửi &amp; AI Tự Duyệt Công Khai' : '📤 Xác Nhận Gửi Ảnh Vào Danh Sách Chờ Duyệt'}</button>
+              <button type="button" class="btn-pill-crimson" id="btnPublishMuseum" style="width:100%;">${srv.aiAutoApprove ? 'Xác Nhận Gửi &amp; AI Tự Duyệt Công Khai' : 'Xác Nhận Gửi Ảnh Vào Danh Sách Chờ Duyệt'}</button>
               <div class="contrib-msg" id="publishMsg"></div>
             </div>
           `;
@@ -2263,7 +2263,7 @@
             const pMsg = document.getElementById('publishMsg');
             if (btnPub) {
               btnPub.disabled = true;
-              btnPub.textContent = '⏳ Đang gửi lên Cơ sở dữ liệu...';
+              btnPub.textContent = 'Đang gửi lên Cơ sở dữ liệu...';
             }
             if (pMsg) {
               pMsg.textContent = 'Đang lưu ảnh vào Cơ sở dữ liệu...';
@@ -2286,19 +2286,19 @@
                 const um = document.getElementById('uploadMsg');
                 if (um) {
                   um.innerHTML = wasAuto
-                    ? `✓ <b>AI đã tự động duyệt &amp; đăng công khai</b> hiện vật mã <b>${pub.item.code}</b>! Tất cả mọi người đều đã xem được trong <a href="#bao-tang" style="text-decoration:underline;color:var(--crimson);">Bảo tàng thu nhỏ →</a>`
-                    : `✓ Đã lưu vào Cơ sở dữ liệu (mã <b>${pub.item.code}</b> — trạng thái <b>Chờ duyệt</b>). Khi quản trị viên duyệt tại <a href="#quan-tri" style="text-decoration:underline;color:var(--crimson);">Khu nội bộ duyệt ảnh</a>, tất cả mọi người sẽ thấy ảnh trong Bảo tàng!`;
+                    ? `<b>AI đã tự động duyệt &amp; đăng công khai</b> hiện vật mã <b>${pub.item.code}</b>! Tất cả mọi người đều đã xem được trong <a href="#bao-tang" style="text-decoration:underline;color:var(--crimson);">Bảo tàng thu nhỏ →</a>`
+                    : `Đã lưu vào Cơ sở dữ liệu (mã <b>${pub.item.code}</b> — trạng thái <b>Chờ duyệt</b>). Khi quản trị viên duyệt tại <a href="#quan-tri" style="text-decoration:underline;color:var(--crimson);">Khu nội bộ duyệt ảnh</a>, tất cả mọi người sẽ thấy ảnh trong Bảo tàng!`;
                   um.className = 'contrib-msg is-ok';
                   um.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
               } else {
                 if (btnPub) {
                   btnPub.disabled = false;
-                  btnPub.textContent = srv.aiAutoApprove ? '🤖 Gửi & AI Tự Duyệt Công Khai' : '📤 Gửi Ảnh Vào Hàng Đợi Chờ Duyệt';
+                  btnPub.textContent = srv.aiAutoApprove ? 'Xác Nhận Gửi & AI Tự Duyệt Công Khai' : 'Xác Nhận Gửi Ảnh Vào Danh Sách Chờ Duyệt';
                 }
                 const errText = pub.error || 'Không thể gửi ảnh lên cơ sở dữ liệu.';
                 if (pMsg) {
-                  pMsg.textContent = `✕ ${errText}`;
+                  pMsg.textContent = errText;
                   pMsg.className = 'contrib-msg is-err';
                 }
                 msg.textContent = errText;
@@ -2307,11 +2307,11 @@
             } catch (pubErr) {
               if (btnPub) {
                 btnPub.disabled = false;
-                btnPub.textContent = '📤 Gửi Ảnh Vào Hàng Đợi Chờ Duyệt';
+                btnPub.textContent = srv.aiAutoApprove ? 'Xác Nhận Gửi & AI Tự Duyệt Công Khai' : 'Xác Nhận Gửi Ảnh Vào Danh Sách Chờ Duyệt';
               }
               const errText = pubErr?.message || 'Lỗi kết nối khi gửi ảnh, vui lòng thử lại.';
               if (pMsg) {
-                pMsg.textContent = `✕ ${errText}`;
+                pMsg.textContent = errText;
                 pMsg.className = 'contrib-msg is-err';
               }
             }
@@ -2322,7 +2322,7 @@
         } finally {
           if (btnRun) {
             btnRun.disabled = false;
-            btnRun.textContent = '✦ Chạy AI Lọc, Làm Rõ & Tạo Mô Tả';
+            btnRun.textContent = 'Chạy AI Lọc, Làm Rõ & Tạo Mô Tả';
           }
         }
       });
