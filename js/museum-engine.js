@@ -186,15 +186,36 @@
   // =========================================================================
   function readImageFile(file) {
     return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => resolve({ img, origDataUrl: reader.result });
-        img.onerror = () => reject(new Error('Không thể đọc tệp ảnh này.'));
-        img.src = reader.result;
+      if (!file) return reject(new Error('Chưa chọn tệp ảnh.'));
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const maxPrev = 900;
+          let pw = img.naturalWidth || img.width;
+          let ph = img.naturalHeight || img.height;
+          if (pw > maxPrev || ph > maxPrev) {
+            const sc = maxPrev / Math.max(pw, ph);
+            pw = Math.round(pw * sc);
+            ph = Math.round(ph * sc);
+          }
+          const c = document.createElement('canvas');
+          c.width = pw;
+          c.height = ph;
+          c.getContext('2d').drawImage(img, 0, 0, pw, ph);
+          const origDataUrl = c.toDataURL('image/jpeg', 0.8);
+          URL.revokeObjectURL(objectUrl);
+          resolve({ img, origDataUrl });
+        } catch (err) {
+          URL.revokeObjectURL(objectUrl);
+          reject(err);
+        }
       };
-      reader.onerror = () => reject(new Error('Lỗi đọc tệp từ máy.'));
-      reader.readAsDataURL(file);
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error('Không đọc được định dạng ảnh này trên điện thoại (nếu là ảnh HEIC iPhone, hãy chọn ảnh JPG/PNG hoặc chụp trực tiếp).'));
+      };
+      img.src = objectUrl;
     });
   }
 
@@ -234,7 +255,7 @@
   }
 
   function applyClarityEnhancement(img) {
-    const maxDim = 1100;
+    const maxDim = 960;
     let w = img.naturalWidth || img.width;
     let h = img.naturalHeight || img.height;
     if (w > maxDim || h > maxDim) {
@@ -318,7 +339,7 @@
     }
 
     ctx.putImageData(out, 0, 0);
-    const enhancedDataUrl = canvas.toDataURL('image/jpeg', 0.88);
+    const enhancedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
     return { enhancedDataUrl, width: w, height: h, metrics };
   }
 
@@ -387,22 +408,29 @@
   };
 
   async function apiJson(url, options = {}) {
-    const res = await fetch(url, {
-      ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        ...(options.headers || {})
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), options.timeoutMs || 22000) : null;
+    try {
+      const res = await fetch(url, {
+        ...options,
+        signal: ctrl ? ctrl.signal : undefined,
+        headers: {
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
+        }
+      });
+      const ct = res.headers.get('content-type') || '';
+      if (!ct.includes('application/json')) {
+        throw new Error('NO_BACKEND');
       }
-    });
-    const ct = res.headers.get('content-type') || '';
-    if (!ct.includes('application/json')) {
-      throw new Error('NO_BACKEND');
+      const data = await res.json();
+      if (!res.ok && data && data.error) {
+        return { _httpError: true, status: res.status, ...data };
+      }
+      return data;
+    } finally {
+      if (timer) clearTimeout(timer);
     }
-    const data = await res.json();
-    if (!res.ok && data && data.error) {
-      return { _httpError: true, status: res.status, ...data };
-    }
-    return data;
   }
 
   const Museum = {
@@ -566,7 +594,7 @@
           reason: 'Ảnh quá tối hoặc cháy sáng hoàn toàn, AI không thể khôi phục chi tiết hiện vật.'
         };
       }
-      if (metrics.sharpness < 3.2) {
+      if (metrics.sharpness < 2.2) {
         return {
           approved: false,
           reason: 'Ảnh quá mờ nhòe — vui lòng chọn ảnh rõ nét hơn để đưa vào Bảo tàng thu nhỏ.'
@@ -610,7 +638,7 @@
       const st = loadStore();
       if (!st.currentUser) return { ok: false, error: 'Bạn cần đăng nhập để đóng góp ảnh!' };
 
-      if (_server.connected) {
+      if (_server.connected || location.protocol.startsWith('http')) {
         try {
           const res = await apiJson('/api/contributions', {
             method: 'POST',
@@ -626,12 +654,17 @@
             })
           });
           if (res && res.ok && res.item) {
+            _server.connected = true;
             await this.syncFromServer();
             return { ok: true, item: res.item, pendingModeration: true };
           }
-          return { ok: false, error: (res && res.error) || 'Không thể lưu ảnh vào cơ sở dữ liệu.' };
+          if (res && res.error) {
+            return { ok: false, error: res.error };
+          }
         } catch (err) {
-          return { ok: false, error: err.message || 'Lỗi kết nối cơ sở dữ liệu.' };
+          if (err && err.message !== 'NO_BACKEND') {
+            return { ok: false, error: err.message || 'Lỗi kết nối cơ sở dữ liệu.' };
+          }
         }
       }
 

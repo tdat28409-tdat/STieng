@@ -46,6 +46,11 @@ if RAW_DB_URL.startswith("postgres://"):
     RAW_DB_URL = "postgresql://" + RAW_DB_URL[len("postgres://") :]
 
 USE_PG = bool(RAW_DB_URL and psycopg2 is not None)
+if USE_PG and not os.environ.get("RENDER") and "-a/" in RAW_DB_URL and ".render.com" not in RAW_DB_URL:
+    # Render internal database host (dpg-...-a) is unreachable from outside Render;
+    # keep .env safe for Render while using local SQLite on developer machine.
+    print("[INFO] Render internal DATABASE_URL detected outside Render -> using local SQLite data/museum.db")
+    USE_PG = False
 ADMIN_PASSCODE = (os.environ.get("ADMIN_PASSCODE") or "stiengbombo2026").strip()
 SERVER_GEMINI_KEY = (os.environ.get("GEMINI_API_KEY") or "").strip()
 
@@ -320,7 +325,7 @@ def call_gemini_vision(api_key: str, enhanced_url: str, cat: str, hint: str) -> 
                 }
             ]
         },
-        timeout=20,
+        timeout=14,
     )
     resp.raise_for_status()
     data = resp.json()

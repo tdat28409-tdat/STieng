@@ -1955,9 +1955,10 @@
                         <input type="text" id="contribHint" maxlength="90" placeholder="Ví dụ: Đội chiêng trẻ tập luyện tại xã Bom Bo..." />
                       </label>
 
-                      <label class="contrib-file-drop">
-                        <input type="file" id="contribFile" accept="image/*" required />
-                        <span>📷 Chọn ảnh từ máy hoặc điện thoại để AI kiểm duyệt &amp; làm rõ</span>
+                      <label class="contrib-file-drop" for="contribFile">
+                        <input type="file" id="contribFile" accept="image/*" />
+                        <span id="contribFileLabel">📷 Chạm vào đây để chọn ảnh từ điện thoại hoặc máy tính</span>
+                        <small id="contribFileInfo" class="contrib-file-info"></small>
                       </label>
 
                       <details class="contrib-ai-opt">
@@ -2172,15 +2173,38 @@
         msg.className = 'contrib-msg is-ok';
       });
 
+      // File selection visual confirmation for mobile
+      document.getElementById('contribFile')?.addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        const info = document.getElementById('contribFileInfo');
+        const msg = document.getElementById('uploadMsg');
+        if (info) {
+          info.textContent = f ? `✓ Đã chọn: ${f.name} (${Math.max(1, Math.round(f.size / 1024))} KB)` : '';
+        }
+        if (f && msg) {
+          msg.textContent = 'Ảnh đã sẵn sàng — bấm nút đỏ bên dưới để AI kiểm duyệt & làm rõ.';
+          msg.className = 'contrib-msg is-ok';
+        }
+      });
+
       // Bind AI Photo Processing
       document.getElementById('contribUploadForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const fileInp = document.getElementById('contribFile');
+        const btnRun = document.getElementById('btnRunAI');
         const msg = document.getElementById('uploadMsg');
         const preview = document.getElementById('aiPreviewBox');
         const file = fileInp.files && fileInp.files[0];
-        if (!file) return;
+        if (!file) {
+          msg.textContent = '⚠ Vui lòng chọn 1 bức ảnh từ điện thoại hoặc máy tính trước khi bấm!';
+          msg.className = 'contrib-msg is-err';
+          return;
+        }
 
+        if (btnRun) {
+          btnRun.disabled = true;
+          btnRun.textContent = '⏳ AI đang xử lý & làm rõ ảnh...';
+        }
         msg.textContent = 'AI đang kiểm duyệt nội dung, làm rõ nét ảnh và viết mô tả...';
         msg.className = 'contrib-msg';
         preview.hidden = true;
@@ -2196,7 +2220,7 @@
           }
 
           pendingAI = { cat, ...res };
-          msg.textContent = `✓ Đã qua bộ lọc (${res.aiEngine})! Kiểm tra ảnh đã làm rõ bên dưới và bấm Đăng vào Bảo tàng.`;
+          msg.textContent = `✓ Đã qua bộ lọc (${res.aiEngine})! Kiểm tra ảnh bên dưới rồi bấm Gửi Ảnh Vào Hàng Đợi Chờ Duyệt.`;
           msg.className = 'contrib-msg is-ok';
 
           preview.hidden = false;
@@ -2221,38 +2245,74 @@
                 <textarea id="aiDescEdit" rows="2" maxlength="200">${res.description}</textarea>
               </label>
               <button type="button" class="btn-pill-crimson" id="btnPublishMuseum">📤 Gửi Ảnh Vào Hàng Đợi Chờ Duyệt</button>
+              <div class="contrib-msg" id="publishMsg"></div>
             </div>
           `;
+          setTimeout(() => preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
 
           document.getElementById('btnPublishMuseum').addEventListener('click', async () => {
             const btnPub = document.getElementById('btnPublishMuseum');
-            if (btnPub) btnPub.disabled = true;
-            const pub = await M.publishContribution({
-              cat: pendingAI.cat,
-              title: document.getElementById('aiTitleEdit').value.trim() || pendingAI.title,
-              desc: document.getElementById('aiDescEdit').value.trim() || pendingAI.description,
-              enhancedDataUrl: pendingAI.enhancedDataUrl,
-              aiEngine: pendingAI.aiEngine,
-              aiReason: pendingAI.aiReason || ''
-            });
-            if (pub.ok) {
-              pendingAI = null;
-              historyFilter = 'all';
-              renderPage();
-              const um = document.getElementById('uploadMsg');
-              if (um) {
-                um.innerHTML = `✓ Đã lưu vào Cơ sở dữ liệu (mã <b>${pub.item.code}</b> — trạng thái <b>Chờ duyệt</b>). Khi quản trị viên duyệt tại <a href="#quan-tri" style="text-decoration:underline;color:var(--crimson);">Khu nội bộ duyệt ảnh</a>, tất cả mọi người sẽ thấy ảnh trong Bảo tàng!`;
-                um.className = 'contrib-msg is-ok';
+            const pMsg = document.getElementById('publishMsg');
+            if (btnPub) {
+              btnPub.disabled = true;
+              btnPub.textContent = '⏳ Đang gửi lên Cơ sở dữ liệu...';
+            }
+            if (pMsg) {
+              pMsg.textContent = 'Đang lưu ảnh vào hàng đợi chờ duyệt...';
+              pMsg.className = 'contrib-msg';
+            }
+            try {
+              const pub = await M.publishContribution({
+                cat: pendingAI.cat,
+                title: document.getElementById('aiTitleEdit').value.trim() || pendingAI.title,
+                desc: document.getElementById('aiDescEdit').value.trim() || pendingAI.description,
+                enhancedDataUrl: pendingAI.enhancedDataUrl,
+                aiEngine: pendingAI.aiEngine,
+                aiReason: pendingAI.aiReason || ''
+              });
+              if (pub.ok) {
+                pendingAI = null;
+                historyFilter = 'all';
+                renderPage();
+                const um = document.getElementById('uploadMsg');
+                if (um) {
+                  um.innerHTML = `✓ Đã lưu vào Cơ sở dữ liệu (mã <b>${pub.item.code}</b> — trạng thái <b>Chờ duyệt</b>). Khi quản trị viên duyệt tại <a href="#quan-tri" style="text-decoration:underline;color:var(--crimson);">Khu nội bộ duyệt ảnh</a>, tất cả mọi người sẽ thấy ảnh trong Bảo tàng!`;
+                  um.className = 'contrib-msg is-ok';
+                  um.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+              } else {
+                if (btnPub) {
+                  btnPub.disabled = false;
+                  btnPub.textContent = '📤 Gửi Ảnh Vào Hàng Đợi Chờ Duyệt';
+                }
+                const errText = pub.error || 'Không thể gửi ảnh lên cơ sở dữ liệu.';
+                if (pMsg) {
+                  pMsg.textContent = `✕ ${errText}`;
+                  pMsg.className = 'contrib-msg is-err';
+                }
+                msg.textContent = errText;
+                msg.className = 'contrib-msg is-err';
               }
-            } else {
-              if (btnPub) btnPub.disabled = false;
-              msg.textContent = pub.error || 'Không thể gửi ảnh lên cơ sở dữ liệu.';
-              msg.className = 'contrib-msg is-err';
+            } catch (pubErr) {
+              if (btnPub) {
+                btnPub.disabled = false;
+                btnPub.textContent = '📤 Gửi Ảnh Vào Hàng Đợi Chờ Duyệt';
+              }
+              const errText = pubErr?.message || 'Lỗi kết nối khi gửi ảnh, vui lòng thử lại.';
+              if (pMsg) {
+                pMsg.textContent = `✕ ${errText}`;
+                pMsg.className = 'contrib-msg is-err';
+              }
             }
           });
         } catch (err) {
           msg.textContent = err.message || 'Có lỗi khi xử lý ảnh.';
           msg.className = 'contrib-msg is-err';
+        } finally {
+          if (btnRun) {
+            btnRun.disabled = false;
+            btnRun.textContent = '✦ Chạy AI Lọc, Làm Rõ & Tạo Mô Tả';
+          }
         }
       });
 
@@ -2303,13 +2363,15 @@
     renderPage();
     if (M.syncFromServer) {
       M.syncFromServer().then((ok) => {
-        if (ok && ((location.hash || '').includes('dong-gop') || (location.hash || '').includes('gop-y'))) {
-          renderPage();
-          if (focusSection === 'gop-y') {
-            document.getElementById('gopYSection')?.scrollIntoView({ behavior: 'smooth' });
-          } else if (focusSection === 'lich-su') {
-            document.getElementById('lichSuDongGopSection')?.scrollIntoView({ behavior: 'smooth' });
-          }
+        if (!ok || !((location.hash || '').includes('dong-gop') || (location.hash || '').includes('gop-y'))) return;
+        const hasChosenFile = Boolean(document.getElementById('contribFile')?.files?.length);
+        const isTyping = Boolean(document.activeElement && appMain.contains(document.activeElement) && /^(INPUT|TEXTAREA|SELECT)$/i.test(document.activeElement.tagName));
+        if (pendingAI || hasChosenFile || isTyping) return;
+        renderPage();
+        if (focusSection === 'gop-y') {
+          document.getElementById('gopYSection')?.scrollIntoView({ behavior: 'smooth' });
+        } else if (focusSection === 'lich-su') {
+          document.getElementById('lichSuDongGopSection')?.scrollIntoView({ behavior: 'smooth' });
         }
       });
     }

@@ -554,8 +554,15 @@ button {
   color: #fff;
   font-size: 0.9rem;
   font-weight: 600;
+  touch-action: manipulation;
   box-shadow: 0 8px 20px rgba(158, 27, 36, 0.24);
   transition: transform 0.22s var(--ease), background 0.22s var(--ease);
+}
+
+.btn-pill-crimson:disabled {
+  opacity: 0.68;
+  cursor: wait;
+  transform: none;
 }
 
 .btn-pill-crimson:hover {
@@ -4813,10 +4820,27 @@ button {
   background: #FFFDF9;
   cursor: pointer;
   text-align: center;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  touch-action: manipulation;
 }
 
 .contrib-file-drop input {
-  margin-bottom: 6px;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto 8px;
+  font-size: 0.84rem;
+}
+
+.contrib-file-info {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1D683D;
+  word-break: break-word;
 }
 
 .contrib-ai-opt {
