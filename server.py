@@ -154,11 +154,26 @@ def init_db() -> None:
             time_str TEXT NOT NULL,
             created_ts BIGINT NOT NULL,
             reviewed_at TEXT DEFAULT '',
-            reviewed_by TEXT DEFAULT ''
+            reviewed_by TEXT DEFAULT '',
+            reviewed_ts BIGINT DEFAULT 0
         )
         """,
         fetch="none",
     )
+    query_db(
+        """
+        CREATE TABLE IF NOT EXISTS settings (
+            k TEXT PRIMARY KEY,
+            val TEXT NOT NULL
+        )
+        """,
+        fetch="none",
+    )
+    # Safe column migration if exhibits table already existed from previous version
+    try:
+        query_db("ALTER TABLE exhibits ADD COLUMN reviewed_ts BIGINT DEFAULT 0", fetch="none")
+    except Exception:
+        pass
     query_db(
         """
         CREATE TABLE IF NOT EXISTS reviews (
@@ -187,6 +202,31 @@ def init_db() -> None:
 
 
 init_db()
+
+
+def get_ai_auto_approve() -> bool:
+    row = query_db("SELECT val FROM settings WHERE k = 'ai_auto_approve'", fetch="one")
+    return bool(row and row.get("val") == "1")
+
+
+def set_ai_auto_approve(enabled: bool) -> bool:
+    val = "1" if enabled else "0"
+    if USE_PG:
+        query_db(
+            """
+            INSERT INTO settings (k, val) VALUES ('ai_auto_approve', %s)
+            ON CONFLICT (k) DO UPDATE SET val = EXCLUDED.val
+            """,
+            (val,),
+            fetch="none",
+        )
+    else:
+        query_db(
+            "INSERT OR REPLACE INTO settings (k, val) VALUES (?, ?)",
+            ("ai_auto_approve", val),
+            fetch="none",
+        )
+    return enabled
 
 
 def serialize_exhibit(row: dict[str, Any]) -> dict[str, Any]:
@@ -383,6 +423,7 @@ def api_bootstrap():
             "ok": True,
             "dbMode": "postgres" if USE_PG else "sqlite",
             "geminiConfigured": bool(SERVER_GEMINI_KEY),
+            "aiAutoApprove": get_ai_auto_approve(),
             "pendingCount": int(pending_row["cnt"]) if pending_row else 0,
             "approvedContributions": [serialize_exhibit(r) for r in approved_rows],
             "myContributions": [serialize_exhibit(r) for r in my_rows],
@@ -543,20 +584,30 @@ def api_create_contribution():
     time_str = now.strftime("%H:%M")
     now_ms = int(now.timestamp() * 1000)
 
+    auto_approve = get_ai_auto_approve()
+    status = "approved" if auto_approve else "pending"
+    reviewed_at = now.strftime("%d/%m/%Y %H:%M") if auto_approve else ""
+    reviewed_by = "AI Tự Duyệt" if auto_approve else ""
+    reviewed_ts = now_ms if auto_approve else 0
+
     query_db(
         """
         INSERT INTO exhibits (
             code, cat, title, description, image_data,
             author, author_contact, status, ai_engine, ai_reason,
-            date_str, time_str, created_ts
-        ) VALUES (%s, %s, %s, %s, %s, %s, %s, 'pending', %s, %s, %s, %s, %s)
+            date_str, time_str, created_ts, reviewed_at, reviewed_by, reviewed_ts
+        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
         """,
-        (code, cat, title[:80], desc[:320], image_data, author[:60], contact[:80], ai_engine[:80], ai_reason[:200], date_str, time_str, now_ms),
+        (
+            code, cat, title[:80], desc[:320], image_data, author[:60], contact[:80],
+            status, ai_engine[:80], ai_reason[:200], date_str, time_str, now_ms,
+            reviewed_at, reviewed_by, reviewed_ts,
+        ),
         fetch="none",
     )
 
     row = query_db("SELECT * FROM exhibits WHERE code = %s", (code,), fetch="one")
-    return jsonify({"ok": True, "item": serialize_exhibit(row)})
+    return jsonify({"ok": True, "autoApproved": auto_approve, "item": serialize_exhibit(row)})
 
 
 @app.post("/api/reviews")
@@ -612,16 +663,27 @@ def api_admin_queue():
         fetch="all",
     )
     reviewed_rows = query_db(
-        "SELECT * FROM exhibits WHERE status IN ('approved', 'rejected') ORDER BY created_ts DESC",
+        "SELECT * FROM exhibits WHERE status IN ('approved', 'rejected') ORDER BY reviewed_ts DESC, created_ts DESC",
         fetch="all",
     )
     return jsonify(
         {
             "ok": True,
+            "aiAutoApprove": get_ai_auto_approve(),
             "pending": [serialize_exhibit(r) for r in pending_rows],
             "reviewed": [serialize_exhibit(r) for r in reviewed_rows],
         }
     )
+
+
+@app.post("/api/admin/settings")
+def api_admin_settings():
+    if not require_admin():
+        return jsonify({"ok": False, "error": "Chưa xác thực quyền nội bộ."}), 401
+    body = request.get_json(silent=True) or {}
+    enabled = bool(body.get("aiAutoApprove"))
+    set_ai_auto_approve(enabled)
+    return jsonify({"ok": True, "aiAutoApprove": enabled})
 
 
 @app.post("/api/admin/decision")
@@ -645,14 +707,15 @@ def api_admin_decision():
     desc = (body.get("desc") or existing["description"]).strip()[:320]
     admin_name = (body.get("adminName") or "Ban Quản Trị").strip()[:60]
     reviewed_at = datetime.now().strftime("%d/%m/%Y %H:%M")
+    reviewed_ts = int(time.time() * 1000)
 
     query_db(
         """
         UPDATE exhibits
-        SET status = %s, cat = %s, title = %s, description = %s, reviewed_at = %s, reviewed_by = %s
+        SET status = %s, cat = %s, title = %s, description = %s, reviewed_at = %s, reviewed_by = %s, reviewed_ts = %s
         WHERE code = %s
         """,
-        (new_status, cat, title, desc, reviewed_at, admin_name, code),
+        (new_status, cat, title, desc, reviewed_at, admin_name, reviewed_ts, code),
         fetch="none",
     )
     updated = query_db("SELECT * FROM exhibits WHERE code = %s", (code,), fetch="one")

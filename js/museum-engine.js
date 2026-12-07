@@ -401,6 +401,7 @@
     connected: false,
     dbMode: 'local',
     geminiConfigured: false,
+    aiAutoApprove: false,
     pendingCount: 0,
     approvedContributions: [],
     myContributions: [],
@@ -442,11 +443,13 @@
     },
 
     getServerStatus() {
+      const st = loadStore();
       return {
         checked: _server.checked,
         connected: _server.connected,
         dbMode: _server.dbMode,
         geminiConfigured: _server.geminiConfigured,
+        aiAutoApprove: _server.connected ? _server.aiAutoApprove : Boolean(st.aiAutoApprove),
         pendingCount: _server.pendingCount
       };
     },
@@ -462,6 +465,7 @@
           _server.connected = true;
           _server.dbMode = data.dbMode || 'sqlite';
           _server.geminiConfigured = Boolean(data.geminiConfigured);
+          _server.aiAutoApprove = Boolean(data.aiAutoApprove);
           _server.pendingCount = Number(data.pendingCount || 0);
           _server.approvedContributions = Array.isArray(data.approvedContributions) ? data.approvedContributions : [];
           _server.myContributions = Array.isArray(data.myContributions) ? data.myContributions : [];
@@ -656,7 +660,12 @@
           if (res && res.ok && res.item) {
             _server.connected = true;
             await this.syncFromServer();
-            return { ok: true, item: res.item, pendingModeration: true };
+            return {
+              ok: true,
+              item: res.item,
+              autoApproved: Boolean(res.autoApproved || res.item.status === 'approved'),
+              pendingModeration: res.item.status === 'pending'
+            };
           }
           if (res && res.error) {
             return { ok: false, error: res.error };
@@ -672,6 +681,7 @@
       const num = 1 + st.contributions.length;
       const code = `SBB-CD-${String(num).padStart(3, '0')}`;
       const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const auto = Boolean(st.aiAutoApprove);
       const item = {
         code,
         cat: cat || 'cong-dong',
@@ -680,17 +690,19 @@
         img: enhancedDataUrl,
         author: st.currentUser.name,
         authorContact: st.currentUser.contact,
-        status: 'pending',
+        status: auto ? 'approved' : 'pending',
         date: now.toLocaleDateString('vi-VN'),
         time: timeStr,
         createdAt: now.getTime(),
+        reviewedBy: auto ? 'AI Tự Duyệt' : '',
+        reviewedAt: auto ? `${now.toLocaleDateString('vi-VN')} ${timeStr}` : '',
         aiEngine: aiEngine || 'AI Lọc & Làm Rõ Cục Bộ',
         isCommunity: true,
         aiEnhanced: true
       };
       st.contributions.unshift(item);
       saveStore(st);
-      return { ok: true, item, pendingModeration: true };
+      return { ok: true, item, autoApproved: auto, pendingModeration: !auto };
     },
 
     getAllExhibits() {
@@ -890,9 +902,37 @@
       const st = loadStore();
       return {
         ok: true,
+        aiAutoApprove: Boolean(st.aiAutoApprove),
         pending: st.contributions.filter((x) => x.status === 'pending'),
         reviewed: st.contributions.filter((x) => x.status === 'approved' || x.status === 'rejected')
       };
+    },
+
+    async setAiAutoApprove(enabled) {
+      const sess = this.getAdminSession();
+      if (!sess) return { ok: false, error: 'Chưa đăng nhập khu vực nội bộ.' };
+      const flag = Boolean(enabled);
+
+      if (_server.connected) {
+        try {
+          const res = await apiJson('/api/admin/settings', {
+            method: 'POST',
+            headers: { 'X-Admin-Key': sess.passcode },
+            body: JSON.stringify({ aiAutoApprove: flag })
+          });
+          if (res && res.ok) {
+            _server.aiAutoApprove = Boolean(res.aiAutoApprove);
+          }
+          return res;
+        } catch (err) {
+          return { ok: false, error: err.message };
+        }
+      }
+
+      const st = loadStore();
+      st.aiAutoApprove = flag;
+      saveStore(st);
+      return { ok: true, aiAutoApprove: flag };
     },
 
     async submitAdminDecision({ code, action, cat, title, desc }) {

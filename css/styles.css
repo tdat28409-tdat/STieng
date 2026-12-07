@@ -4540,6 +4540,74 @@ button {
   color: var(--crimson);
 }
 
+.contrib-hist-status.is-ai-auto {
+  background: #E2F3F0;
+  color: #0F6657;
+}
+
+.admin-auto-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #FFF9EE;
+  border: 1.5px solid #E5D2B5;
+  margin-bottom: 18px;
+}
+
+.admin-auto-box.is-on {
+  background: #EDF9F2;
+  border-color: #9ED6B5;
+}
+
+.admin-auto-info {
+  flex: 1;
+  min-width: 240px;
+}
+
+.admin-auto-info strong {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.admin-auto-info p {
+  font-size: 0.81rem;
+  color: var(--ink-body);
+  line-height: 1.5;
+}
+
+.admin-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 8px;
+  border-radius: var(--radius-pill);
+  background: #D8CBB8;
+  color: #3F332E;
+  font-size: 0.78rem;
+  font-weight: 800;
+  touch-action: manipulation;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.admin-switch-btn.is-on {
+  background: #1D7A42;
+  color: #fff;
+}
+
+.admin-switch-knob {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
 .contrib-db-status {
   display: inline-flex;
   flex-wrap: wrap;
