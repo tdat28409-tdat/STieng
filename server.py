@@ -23,6 +23,11 @@ from flask import Flask, jsonify, request, send_from_directory
 from PIL import Image, ImageFilter, ImageOps, ImageStat
 
 try:
+    from dotenv import load_dotenv
+except ImportError:  # pragma: no cover
+    load_dotenv = None
+
+try:
     import psycopg2
     import psycopg2.extras
 except ImportError:  # pragma: no cover
@@ -31,6 +36,10 @@ except ImportError:  # pragma: no cover
 ROOT_DIR = pathlib.Path(__file__).resolve().parent
 DATA_DIR = ROOT_DIR / "data"
 SQLITE_PATH = DATA_DIR / "museum.db"
+
+if load_dotenv is not None:
+    load_dotenv(ROOT_DIR / ".env")
+    load_dotenv("/etc/secrets/.env")
 
 RAW_DB_URL = (os.environ.get("DATABASE_URL") or "").strip()
 if RAW_DB_URL.startswith("postgres://"):
