@@ -722,6 +722,16 @@ def api_admin_decision():
     return jsonify({"ok": True, "item": serialize_exhibit(updated)})
 
 
+@app.after_request
+def add_cache_headers(resp):
+    p = request.path or "/"
+    if p == "/" or p.endswith((".html", ".js", ".css")):
+        resp.headers["Cache-Control"] = "no-cache, must-revalidate"
+    elif p.startswith("/public/"):
+        resp.headers["Cache-Control"] = "public, max-age=604800"
+    return resp
+
+
 # =========================================================================
 # STATIC SPA ROUTING
 # =========================================================================

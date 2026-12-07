@@ -2241,6 +2241,9 @@
               </div>
             </div>
             <div class="ai-meta-edit">
+              <div class="ai-step2-banner">
+                <strong>Bước cuối — Chưa gửi lên danh sách duyệt:</strong> Kiểm tra lại tiêu đề, mô tả rồi bấm nút bên dưới để lưu!
+              </div>
               <label>
                 <span>Tiêu đề hiện vật:</span>
                 <input type="text" id="aiTitleEdit" value="${res.title.replaceAll('"', '&quot;')}" maxlength="64" />
@@ -2249,11 +2252,11 @@
                 <span>Miêu tả súc tích do AI đề xuất:</span>
                 <textarea id="aiDescEdit" rows="2" maxlength="200">${res.description}</textarea>
               </label>
-              <button type="button" class="btn-pill-crimson" id="btnPublishMuseum">${srv.aiAutoApprove ? '🤖 Gửi &amp; AI Tự Duyệt Công Khai' : '📤 Gửi Ảnh Vào Hàng Đợi Chờ Duyệt'}</button>
+              <button type="button" class="btn-pill-crimson" id="btnPublishMuseum" style="width:100%;">${srv.aiAutoApprove ? '🤖 Xác Nhận Gửi &amp; AI Tự Duyệt Công Khai' : '📤 Xác Nhận Gửi Ảnh Vào Danh Sách Chờ Duyệt'}</button>
               <div class="contrib-msg" id="publishMsg"></div>
             </div>
           `;
-          setTimeout(() => preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+          setTimeout(() => document.getElementById('btnPublishMuseum')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
 
           document.getElementById('btnPublishMuseum').addEventListener('click', async () => {
             const btnPub = document.getElementById('btnPublishMuseum');

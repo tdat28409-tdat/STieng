@@ -4981,6 +4981,15 @@ button {
   gap: 10px;
 }
 
+.ai-step2-banner {
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #FFF3D9;
+  border: 1px solid #E5C27D;
+  font-size: 0.81rem;
+  color: #6B4505;
+}
+
 .ai-meta-edit label {
   display: flex;
   flex-direction: column;
