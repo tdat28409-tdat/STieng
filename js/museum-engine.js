@@ -16,8 +16,46 @@
 
   const STORE_KEY = 'stieng_bombo_museum_v1';
 
+  const CAT_META = [
+    {
+      id: 'gia-gao',
+      title: 'Giã gạo & Tinh thần Yêu nước',
+      desc: 'Phong trào giã 5 tấn gạo nuôi quân năm 1965, Già làng Điểu Lên (1919–2026), cối gỗ Tơ-pal và bằng Di sản Quốc gia.'
+    },
+    {
+      id: 'nha-dai',
+      title: 'Nhà dài trệt S\'tiêng',
+      desc: 'Kiến trúc nhà dài nền đất trệt không chân sàn, mái tranh buông sát đất, bếp lửa, sạp tre và sân hội buôn sóc.'
+    },
+    {
+      id: 'det-tho-cam',
+      title: 'Dệt thổ cẩm khung cửi lưng',
+      desc: 'Khung cửi buộc lưng truyền thống, guồng xe sợi bông, kỹ thuật nhấc hoa văn kỷ hà và trang phục K\'Nát – T\'Roanh.'
+    },
+    {
+      id: 'dan-gui',
+      title: 'Nghề đan gùi lồ ô tươi',
+      desc: 'Vót nan lồ ô 2 năm tuổi, dựng đế gỗ vuông đứng trên dốc đồi, các dòng gùi Sah – Xá – Khiêu và cảnh truyền nghề.'
+    },
+    {
+      id: 'ruou-can',
+      title: 'Rượu cần Đ\'rắp S\'lung',
+      desc: 'Lá rừng Tôm cray năng, giã bánh men lá cổ truyền, ủ ché gốm lâu ngày và nghi thức cắm cần trúc mời khách.'
+    },
+    {
+      id: 'cong-chieng',
+      title: 'Cồng chiêng & Âm nhạc Sóc Bom Bo',
+      desc: 'Đội hình diễn tấu bộ 6 chiêng bằng S\'tiêng, kỹ thuật hãm âm bằng lòng bàn tay, đàn đá cổ, khèn bầu và đêm lửa trại.'
+    },
+    {
+      id: 'cong-dong',
+      title: 'Khoảnh khắc Cộng đồng Đóng góp',
+      desc: 'Tư liệu ảnh do thành viên đăng nhập gửi lên, đã qua bộ lọc AI kiểm duyệt nội dung và tăng độ sắc nét.'
+    }
+  ];
+
   const CAT_LABELS = {
-    all: 'Tất cả hiện vật',
+    all: 'Các mục bộ sưu tập',
     'gia-gao': 'Giã gạo & Yêu nước',
     'nha-dai': 'Nhà dài S\'tiêng',
     'det-tho-cam': 'Dệt thổ cẩm',
@@ -27,68 +65,68 @@
     'cong-dong': 'Cộng đồng đóng góp'
   };
 
-  // Curated base museum exhibits (50+ unique documentary photos + 6 field videos)
+  // Curated base museum exhibits (47 documentary photos + 6 field videos)
   const BASE_EXHIBITS = [
-    { code: 'SBB-BT-001', cat: 'gia-gao', title: 'Giã gạo chày tay tập thể Sóc Bom Bo', desc: 'Đồng bào S\'tiêng cùng chiến sĩ giã gạo nhịp chày đôi – chày tư tái hiện tinh thần nuôi quân.', img: 'public/images/gia-gao-thuc-te.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-002', cat: 'gia-gao', title: 'Chân dung Già làng Điểu Lên (1919–2026)', desc: 'Du kích Sóc Bom Bo kiên trung được phong danh hiệu Dũng sĩ diệt Mỹ - Ngụy.', img: 'public/images/gia-lang-dieu-len.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-003', cat: 'gia-gao', title: 'Mô phỏng giã gạo nuôi quân trước nhà dài', desc: 'Không gian tái hiện phong trào giã 5 tấn gạo trong 3 ngày đêm năm 1965.', img: 'public/images/mo-phong-gia-gao-nuoi-quan.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-004', cat: 'gia-gao', title: 'Thu hoạch lúa nếp rẫy Sóc Bom Bo', desc: 'Mùa gặt lúa rẫy trên triền đồi đất đỏ, nguồn nguyên liệu làm nên hạt gạo nuôi quân.', img: 'public/images/gat-lua-ray-bom-bo.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-005', cat: 'gia-gao', title: 'Đêm đuốc lồ ô Sóc Bom Bo', desc: 'Ánh đuốc tre lồ ô rực sáng soi bước chân và nhịp chày khuya giữa đại ngàn.', img: 'public/images/dem-duoc-lo-o.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-006', cat: 'gia-gao', title: 'Cối Tơ-pal và chày Nơ-rê nguyên khối', desc: 'Hiện vật cối gỗ đẽo tay và chày thon eo trưng bày trong nếp nhà dài.', img: 'public/images/coi-chay-nha-dai.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-007', cat: 'gia-gao', title: 'Bông lúa rẫy bản địa chín vàng', desc: 'Giống lúa nếp rẫy hạt chắc, thơm dẻo đặc trưng của đồng bào S\'tiêng.', img: 'public/images/lua-ray.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-008', cat: 'gia-gao', title: 'Sẩy trấu bằng nia lồ ô', desc: 'Đôi tay khéo léo hất nhẹ chiếc nia đón gió tách sạch vỏ trấu.', img: 'public/images/nia-say-gao.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-009', cat: 'gia-gao', title: 'Đôi nghệ nhân truyền nhịp chày đôi', desc: 'Nghệ nhân nam nữ S\'tiêng giữ nhịp Cắc – Cùm – Cum truyền đời.', img: 'public/images/doi-chay-truyen-nghe-bom-bo.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-010', cat: 'gia-gao', title: 'Bằng Di sản Quốc gia Giã gạo chày tay', desc: 'Ghi danh Di sản văn hóa phi vật thể quốc gia ngày 27/06/2025.', img: 'public/images/chung-nhan-gia-gao.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-001', cat: 'gia-gao', date: '06/12/2026', title: 'Giã gạo chày tay tập thể Sóc Bom Bo', desc: 'Đồng bào S\'tiêng cùng chiến sĩ giã gạo nhịp chày đôi – chày tư tái hiện tinh thần nuôi quân.', img: 'public/images/gia-gao-thuc-te.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-002', cat: 'gia-gao', date: '06/12/2026', title: 'Chân dung Già làng Điểu Lên (1919–2026)', desc: 'Du kích Sóc Bom Bo kiên trung được phong danh hiệu Dũng sĩ diệt Mỹ - Ngụy.', img: 'public/images/gia-lang-dieu-len.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-003', cat: 'gia-gao', date: '06/12/2026', title: 'Mô phỏng giã gạo nuôi quân trước nhà dài', desc: 'Không gian tái hiện phong trào giã 5 tấn gạo trong 3 ngày đêm năm 1965.', img: 'public/images/mo-phong-gia-gao-nuoi-quan.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-004', cat: 'gia-gao', date: '06/12/2026', title: 'Thu hoạch lúa nếp rẫy Sóc Bom Bo', desc: 'Mùa gặt lúa rẫy trên triền đồi đất đỏ, nguồn nguyên liệu làm nên hạt gạo nuôi quân.', img: 'public/images/gat-lua-ray-bom-bo.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-005', cat: 'gia-gao', date: '06/12/2026', title: 'Đêm đuốc lồ ô Sóc Bom Bo', desc: 'Ánh đuốc tre lồ ô rực sáng soi bước chân và nhịp chày khuya giữa đại ngàn.', img: 'public/images/dem-duoc-lo-o.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-006', cat: 'gia-gao', date: '06/12/2026', title: 'Cối Tơ-pal và chày Nơ-rê nguyên khối', desc: 'Hiện vật cối gỗ đẽo tay và chày thon eo trưng bày trong nếp nhà dài.', img: 'public/images/coi-chay-nha-dai.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-007', cat: 'gia-gao', date: '06/12/2026', title: 'Bông lúa rẫy bản địa chín vàng', desc: 'Giống lúa nếp rẫy hạt chắc, thơm dẻo đặc trưng của đồng bào S\'tiêng.', img: 'public/images/lua-ray.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-008', cat: 'gia-gao', date: '06/12/2026', title: 'Sẩy trấu bằng nia lồ ô', desc: 'Đôi tay khéo léo hất nhẹ chiếc nia đón gió tách sạch vỏ trấu.', img: 'public/images/nia-say-gao.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-009', cat: 'gia-gao', date: '06/12/2026', title: 'Đôi nghệ nhân truyền nhịp chày đôi', desc: 'Nghệ nhân nam nữ S\'tiêng giữ nhịp Cắc – Cùm – Cum truyền đời.', img: 'public/images/doi-chay-truyen-nghe-bom-bo.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-010', cat: 'gia-gao', date: '06/12/2026', title: 'Bằng Di sản Quốc gia Giã gạo chày tay', desc: 'Ghi danh Di sản văn hóa phi vật thể quốc gia ngày 27/06/2025.', img: 'public/images/chung-nhan-gia-gao.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
 
-    { code: 'SBB-BT-011', cat: 'nha-dai', title: 'Chính diện nhà dài nền đất trệt S\'tiêng', desc: 'Kiến trúc nhà trệt không chân sàn, mái tranh buông sát đất và vòm cửa tam giác.', img: 'public/images/nha-dai-chinh-dien.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-012', cat: 'nha-dai', title: 'Không gian nội thất bếp lửa nhà dài', desc: 'Sạp nan tre, giàn gác bếp hong lúa và dãy ché cổ trong nhà dài.', img: 'public/images/noi-that-nha-dai.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-013', cat: 'nha-dai', title: 'Mô hình nhà dài phục dựng bảo tàng', desc: 'Sa bàn chi tiết kết cấu vì kèo dây mây và hai triền mái cỏ tranh.', img: 'public/images/mo-hinh-nha-dai-bao-tang.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-014', cat: 'nha-dai', title: 'Vách nứa đan mắt cáo & nông cụ', desc: 'Vách lồ ô chắn gió lùa, treo gùi và cuộn dây mây rừng.', img: 'public/images/vach-nua-nha-dai.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-015', cat: 'nha-dai', title: 'Toàn cảnh sân hội trước nhà dài', desc: 'Khoảng sân đất đỏ nối thẳng từ vòm cửa nhà dài ra sân tượng gỗ.', img: 'public/images/san-gia-gao-tuong.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-016', cat: 'nha-dai', title: 'Nếp nhà dài ẩn mình dưới tán rừng', desc: 'Mái cỏ tranh bện dày bền bỉ che nắng mưa vùng đồi cao.', img: 'public/images/nha-dai-bom-bo.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-017', cat: 'nha-dai', title: 'Sừng trâu trang trí vách mái nhà dài', desc: 'Vật lưu niệm truyền thống gắn liền với nghi lễ cộng đồng S\'tiêng.', img: 'public/images/sung-trau-mai-nha.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-018', cat: 'nha-dai', title: 'Cổng Khu bảo tồn Sóc Bom Bo', desc: 'Điểm đón du khách và học sinh về nguồn tại xã Bom Bo, TP. Đồng Nai.', img: 'public/images/cong-khu-bao-ton.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-011', cat: 'nha-dai', date: '05/12/2026', title: 'Chính diện nhà dài nền đất trệt S\'tiêng', desc: 'Kiến trúc nhà trệt không chân sàn, mái tranh buông sát đất và vòm cửa tam giác.', img: 'public/images/nha-dai-chinh-dien.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-012', cat: 'nha-dai', date: '05/12/2026', title: 'Không gian nội thất bếp lửa nhà dài', desc: 'Sạp nan tre, giàn gác bếp hong lúa và dãy ché cổ trong nhà dài.', img: 'public/images/noi-that-nha-dai.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-013', cat: 'nha-dai', date: '05/12/2026', title: 'Mô hình nhà dài phục dựng bảo tàng', desc: 'Sa bàn chi tiết kết cấu vì kèo dây mây và hai triền mái cỏ tranh.', img: 'public/images/mo-hinh-nha-dai-bao-tang.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-014', cat: 'nha-dai', date: '05/12/2026', title: 'Vách nứa đan mắt cáo & nông cụ', desc: 'Vách lồ ô chắn gió lùa, treo gùi và cuộn dây mây rừng.', img: 'public/images/vach-nua-nha-dai.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-015', cat: 'nha-dai', date: '05/12/2026', title: 'Toàn cảnh sân hội trước nhà dài', desc: 'Khoảng sân đất đỏ nối thẳng từ vòm cửa nhà dài ra sân tượng gỗ.', img: 'public/images/san-gia-gao-tuong.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-016', cat: 'nha-dai', date: '05/12/2026', title: 'Nếp nhà dài ẩn mình dưới tán rừng', desc: 'Mái cỏ tranh bện dày bền bỉ che nắng mưa vùng đồi cao.', img: 'public/images/nha-dai-bom-bo.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-017', cat: 'nha-dai', date: '05/12/2026', title: 'Sừng trâu trang trí vách mái nhà dài', desc: 'Vật lưu niệm truyền thống gắn liền với nghi lễ cộng đồng S\'tiêng.', img: 'public/images/sung-trau-mai-nha.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-018', cat: 'nha-dai', date: '05/12/2026', title: 'Cổng Khu bảo tồn Sóc Bom Bo', desc: 'Điểm đón du khách và học sinh về nguồn tại xã Bom Bo, TP. Đồng Nai.', img: 'public/images/cong-khu-bao-ton.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
 
-    { code: 'SBB-BT-019', cat: 'det-tho-cam', title: 'Khung cửi buộc lưng dệt thổ cẩm', desc: 'Nghệ nhân S\'tiêng đạp chân giữ căng sợi dọc, đưa thoi dệt tay.', img: 'public/images/khung-cui-lung-toan-canh.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-020', cat: 'det-tho-cam', title: 'Nghệ nhân cao niên giữ lửa khung cửi', desc: 'Đôi bàn tay bền bỉ dệt những đường hoa văn kỷ hà đỏ – đen – xanh.', img: 'public/images/nghe-nhan-cao-nien-det-tho-cam.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-021', cat: 'det-tho-cam', title: 'Guồng quay xe sợi bông truyền thống', desc: 'Dụng cụ xe chỉ bông thủ công từ nguyên liệu bông rẫy.', img: 'public/images/guong-quay-soi-bong.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-022', cat: 'det-tho-cam', title: 'Dệt chiếu hoa văn bên hiên nhà dài', desc: 'Từng sợi chỉ nhuộm lá rừng được sắp xếp cân đối trên mặt vải.', img: 'public/images/nghe-nhan-det-chieu.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-023', cat: 'det-tho-cam', title: 'Cận cảnh gảy que nhấc hoa văn thổ cẩm', desc: 'Kỹ thuật đếm sợi bằng trí nhớ không cần bản vẽ giấy.', img: 'public/images/det-hoa-van-tho-cam.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-024', cat: 'det-tho-cam', title: 'Trang phục váy K\'Nát & khố T\'Roanh', desc: 'Sản phẩm thổ cẩm hoàn thiện rực rỡ sắc màu đại ngàn.', img: 'public/images/trang-phuc-tho-cam.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-025', cat: 'det-tho-cam', title: 'Dải khăn thổ cẩm tua rua đỏ đen', desc: 'Trang trí hạt cườm và tua rua đặc trưng trong lễ hội S\'tiêng.', img: 'public/images/tam-tho-cam-tua-rua.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-026', cat: 'det-tho-cam', title: 'Quyết định 375/QĐ Di sản Dệt thổ cẩm', desc: 'Công nhận Di sản văn hóa phi vật thể quốc gia ngày 21/02/2024.', img: 'public/images/chung-nhan-det-tho-cam.jpg', author: 'Dương Hoàng Trà My' },
+    { code: 'SBB-BT-019', cat: 'det-tho-cam', date: '04/12/2026', title: 'Khung cửi buộc lưng dệt thổ cẩm', desc: 'Nghệ nhân S\'tiêng đạp chân giữ căng sợi dọc, đưa thoi dệt tay.', img: 'public/images/khung-cui-lung-toan-canh.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-020', cat: 'det-tho-cam', date: '04/12/2026', title: 'Nghệ nhân cao niên giữ lửa khung cửi', desc: 'Đôi bàn tay bền bỉ dệt những đường hoa văn kỷ hà đỏ – đen – xanh.', img: 'public/images/nghe-nhan-cao-nien-det-tho-cam.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-021', cat: 'det-tho-cam', date: '04/12/2026', title: 'Guồng quay xe sợi bông truyền thống', desc: 'Dụng cụ xe chỉ bông thủ công từ nguyên liệu bông rẫy.', img: 'public/images/guong-quay-soi-bong.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-022', cat: 'det-tho-cam', date: '04/12/2026', title: 'Dệt chiếu hoa văn bên hiên nhà dài', desc: 'Từng sợi chỉ nhuộm lá rừng được sắp xếp cân đối trên mặt vải.', img: 'public/images/nghe-nhan-det-chieu.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-023', cat: 'det-tho-cam', date: '04/12/2026', title: 'Cận cảnh gảy que nhấc hoa văn thổ cẩm', desc: 'Kỹ thuật đếm sợi bằng trí nhớ không cần bản vẽ giấy.', img: 'public/images/det-hoa-van-tho-cam.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-024', cat: 'det-tho-cam', date: '04/12/2026', title: 'Trang phục váy K\'Nát & khố T\'Roanh', desc: 'Sản phẩm thổ cẩm hoàn thiện rực rỡ sắc màu đại ngàn.', img: 'public/images/trang-phuc-tho-cam.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-025', cat: 'det-tho-cam', date: '04/12/2026', title: 'Dải khăn thổ cẩm tua rua đỏ đen', desc: 'Trang trí hạt cườm và tua rua đặc trưng trong lễ hội S\'tiêng.', img: 'public/images/tam-tho-cam-tua-rua.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-026', cat: 'det-tho-cam', date: '04/12/2026', title: 'Quyết định 375/QĐ Di sản Dệt thổ cẩm', desc: 'Công nhận Di sản văn hóa phi vật thể quốc gia ngày 21/02/2024.', img: 'public/images/chung-nhan-det-tho-cam.jpg', author: 'Dương Hoàng Trà My' },
 
-    { code: 'SBB-BT-027', cat: 'dan-gui', title: 'Nghệ nhân đan gùi ("Tanh") lồ ô tươi', desc: 'Chuốt và đan ngay khi cây lồ ô 2 năm tuổi còn giữ độ dẻo tươi.', img: 'public/images/dan-gui-nghe-nhan.jpg', author: 'Dương Hoàng Trà My' },
-    { code: 'SBB-BT-028', cat: 'dan-gui', title: 'Chuốt mịn từng thanh nan lồ ô', desc: 'Đôi bàn tay nghệ nhân vót nan đều tăm tắp trước khi dựng khung đáy.', img: 'public/images/chuot-nan-lo-o-tuoi.jpg', author: 'Dương Hoàng Trà My' },
-    { code: 'SBB-BT-029', cat: 'dan-gui', title: 'Truyền nghề đan gùi cho thanh niên', desc: 'Thế hệ trẻ học cách cài nan bên bếp lửa theo lối "bàn tay nối tiếp bàn tay".', img: 'public/images/truyen-nghe-dan-gui-thanh-nien.jpg', author: 'Dương Hoàng Trà My' },
-    { code: 'SBB-BT-030', cat: 'dan-gui', title: 'Đan đáy vuông và dựng nan xoè tròn', desc: 'Gùi đan từ đế gỗ vuông 4 góc để đứng vững trên triền đồi dốc.', img: 'public/images/dan-gui.jpg', author: 'Dương Hoàng Trà My' },
-    { code: 'SBB-BT-031', cat: 'dan-gui', title: 'Các dòng gùi Sah, Xá, Khiêu trưng bày', desc: 'Đa dạng kích cỡ từ gùi Khiêu đeo bụng đến gùi Xá chở lúa rẫy.', img: 'public/images/trung-bay-cac-loai-gui.jpg', author: 'Dương Hoàng Trà My' },
-    { code: 'SBB-BT-032', cat: 'dan-gui', title: 'Gùi hong khói treo cùng dây mây rừng', desc: 'Treo trên gác bếp củi cho nan ngả vàng hổ phách chống mối mọt.', img: 'public/images/gui-may-vach-nua.jpg', author: 'Dương Hoàng Trà My' },
-    { code: 'SBB-BT-033', cat: 'dan-gui', title: 'Bằng Di sản Quốc gia Nghề đan gùi', desc: 'Ghi danh ngày 06/03/2023 theo Quyết định 479/QĐ-BVHTTDL.', img: 'public/images/chung-nhan-dan-gui.jpg', author: 'Dương Hoàng Trà My' },
+    { code: 'SBB-BT-027', cat: 'dan-gui', date: '03/12/2026', title: 'Nghệ nhân đan gùi ("Tanh") lồ ô tươi', desc: 'Chuốt và đan ngay khi cây lồ ô 2 năm tuổi còn giữ độ dẻo tươi.', img: 'public/images/dan-gui-nghe-nhan.jpg', author: 'Dương Hoàng Trà My' },
+    { code: 'SBB-BT-028', cat: 'dan-gui', date: '03/12/2026', title: 'Chuốt mịn từng thanh nan lồ ô', desc: 'Đôi bàn tay nghệ nhân vót nan đều tăm tắp trước khi dựng khung đáy.', img: 'public/images/chuot-nan-lo-o-tuoi.jpg', author: 'Dương Hoàng Trà My' },
+    { code: 'SBB-BT-029', cat: 'dan-gui', date: '03/12/2026', title: 'Truyền nghề đan gùi cho thanh niên', desc: 'Thế hệ trẻ học cách cài nan bên bếp lửa theo lối "bàn tay nối tiếp bàn tay".', img: 'public/images/truyen-nghe-dan-gui-thanh-nien.jpg', author: 'Dương Hoàng Trà My' },
+    { code: 'SBB-BT-030', cat: 'dan-gui', date: '03/12/2026', title: 'Đan đáy vuông và dựng nan xoè tròn', desc: 'Gùi đan từ đế gỗ vuông 4 góc để đứng vững trên triền đồi dốc.', img: 'public/images/dan-gui.jpg', author: 'Dương Hoàng Trà My' },
+    { code: 'SBB-BT-031', cat: 'dan-gui', date: '03/12/2026', title: 'Các dòng gùi Sah, Xá, Khiêu trưng bày', desc: 'Đa dạng kích cỡ từ gùi Khiêu đeo bụng đến gùi Xá chở lúa rẫy.', img: 'public/images/trung-bay-cac-loai-gui.jpg', author: 'Dương Hoàng Trà My' },
+    { code: 'SBB-BT-032', cat: 'dan-gui', date: '03/12/2026', title: 'Gùi hong khói treo cùng dây mây rừng', desc: 'Treo trên gác bếp củi cho nan ngả vàng hổ phách chống mối mọt.', img: 'public/images/gui-may-vach-nua.jpg', author: 'Dương Hoàng Trà My' },
+    { code: 'SBB-BT-033', cat: 'dan-gui', date: '03/12/2026', title: 'Bằng Di sản Quốc gia Nghề đan gùi', desc: 'Ghi danh ngày 06/03/2023 theo Quyết định 479/QĐ-BVHTTDL.', img: 'public/images/chung-nhan-dan-gui.jpg', author: 'Dương Hoàng Trà My' },
 
-    { code: 'SBB-BT-034', cat: 'ruou-can', title: 'Dãy ché rượu cần Đ\'rắp S\'lung cổ', desc: 'Ché đất nung men nâu sẫm đặt trang trọng dọc vách nhà dài.', img: 'public/images/ruou-can.jpg', author: 'Dương Hoàng Trà My' },
-    { code: 'SBB-BT-035', cat: 'ruou-can', title: 'Tìm hái vỏ cây rừng Tôm cray năng', desc: 'Nguyên liệu thảo mộc bản địa tạo hương vị riêng cho men lá S\'tiêng.', img: 'public/images/hai-la-men.jpg', author: 'Dương Hoàng Trà My' },
-    { code: 'SBB-BT-036', cat: 'ruou-can', title: 'Giã nhuyễn lá rừng làm bánh men', desc: 'Nghệ nhân giã vỏ cây và rễ thảo mộc cùng bột gạo nếp vo viên men.', img: 'public/images/gia-men-la.jpg', author: 'Dương Hoàng Trà My' },
-    { code: 'SBB-BT-037', cat: 'ruou-can', title: 'Hàng ché gốm cổ ủ men tự nhiên', desc: 'Ủ từ 20–30 ngày trở lên với cơm nếp nguội và vỏ trấu sạch.', img: 'public/images/u-che-ruou-can-co.jpg', author: 'Dương Hoàng Trà My' },
-    { code: 'SBB-BT-038', cat: 'ruou-can', title: 'Cắm cần trúc khai ché mời khách quý', desc: 'Nghi thức đong cang nước suối trong và trao cần bình đẳng.', img: 'public/images/khai-che-cam-can-truc.jpg', author: 'Dương Hoàng Trà My' },
-    { code: 'SBB-BT-039', cat: 'ruou-can', title: 'Quây quần bên ché rượu cần trong nhà dài', desc: 'Không gian sum họp gắn kết tình làng nghĩa xóm S\'tiêng.', img: 'public/images/quay-quan-ben-che-ruou-can.jpg', author: 'Dương Hoàng Trà My' },
-    { code: 'SBB-BT-040', cat: 'ruou-can', title: 'Chứng nhận Di sản Quốc gia Rượu cần', desc: 'Ghi danh Di sản văn hóa phi vật thể quốc gia năm 2019.', img: 'public/images/chung-nhan-ruou-can.jpg', author: 'Dương Hoàng Trà My' },
+    { code: 'SBB-BT-034', cat: 'ruou-can', date: '02/12/2026', title: 'Dãy ché rượu cần Đ\'rắp S\'lung cổ', desc: 'Ché đất nung men nâu sẫm đặt trang trọng dọc vách nhà dài.', img: 'public/images/ruou-can.jpg', author: 'Dương Hoàng Trà My' },
+    { code: 'SBB-BT-035', cat: 'ruou-can', date: '02/12/2026', title: 'Tìm hái vỏ cây rừng Tôm cray năng', desc: 'Nguyên liệu thảo mộc bản địa tạo hương vị riêng cho men lá S\'tiêng.', img: 'public/images/hai-la-men.jpg', author: 'Dương Hoàng Trà My' },
+    { code: 'SBB-BT-036', cat: 'ruou-can', date: '02/12/2026', title: 'Giã nhuyễn lá rừng làm bánh men', desc: 'Nghệ nhân giã vỏ cây và rễ thảo mộc cùng bột gạo nếp vo viên men.', img: 'public/images/gia-men-la.jpg', author: 'Dương Hoàng Trà My' },
+    { code: 'SBB-BT-037', cat: 'ruou-can', date: '02/12/2026', title: 'Hàng ché gốm cổ ủ men tự nhiên', desc: 'Ủ từ 20–30 ngày trở lên với cơm nếp nguội và vỏ trấu sạch.', img: 'public/images/u-che-ruou-can-co.jpg', author: 'Dương Hoàng Trà My' },
+    { code: 'SBB-BT-038', cat: 'ruou-can', date: '02/12/2026', title: 'Cắm cần trúc khai ché mời khách quý', desc: 'Nghi thức đong cang nước suối trong và trao cần bình đẳng.', img: 'public/images/khai-che-cam-can-truc.jpg', author: 'Dương Hoàng Trà My' },
+    { code: 'SBB-BT-039', cat: 'ruou-can', date: '02/12/2026', title: 'Quây quần bên ché rượu cần trong nhà dài', desc: 'Không gian sum họp gắn kết tình làng nghĩa xóm S\'tiêng.', img: 'public/images/quay-quan-ben-che-ruou-can.jpg', author: 'Dương Hoàng Trà My' },
+    { code: 'SBB-BT-040', cat: 'ruou-can', date: '02/12/2026', title: 'Chứng nhận Di sản Quốc gia Rượu cần', desc: 'Ghi danh Di sản văn hóa phi vật thể quốc gia năm 2019.', img: 'public/images/chung-nhan-ruou-can.jpg', author: 'Dương Hoàng Trà My' },
 
-    { code: 'SBB-BT-041', cat: 'cong-chieng', title: 'Đội nghệ nhân diễn tấu bộ 6 chiêng bằng', desc: 'Đội hình vòng tròn khoác thổ cẩm trình diễn chiêng ching S\'tiêng.', img: 'public/images/cong-chieng.jpg', author: 'Dương Hoàng Trà My' },
-    { code: 'SBB-BT-042', cat: 'cong-chieng', title: 'Dàn chiêng đồng bậc thang truyền thống', desc: 'Sáu chiếc chiêng từ Chiêng Mẹ đến Chiêng Út chỉnh âm chuẩn xác.', img: 'public/images/dan-chieng-truyen-thong.jpg', author: 'Đinh Tiến Đạt' },
-    { code: 'SBB-BT-043', cat: 'cong-chieng', title: 'Kỹ thuật hãm âm bằng lòng bàn tay trái', desc: 'Nghệ nhân điều tiết độ ngân rung và ngắt tiếng đầy biến hóa.', img: 'public/images/nghe-nhan-danh-chieng.jpg', author: 'Đinh Tiến Đạt' },
-    { code: 'SBB-BT-044', cat: 'cong-chieng', title: 'Đội chiêng S\'tiêng Bù Lơ trình diễn', desc: 'Hòa tấu nhịp chiêng rộn ràng trong ngày hội đại đoàn kết.', img: 'public/images/doi-chieng-bu-lo-trinh-dien.jpg', author: 'Đinh Tiến Đạt' },
-    { code: 'SBB-BT-045', cat: 'cong-chieng', title: 'Hòa âm khèn bầu & nhạc cụ dân gian', desc: 'Kết hợp chiêng đồng cùng khèn bầu, trống trong không gian lễ hội.', img: 'public/images/nhac-cu-khen-bau.jpg', author: 'Đinh Tiến Đạt' },
-    { code: 'SBB-BT-046', cat: 'cong-chieng', title: 'Dàn đàn đá cổ Sóc Bom Bo', desc: 'Thanh âm nguyên sơ của đá núi hòa quyện cùng cồng chiêng.', img: 'public/images/dan-da-soc-bom-bo.jpg', author: 'Đinh Tiến Đạt' },
-    { code: 'SBB-BT-047', cat: 'cong-chieng', title: 'Đêm lửa trại hội Sóc Bom Bo', desc: 'Ngọn lửa thiêng bùng sáng giữa vòng xoang và tiếng chiêng ngân vang.', img: 'public/images/dot-lua-trai-hoi.jpg', author: 'Đinh Tiến Đạt' },
+    { code: 'SBB-BT-041', cat: 'cong-chieng', date: '01/12/2026', title: 'Đội nghệ nhân diễn tấu bộ 6 chiêng bằng', desc: 'Đội hình vòng tròn khoác thổ cẩm trình diễn chiêng ching S\'tiêng.', img: 'public/images/cong-chieng.jpg', author: 'Dương Hoàng Trà My' },
+    { code: 'SBB-BT-042', cat: 'cong-chieng', date: '01/12/2026', title: 'Dàn chiêng đồng bậc thang truyền thống', desc: 'Sáu chiếc chiêng từ Chiêng Mẹ đến Chiêng Út chỉnh âm chuẩn xác.', img: 'public/images/dan-chieng-truyen-thong.jpg', author: 'Đinh Tiến Đạt' },
+    { code: 'SBB-BT-043', cat: 'cong-chieng', date: '01/12/2026', title: 'Kỹ thuật hãm âm bằng lòng bàn tay trái', desc: 'Nghệ nhân điều tiết độ ngân rung và ngắt tiếng đầy biến hóa.', img: 'public/images/nghe-nhan-danh-chieng.jpg', author: 'Đinh Tiến Đạt' },
+    { code: 'SBB-BT-044', cat: 'cong-chieng', date: '01/12/2026', title: 'Đội chiêng S\'tiêng Bù Lơ trình diễn', desc: 'Hòa tấu nhịp chiêng rộn ràng trong ngày hội đại đoàn kết.', img: 'public/images/doi-chieng-bu-lo-trinh-dien.jpg', author: 'Đinh Tiến Đạt' },
+    { code: 'SBB-BT-045', cat: 'cong-chieng', date: '01/12/2026', title: 'Hòa âm khèn bầu & nhạc cụ dân gian', desc: 'Kết hợp chiêng đồng cùng khèn bầu, trống trong không gian lễ hội.', img: 'public/images/nhac-cu-khen-bau.jpg', author: 'Đinh Tiến Đạt' },
+    { code: 'SBB-BT-046', cat: 'cong-chieng', date: '01/12/2026', title: 'Dàn đàn đá cổ Sóc Bom Bo', desc: 'Thanh âm nguyên sơ của đá núi hòa quyện cùng cồng chiêng.', img: 'public/images/dan-da-soc-bom-bo.jpg', author: 'Đinh Tiến Đạt' },
+    { code: 'SBB-BT-047', cat: 'cong-chieng', date: '01/12/2026', title: 'Đêm lửa trại hội Sóc Bom Bo', desc: 'Ngọn lửa thiêng bùng sáng giữa vòng xoang và tiếng chiêng ngân vang.', img: 'public/images/dot-lua-trai-hoi.jpg', author: 'Đinh Tiến Đạt' },
 
     // Field-survey videos in the Mini Museum
-    { code: 'SBB-VD-001', cat: 'cong-chieng', title: 'Video: Đội chiêng vòng tròn Sóc Bom Bo', desc: 'Ghi hình thực tế nghệ nhân S\'tiêng hòa tấu bộ chiêng bằng ngoài sân hội.', img: 'public/images/poster-cong-chieng.jpg', video: 'public/videos/cong-chieng-thuc-te.mp4', author: 'Đinh Tiến Đạt' },
-    { code: 'SBB-VD-002', cat: 'nha-dai', title: 'Video: Bên trong nội thất nhà dài trệt', desc: 'Khám phá giàn gác bếp, sạp nan tre và ché cổ trong nhà dài S\'tiêng.', img: 'public/images/poster-nha-dai.jpg', video: 'public/videos/noi-that-nha-dai.mp4', author: 'Đinh Tiến Đạt' },
-    { code: 'SBB-VD-003', cat: 'gia-gao', title: 'Video: Cối giã gạo dài nhiều lỗ cối', desc: 'Hiện vật cối gỗ nguyên khối nhiều người cùng giã gạo nuôi quân.', img: 'public/images/poster-coi-gia-gao.jpg', video: 'public/videos/coi-gia-gao-dai.mp4', author: 'Đinh Tiến Đạt' },
-    { code: 'SBB-VD-004', cat: 'gia-gao', title: 'Video: Trải nghiệm giã gạo chày đôi', desc: 'Không khí giao lưu giã gạo nhịp chày truyền thống ngoài sân sóc.', img: 'public/images/poster-trai-nghiem-gia-gao.jpg', video: 'public/videos/trai-nghiem-gia-gao.mp4', author: 'Đinh Tiến Đạt' },
-    { code: 'SBB-VD-005', cat: 'dan-gui', title: 'Video: Gùi mây và vách nứa nhà dài', desc: 'Cận cảnh cuộn dây mây phơi gác bếp và chiếc gùi nan lồ ô.', img: 'public/images/poster-dan-gui.jpg', video: 'public/videos/gui-va-day-may.mp4', author: 'Đinh Tiến Đạt' },
-    { code: 'SBB-VD-006', cat: 'det-tho-cam', title: 'Video: Sắc màu thổ cẩm Sóc Bom Bo', desc: 'Các sản phẩm dệt khung cửi lưng trưng bày tại ngày hội di sản.', img: 'public/images/poster-tho-cam.jpg', video: 'public/videos/san-pham-tho-cam.mp4', author: 'Đinh Tiến Đạt' }
+    { code: 'SBB-VD-001', cat: 'cong-chieng', date: '01/12/2026', title: 'Video: Đội chiêng vòng tròn Sóc Bom Bo', desc: 'Ghi hình thực tế nghệ nhân S\'tiêng hòa tấu bộ chiêng bằng ngoài sân hội.', img: 'public/images/poster-cong-chieng.jpg', video: 'public/videos/cong-chieng-thuc-te.mp4', author: 'Đinh Tiến Đạt' },
+    { code: 'SBB-VD-002', cat: 'nha-dai', date: '05/12/2026', title: 'Video: Bên trong nội thất nhà dài trệt', desc: 'Khám phá giàn gác bếp, sạp nan tre và ché cổ trong nhà dài S\'tiêng.', img: 'public/images/poster-nha-dai.jpg', video: 'public/videos/noi-that-nha-dai.mp4', author: 'Đinh Tiến Đạt' },
+    { code: 'SBB-VD-003', cat: 'gia-gao', date: '06/12/2026', title: 'Video: Cối giã gạo dài nhiều lỗ cối', desc: 'Hiện vật cối gỗ nguyên khối nhiều người cùng giã gạo nuôi quân.', img: 'public/images/poster-coi-gia-gao.jpg', video: 'public/videos/coi-gia-gao-dai.mp4', author: 'Đinh Tiến Đạt' },
+    { code: 'SBB-VD-004', cat: 'gia-gao', date: '06/12/2026', title: 'Video: Trải nghiệm giã gạo chày đôi', desc: 'Không khí giao lưu giã gạo nhịp chày truyền thống ngoài sân sóc.', img: 'public/images/poster-trai-nghiem-gia-gao.jpg', video: 'public/videos/trai-nghiem-gia-gao.mp4', author: 'Đinh Tiến Đạt' },
+    { code: 'SBB-VD-005', cat: 'dan-gui', date: '03/12/2026', title: 'Video: Gùi mây và vách nứa nhà dài', desc: 'Cận cảnh cuộn dây mây phơi gác bếp và chiếc gùi nan lồ ô.', img: 'public/images/poster-dan-gui.jpg', video: 'public/videos/gui-va-day-may.mp4', author: 'Đinh Tiến Đạt' },
+    { code: 'SBB-VD-006', cat: 'det-tho-cam', date: '04/12/2026', title: 'Video: Sắc màu thổ cẩm Sóc Bom Bo', desc: 'Các sản phẩm dệt khung cửi lưng trưng bày tại ngày hội di sản.', img: 'public/images/poster-tho-cam.jpg', video: 'public/videos/san-pham-tho-cam.mp4', author: 'Đinh Tiến Đạt' }
   ];
 
   const DEFAULT_REVIEWS = [
@@ -338,6 +376,7 @@
   // =========================================================================
   const Museum = {
     CAT_LABELS,
+    CAT_META,
 
     getState() {
       return loadStore();
@@ -451,11 +490,13 @@
       };
     },
 
-    publishContribution({ cat, title, desc, enhancedDataUrl }) {
+    publishContribution({ cat, title, desc, enhancedDataUrl, aiEngine }) {
       const st = loadStore();
       if (!st.currentUser) return { ok: false, error: 'Bạn cần đăng nhập để đóng góp ảnh!' };
+      const now = new Date();
       const num = 1 + st.contributions.length;
       const code = `SBB-CD-${String(num).padStart(3, '0')}`;
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       const item = {
         code,
         cat: cat || 'cong-dong',
@@ -464,7 +505,10 @@
         img: enhancedDataUrl,
         author: st.currentUser.name,
         authorContact: st.currentUser.contact,
-        date: new Date().toLocaleDateString('vi-VN'),
+        date: now.toLocaleDateString('vi-VN'),
+        time: timeStr,
+        createdAt: now.getTime(),
+        aiEngine: aiEngine || 'AI Lọc & Làm Rõ Cục Bộ',
         isCommunity: true,
         aiEnhanced: true
       };
@@ -476,6 +520,55 @@
     getAllExhibits() {
       const st = loadStore();
       return [...st.contributions, ...BASE_EXHIBITS];
+    },
+
+    getCollections() {
+      const all = this.getAllExhibits();
+      return CAT_META.map((meta) => {
+        const items = all.filter((x) =>
+          meta.id === 'cong-dong' ? Boolean(x.isCommunity) : x.cat === meta.id
+        );
+        const photos = items.filter((x) => !x.video);
+        const videos = items.filter((x) => Boolean(x.video));
+        const authors = Array.from(new Set(items.map((x) => x.author).filter(Boolean)));
+        return {
+          ...meta,
+          items,
+          photos,
+          videos,
+          coverImg: (photos[0] || items[0] || {}).img || '',
+          previewImgs: photos.slice(0, 4),
+          authors
+        };
+      });
+    },
+
+    getContributionHistory() {
+      const st = loadStore();
+      const communityLogs = st.contributions.map((x) => ({
+        code: x.code,
+        cat: x.cat,
+        title: x.title,
+        img: x.img,
+        author: x.author,
+        date: x.date || 'Hôm nay',
+        time: x.time || '',
+        note: x.aiEngine || 'Đã qua AI lọc & làm nét',
+        isCommunity: true
+      }));
+      const curatedLogs = BASE_EXHIBITS.map((x) => ({
+        code: x.code,
+        cat: x.cat,
+        title: x.title,
+        img: x.img,
+        author: x.author,
+        date: x.date || '05/12/2026',
+        time: '',
+        note: x.video ? 'Thước phim khảo sát gốc' : 'Ảnh tư liệu bảo tàng gốc',
+        isCommunity: false,
+        hasVideo: Boolean(x.video)
+      }));
+      return [...communityLogs, ...curatedLogs];
     },
 
     getLeaderboard() {

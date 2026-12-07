@@ -1463,6 +1463,7 @@
     const M = window.BOMBO_MUSEUM;
     if (!M) return;
     const allItems = M.getAllExhibits();
+    const collections = M.getCollections ? M.getCollections() : [];
     const leaderboard = M.getLeaderboard();
 
     const q = museumSearch.trim().toLowerCase();
@@ -1479,7 +1480,7 @@
     });
 
     const cats = [
-      { id: 'all', label: `Tất cả (${allItems.length})` },
+      { id: 'all', label: `Các mục bộ sưu tập (${collections.length})` },
       { id: 'gia-gao', label: 'Giã gạo & Yêu nước' },
       { id: 'nha-dai', label: 'Nhà dài S\'tiêng' },
       { id: 'det-tho-cam', label: 'Dệt thổ cẩm' },
@@ -1489,6 +1490,133 @@
       { id: 'cong-dong', label: `Cộng đồng đóng góp (${allItems.filter((x) => x.isCommunity).length})` }
     ];
 
+    const renderCard = (item) => `
+      <article class="museum-card reveal" data-exhibit-code="${item.code}">
+        <div class="museum-card-media">
+          <img src="${item.img}" alt="${item.title}" loading="lazy" />
+          <span class="museum-code-pill">${item.code}</span>
+          ${item.video ? '<span class="museum-type-pill">▶ VIDEO</span>' : item.aiEnhanced ? '<span class="museum-type-pill museum-type-pill--ai">✦ AI LÀM RÕ</span>' : ''}
+        </div>
+        <div class="museum-card-body">
+          <div class="museum-card-cat">${M.CAT_LABELS[item.cat] || "S'tiêng"}</div>
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+          <div class="museum-card-foot">
+            <span>Đóng góp: <b>${item.author}</b></span>
+            <span class="museum-card-more">Xem chi tiết &amp; ảnh liên quan →</span>
+          </div>
+        </div>
+      </article>
+    `;
+
+    const isCollectionOverview = activeMuseumCat === 'all' && !q;
+    const activeColMeta = collections.find((c) => c.id === activeMuseumCat);
+    const filteredPhotos = filtered.filter((x) => !x.video);
+    const filteredVideos = filtered.filter((x) => Boolean(x.video));
+
+    const galleryBodyHtml = isCollectionOverview
+      ? `
+        <div class="museum-collections-intro">
+          <div>
+            <h2>Bộ Sưu Tập Theo Từng Mục Di Sản</h2>
+            <p>Hình ảnh và thước phim được gom gọn thành ${collections.length} mục riêng biệt. Bấm vào từng mục để xem toàn bộ ảnh bên trong hoặc bấm trực tiếp vào ảnh thu nhỏ.</p>
+          </div>
+        </div>
+        <div class="museum-collections-grid">
+          ${collections
+            .map(
+              (col) => `
+            <article class="museum-album-card reveal" data-open-col="${col.id}">
+              <div class="museum-album-cover">
+                ${
+                  col.coverImg
+                    ? `<img src="${col.coverImg}" alt="${col.title}" loading="lazy" />`
+                    : `<div class="museum-album-empty-cover"><span>📷 Chưa có ảnh cộng đồng</span><small>Hãy là người đầu tiên gửi ảnh qua AI</small></div>`
+                }
+                <span class="museum-album-count">${col.photos.length} ảnh${col.videos.length ? ` · ${col.videos.length} video` : ''}</span>
+              </div>
+              ${
+                col.previewImgs.length
+                  ? `
+                <div class="museum-album-strip">
+                  ${col.previewImgs
+                    .map(
+                      (p) => `
+                    <button type="button" class="museum-album-thumb" data-exhibit-code="${p.code}" title="${p.title}">
+                      <img src="${p.img}" alt="${p.title}" loading="lazy" />
+                      <span>${p.code}</span>
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+              `
+                  : ''
+              }
+              <div class="museum-album-body">
+                <h3>${col.title}</h3>
+                <p>${col.desc}</p>
+                <div class="museum-album-foot">
+                  <span>${col.authors.length ? `Đóng góp: <b>${col.authors.join(', ')}</b>` : 'Đang mở nhận tư liệu mới'}</span>
+                  ${
+                    col.items.length
+                      ? `<button type="button" class="museum-album-btn" data-open-col="${col.id}">Mở mục (${col.items.length}) →</button>`
+                      : `<a href="#dong-gop" class="museum-album-btn">Gửi ảnh ngay →</a>`
+                  }
+                </div>
+              </div>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+      `
+      : `
+        <div class="museum-folder-bar">
+          <div>
+            ${
+              q
+                ? `<span class="museum-folder-eyebrow">Kết quả tìm kiếm</span><h2>Từ khóa “${museumSearch.replaceAll('<', '&lt;')}” (${filtered.length} hiện vật)</h2>`
+                : `<span class="museum-folder-eyebrow">Đang xem mục riêng</span><h2>${activeColMeta ? activeColMeta.title : M.CAT_LABELS[activeMuseumCat] || ''} (${filtered.length})</h2>${activeColMeta ? `<p>${activeColMeta.desc}</p>` : ''}`
+            }
+          </div>
+          <div class="museum-folder-actions">
+            ${q ? `<button type="button" class="rpg-chip-btn" id="btnClearMuseumSearch">Xóa tìm kiếm</button>` : ''}
+            <button type="button" class="btn-pill-outline-crimson" id="btnBackAllCols">← Quay lại các mục bộ sưu tập</button>
+          </div>
+        </div>
+        ${
+          !filtered.length
+            ? `<div class="museum-empty-box"><p>Chưa có hiện vật nào trong mục này${q ? ' khớp với từ khóa vừa nhập' : ''}.</p><a href="#dong-gop" class="btn-pill-crimson">Đăng nhập &amp; gửi ảnh vào mục này →</a></div>`
+            : `
+              ${
+                filteredPhotos.length
+                  ? `
+                <div class="museum-subhead">
+                  <h3>📷 Bộ ảnh tư liệu (${filteredPhotos.length} ảnh)</h3>
+                </div>
+                <div class="museum-grid">
+                  ${filteredPhotos.map(renderCard).join('')}
+                </div>
+              `
+                  : ''
+              }
+              ${
+                filteredVideos.length
+                  ? `
+                <div class="museum-subhead" style="margin-top:34px;">
+                  <h3>🎬 Thước phim khảo sát (${filteredVideos.length} video)</h3>
+                </div>
+                <div class="museum-grid">
+                  ${filteredVideos.map(renderCard).join('')}
+                </div>
+              `
+                  : ''
+              }
+            `
+        }
+      `;
+
     appMain.innerHTML = `
       <div class="view-enter">
         <section class="museum-hero-sec">
@@ -1496,10 +1624,11 @@
             <div>
               <h1 class="display-heading-coral">Bảo Tàng Thu Nhỏ Sóc Bom Bo</h1>
               <p class="museum-hero-lead">
-                Không gian trưng bày toàn bộ tư liệu ảnh thực tế, thước phim khảo sát và những khoảnh khắc do cộng đồng đóng góp (đã qua AI lọc nội dung &amp; tăng độ sắc nét). Mỗi hiện vật mang một mã lưu trữ riêng biệt.
+                Không gian trưng bày toàn bộ tư liệu ảnh thực tế, thước phim khảo sát và những khoảnh khắc do cộng đồng đóng góp (đã qua AI lọc nội dung &amp; tăng độ sắc nét). Mỗi hiện vật được gom theo từng mục di sản và mang một mã lưu trữ riêng biệt.
               </p>
               <div class="museum-hero-actions">
                 <a href="#dong-gop" class="btn-pill-crimson">Đăng nhập &amp; Gửi ảnh vào Bảo tàng →</a>
+                <a href="#dong-gop/lich-su" class="btn-pill-outline-crimson">📜 Lịch sử đóng góp</a>
                 <a href="#dong-gop/gop-y" class="btn-pill-outline-crimson">★ Góp ý &amp; Đánh giá</a>
               </div>
             </div>
@@ -1550,34 +1679,7 @@
               </div>
             </div>
 
-            <div class="museum-grid">
-              ${
-                filtered.length
-                  ? filtered
-                      .map(
-                        (item) => `
-                  <article class="museum-card reveal" data-exhibit-code="${item.code}">
-                    <div class="museum-card-media">
-                      <img src="${item.img}" alt="${item.title}" loading="lazy" />
-                      <span class="museum-code-pill">${item.code}</span>
-                      ${item.video ? '<span class="museum-type-pill">▶ VIDEO</span>' : item.aiEnhanced ? '<span class="museum-type-pill museum-type-pill--ai">✦ AI LÀM RÕ</span>' : ''}
-                    </div>
-                    <div class="museum-card-body">
-                      <div class="museum-card-cat">${M.CAT_LABELS[item.cat] || "S'tiêng"}</div>
-                      <h3>${item.title}</h3>
-                      <p>${item.desc}</p>
-                      <div class="museum-card-foot">
-                        <span>Đóng góp: <b>${item.author}</b></span>
-                        <span class="museum-card-more">Xem chi tiết &amp; ảnh liên quan →</span>
-                      </div>
-                    </div>
-                  </article>
-                `
-                      )
-                      .join('')
-                  : '<p class="museum-empty">Không tìm thấy hiện vật khớp mã hoặc từ khóa vừa nhập.</p>'
-              }
-            </div>
+            ${galleryBodyHtml}
           </div>
         </section>
       </div>
@@ -1588,6 +1690,25 @@
         activeMuseumCat = btn.getAttribute('data-mcat');
         renderMuseum();
       });
+    });
+
+    appMain.querySelectorAll('[data-open-col]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        if (e.target.closest('[data-exhibit-code]') || e.target.closest('a')) return;
+        activeMuseumCat = el.getAttribute('data-open-col');
+        renderMuseum();
+      });
+    });
+
+    document.getElementById('btnBackAllCols')?.addEventListener('click', () => {
+      activeMuseumCat = 'all';
+      museumSearch = '';
+      renderMuseum();
+    });
+
+    document.getElementById('btnClearMuseumSearch')?.addEventListener('click', () => {
+      museumSearch = '';
+      renderMuseum();
     });
 
     const searchInp = document.getElementById('museumSearchInput');
@@ -1652,7 +1773,10 @@
     };
 
     appMain.querySelectorAll('[data-exhibit-code]').forEach((card) => {
-      card.addEventListener('click', () => openExhibitModal(card.getAttribute('data-exhibit-code')));
+      card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openExhibitModal(card.getAttribute('data-exhibit-code'));
+      });
     });
 
     setupScrollReveal();
@@ -1667,12 +1791,76 @@
 
     let selectedStars = 5;
     let pendingAI = null;
+    let historyFilter = 'all';
+
+    const openHistoryExhibitModal = (code) => {
+      const allItems = M.getAllExhibits();
+      const target = allItems.find((x) => x.code === code);
+      if (!target) return;
+      const related = allItems.filter((x) => x.cat === target.cat && x.code !== target.code);
+
+      storyModalBody.innerHTML = `
+        <div class="museum-modal-media">
+          ${
+            target.video
+              ? `<video controls autoplay playsinline poster="${target.img}" class="museum-modal-video"><source src="${target.video}" type="video/mp4" /></video>`
+              : `<img src="${target.img}" alt="${target.title}" class="modal-story-cover" />`
+          }
+        </div>
+        <div class="modal-story-body">
+          <div class="story-meta">
+            <span class="museum-code-inline">MÃ HIỆN VẬT: ${target.code}</span>
+            <span class="story-tag">${M.CAT_LABELS[target.cat] || "S'tiêng"}</span>
+            <span class="story-date">· Đóng góp: ${target.author}</span>
+          </div>
+          <h2 id="storyModalTitle">${target.title}</h2>
+          <p>${target.desc}</p>
+          ${
+            related.length
+              ? `
+            <div class="museum-related-block">
+              <h3>Ảnh &amp; Tư Liệu Cùng Mục (${related.length})</h3>
+              <div class="museum-related-grid">
+                ${related
+                  .slice(0, 8)
+                  .map(
+                    (r) => `
+                  <button type="button" class="museum-rel-item" data-rel-code="${r.code}">
+                    <img src="${r.img}" alt="${r.title}" loading="lazy" />
+                    <span>${r.code}</span>
+                    <small>${r.title}</small>
+                  </button>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          `
+              : ''
+          }
+        </div>
+      `;
+      storyModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+
+      storyModalBody.querySelectorAll('[data-rel-code]').forEach((b) => {
+        b.addEventListener('click', () => openHistoryExhibitModal(b.getAttribute('data-rel-code')));
+      });
+    };
 
     const renderPage = () => {
       const user = M.getCurrentUser();
       const state = M.getState();
       const reviews = M.getReviews();
       const leaderboard = M.getLeaderboard();
+      const allHistory = M.getContributionHistory ? M.getContributionHistory() : [];
+      const communityLogs = allHistory.filter((h) => h.isCommunity);
+      const filteredHistory = allHistory.filter((h) => {
+        if (historyFilter === 'all') return true;
+        if (historyFilter === 'community') return h.isCommunity;
+        if (historyFilter === 'mine' && user) return h.author === user.name;
+        return h.author === historyFilter;
+      });
       const avgStar = reviews.length
         ? (reviews.reduce((s, r) => s + r.stars, 0) / reviews.length).toFixed(1)
         : '5.0';
@@ -1794,6 +1982,68 @@
                   </div>
                 </aside>
               </div>
+
+              <!-- PART 1B: CONTRIBUTION HISTORY TIMELINE -->
+              <section id="lichSuDongGopSection" class="contrib-history-sec">
+                <div class="contrib-panel">
+                  <div class="contrib-panel-head">
+                    <h2>📜 Lịch Sử Đóng Góp Hiện Vật</h2>
+                    <span>${filteredHistory.length} lượt lưu trữ</span>
+                  </div>
+                  <div class="filter-pills" style="margin-bottom:14px;">
+                    <button type="button" class="filter-pill ${historyFilter === 'all' ? 'is-active' : ''}" data-hfilter="all">
+                      Tất cả (${allHistory.length})
+                    </button>
+                    <button type="button" class="filter-pill ${historyFilter === 'community' ? 'is-active' : ''}" data-hfilter="community">
+                      Cộng đồng mới gửi (${communityLogs.length})
+                    </button>
+                    ${
+                      user
+                        ? `<button type="button" class="filter-pill ${historyFilter === 'mine' ? 'is-active' : ''}" data-hfilter="mine">Của bạn (${allHistory.filter((h) => h.author === user.name).length})</button>`
+                        : ''
+                    }
+                    ${leaderboard
+                      .slice(0, 3)
+                      .map(
+                        (row) => `
+                      <button type="button" class="filter-pill ${historyFilter === row.name ? 'is-active' : ''}" data-hfilter="${row.name.replaceAll('"', '&quot;')}">
+                        ${row.name} (${row.count})
+                      </button>
+                    `
+                      )
+                      .join('')}
+                  </div>
+
+                  <div class="contrib-history-list">
+                    ${
+                      filteredHistory.length
+                        ? filteredHistory
+                            .map(
+                              (h) => `
+                          <article class="contrib-history-row" data-hist-code="${h.code}">
+                            <img src="${h.img}" alt="${h.title}" loading="lazy" />
+                            <div class="contrib-history-info">
+                              <div class="contrib-history-badges">
+                                <span class="museum-code-inline">${h.code}</span>
+                                <span class="contrib-hist-cat">${M.CAT_LABELS[h.cat] || "S'tiêng"}</span>
+                                <span class="contrib-hist-status ${h.isCommunity ? 'is-ai' : ''}">${h.isCommunity ? `✦ ${h.note}` : `✓ ${h.note}`}</span>
+                              </div>
+                              <h3>${h.title}</h3>
+                              <div class="contrib-history-meta">
+                                <span>👤 Đóng góp bởi: <b>${h.author}</b></span>
+                                <span>🕒 ${h.date}${h.time ? ` lúc ${h.time}` : ''}</span>
+                              </div>
+                            </div>
+                            <button type="button" class="rpg-chip-btn contrib-hist-view-btn">Xem ảnh →</button>
+                          </article>
+                        `
+                            )
+                            .join('')
+                        : `<p class="contrib-history-empty">Chưa có lượt đóng góp nào trong mục lọc này.</p>`
+                    }
+                  </div>
+                </div>
+              </section>
 
               <!-- PART 2: DEDICATED FEEDBACK & 1-5 STAR REVIEW SECTION -->
               <section id="gopYSection" class="reviews-dedicated-sec">
@@ -1950,14 +2200,16 @@
               cat: pendingAI.cat,
               title: document.getElementById('aiTitleEdit').value.trim() || pendingAI.title,
               desc: document.getElementById('aiDescEdit').value.trim() || pendingAI.description,
-              enhancedDataUrl: pendingAI.enhancedDataUrl
+              enhancedDataUrl: pendingAI.enhancedDataUrl,
+              aiEngine: pendingAI.aiEngine
             });
             if (pub.ok) {
               pendingAI = null;
+              historyFilter = 'all';
               renderPage();
               const um = document.getElementById('uploadMsg');
               if (um) {
-                um.innerHTML = `✓ Đã trưng bày thành công với mã <b>${pub.item.code}</b>! <a href="#bao-tang" style="text-decoration:underline;color:var(--crimson);">Xem ngay trong Bảo tàng thu nhỏ →</a>`;
+                um.innerHTML = `✓ Đã lưu vào Lịch sử đóng góp &amp; trưng bày với mã <b>${pub.item.code}</b>! <a href="#bao-tang" style="text-decoration:underline;color:var(--crimson);">Xem ngay trong Bảo tàng thu nhỏ →</a>`;
                 um.className = 'contrib-msg is-ok';
               }
             }
@@ -1966,6 +2218,18 @@
           msg.textContent = err.message || 'Có lỗi khi xử lý ảnh.';
           msg.className = 'contrib-msg is-err';
         }
+      });
+
+      // Bind History filter pills & click-to-preview
+      appMain.querySelectorAll('[data-hfilter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          historyFilter = btn.getAttribute('data-hfilter');
+          renderPage();
+        });
+      });
+
+      appMain.querySelectorAll('[data-hist-code]').forEach((row) => {
+        row.addEventListener('click', () => openHistoryExhibitModal(row.getAttribute('data-hist-code')));
       });
 
       // Bind 1-5 Star Picker & Review Form
@@ -2003,6 +2267,8 @@
     renderPage();
     if (focusSection === 'gop-y') {
       setTimeout(() => document.getElementById('gopYSection')?.scrollIntoView({ behavior: 'smooth' }), 60);
+    } else if (focusSection === 'lich-su') {
+      setTimeout(() => document.getElementById('lichSuDongGopSection')?.scrollIntoView({ behavior: 'smooth' }), 60);
     }
   }
 
