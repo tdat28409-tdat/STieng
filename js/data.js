@@ -24,7 +24,7 @@ window.BOMBO_DATA = {
     sceneImage: 'public/images/gat-lua-ray-bom-bo.jpg',
     sceneCaption: 'Đồng bào S\'tiêng thu hoạch lúa trên nương rẫy: ban ngày bám rẫy trồng lúa, ban đêm dưới ánh đuốc lồ ô tập trung giã gạo nuôi bộ đội.',
     witnessImage: 'public/images/gia-lang-dieu-len.jpg',
-    witnessName: 'Già làng Điểu Lên (1919 – 2026)',
+    witnessName: 'Già làng Điểu Lên (1945 – 2026)',
     witnessRole: 'Du kích Sóc Bom Bo · Danh hiệu Dũng sĩ diệt Mỹ - Ngụy',
     witnessDesc:
       'Nhân chứng tiêu biểu của thế hệ đồng bào S\'tiêng Sóc Bom Bo kiên trung bám đất, bám làng, vừa cầm súng du kích bảo vệ buôn sóc vừa góp sức cùng dân làng giã gạo nuôi quân suốt những năm tháng kháng chiến hào hùng.'
@@ -108,7 +108,7 @@ window.BOMBO_DATA = {
         },
         {
           era: 'Năm 1966 — Ra đời bản hùng ca “Tiếng chày trên Sóc Bom Bo”',
-          text: 'Xúc động trước tấm lòng yêu nước son sắt của bà con và những người con kiên trung như Già làng – Du kích Điểu Lên (1919–2026, Dũng sĩ diệt Mỹ - Ngụy), nhạc sĩ Xuân Hồng sáng tác ca khúc bất hủ đi cùng năm tháng.'
+          text: 'Xúc động trước tấm lòng yêu nước son sắt của bà con và những người con kiên trung như Già làng – Du kích Điểu Lên (1945–2026, Dũng sĩ diệt Mỹ - Ngụy), nhạc sĩ Xuân Hồng sáng tác ca khúc bất hủ đi cùng năm tháng.'
         },
         {
           era: 'Ngày 27/06/2025 — Ghi danh Di sản văn hóa phi vật thể quốc gia',
@@ -766,14 +766,14 @@ window.BOMBO_DATA = {
       category: 'yeu-nuoc',
       extraCat: 'gia-gao',
       date: 'Ký ức Sóc Bom Bo anh hùng',
-      title: 'Già làng Điểu Lên (1919–2026) và thế hệ du kích Sóc Bom Bo kiên trung theo cách mạng',
+      title: 'Già làng Điểu Lên (1945–2026) và thế hệ du kích Sóc Bom Bo kiên trung theo cách mạng',
       excerpt:
         'Chân dung người du kích Sóc Bom Bo được phong danh hiệu Dũng sĩ diệt Mỹ - Ngụy và những thế hệ đồng bào S\'tiêng thủy chung bám đất giữ làng.',
       image: 'public/images/gia-lang-dieu-len.jpg',
       quote:
         '“Người dân Sóc Bom Bo không chỉ góp từng gùi gạo trắng nuôi bộ đội mà còn góp máu xương, kiên trì bám đất, bám làng chở che cách mạng.”',
       content: [
-        'Nhắc đến phong trào kháng chiến và giã gạo nuôi quân tại Sóc Bom Bo, nhiều thế hệ luôn trân trọng khắc ghi hình ảnh Già làng Điểu Lên (1919–2026) — người du kích Sóc Bom Bo anh dũng được phong tặng danh hiệu Dũng sĩ diệt Mỹ - Ngụy.',
+        'Nhắc đến phong trào kháng chiến và giã gạo nuôi quân tại Sóc Bom Bo, nhiều thế hệ luôn trân trọng khắc ghi hình ảnh Già làng Điểu Lên (1945–2026) — người du kích Sóc Bom Bo anh dũng được phong tặng danh hiệu Dũng sĩ diệt Mỹ - Ngụy.',
         'Trong hoàn cảnh bom đạn ác liệt và thiếu thốn trăm bề, những người con ưu tú của buôn sóc như Già làng Điểu Lên vừa cầm súng đánh giặc bảo vệ nương rẫy, nuôi giấu cán bộ, vừa cùng bà con tổ chức hàng trăm đêm đốt đuốc lồ ô giã gạo gửi ra tiền tuyến.',
         'Khi hòa bình lập lại, các già làng và cựu du kích tiếp tục là ngọn đuốc tinh thần tại Khu bảo tồn văn hóa dân tộc S\'tiêng Sóc Bom Bo, kể lại cho học sinh và thế hệ trẻ hiểu rằng những hạt gạo bình dị năm xưa đã góp phần làm nên lịch sử độc lập của dân tộc.'
       ]
@@ -1036,6 +1036,59 @@ window.BOMBO_DATA = {
       caption: 'Những chiếc túi, dải khăn và họa tiết kỷ hà thổ cẩm rực rỡ được hoàn thiện từ khung cửi buộc lưng.',
       src: 'public/videos/san-pham-tho-cam.mp4',
       poster: 'public/images/poster-tho-cam.jpg'
+    }
+  ],
+
+  videoVault: [
+    {
+      id: 'kv-gia-gao',
+      category: 'gia-gao',
+      tag: 'Giã gạo chày tay',
+      duration: '04:55',
+      title: 'Giã gạo chày tay — Âm vang Sóc Bom Bo nuôi quân',
+      caption: 'Thước phim tư liệu về Sóc Bom Bo, ký ức những đêm đốt đuốc lồ ô giã gạo tiếp tế bộ đội và hành trình bảo tồn di sản quốc gia.',
+      src: 'public/videos/kho-gia-gao.mp4',
+      poster: 'public/images/poster-kho-gia-gao.jpg'
+    },
+    {
+      id: 'kv-cong-chieng',
+      category: 'cong-chieng',
+      tag: 'Cồng chiêng S\'tiêng',
+      duration: '04:58',
+      title: 'Cồng chiêng S\'tiêng — Thanh âm đại ngàn Bom Bo',
+      caption: 'Diễn tấu bộ chiêng bằng trong không gian lễ hội cộng đồng, nhịp bước vòng xoang và hơi thở núi rừng Đông Nam Bộ.',
+      src: 'public/videos/kho-cong-chieng.mp4',
+      poster: 'public/images/poster-kho-cong-chieng.jpg'
+    },
+    {
+      id: 'kv-det-tho-cam',
+      category: 'det-tho-cam',
+      tag: 'Nghề dệt thổ cẩm',
+      duration: '04:22',
+      title: 'Dệt thổ cẩm — Hoa văn kể chuyện trên khung cửi lưng',
+      caption: 'Ghi lại đôi tay khéo léo của nghệ nhân S\'tiêng căng sợi, nhấc que hoa văn kỷ hà và gìn giữ sắc vải truyền thống.',
+      src: 'public/videos/kho-det-tho-cam.mp4',
+      poster: 'public/images/poster-kho-det-tho-cam.jpg'
+    },
+    {
+      id: 'kv-dan-gui',
+      category: 'dan-gui',
+      tag: 'Nghề đan gùi',
+      duration: '04:12',
+      title: 'Đan gùi lồ ô tươi — Bàn tay nối nhịp cùng nương rẫy',
+      caption: 'Quy trình chọn cây lồ ô, chuốt nan mịn, dựng đế vuông và hong khói bếp tạo nên chiếc gùi gắn bó đời người S\'tiêng.',
+      src: 'public/videos/kho-dan-gui.mp4',
+      poster: 'public/images/poster-kho-dan-gui.jpg'
+    },
+    {
+      id: 'kv-ruou-can',
+      category: 'ruou-can',
+      tag: 'Rượu cần Bom Bo',
+      duration: '02:14',
+      title: 'Rượu cần Đ\'rắp S\'lung — Men lá rừng & tình buôn sóc',
+      caption: 'Khám phá dãy ché gốm cổ trong nếp nhà dài, hương men lá rừng bản địa và nghi thức khai ché mời khách quý.',
+      src: 'public/videos/kho-ruou-can.mp4',
+      poster: 'public/images/poster-kho-ruou-can.jpg'
     }
   ],
 

@@ -237,13 +237,13 @@ button {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .nav-link {
-  padding: 8px 13px;
+  padding: 8px 10px;
   border-radius: var(--radius-pill);
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   font-weight: 500;
   white-space: nowrap;
   color: rgba(255, 255, 255, 0.86);
@@ -5281,5 +5281,209 @@ button {
   .rpg-win-banner,
   .rpg-profile-form {
     flex-direction: column;
+  }
+}
+
+/* ==========================================================================
+   KHO VIDEO DI SẢN (#kho-video)
+   ========================================================================== */
+.vault-lead {
+  max-width: 720px;
+  font-size: 0.96rem;
+  color: var(--ink-body);
+  line-height: 1.72;
+  margin-bottom: 24px;
+}
+
+.vault-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);
+  gap: 24px;
+  align-items: center;
+  background: var(--cream-card);
+  border: 1px solid var(--sand-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-top: 22px;
+  box-shadow: 0 12px 30px rgba(72, 34, 16, 0.06);
+}
+
+.vault-stage-player {
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #141210;
+}
+
+.vault-stage-player video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #141210;
+}
+
+.vault-stage-info h2 {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  color: var(--crimson);
+  line-height: 1.38;
+  margin: 10px 0 10px;
+}
+
+.vault-stage-info p {
+  font-size: 0.92rem;
+  color: var(--ink-body);
+  line-height: 1.72;
+}
+
+.vault-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.vault-duration-pill,
+.vault-now-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #F4E6D4;
+  color: var(--ink);
+}
+
+.vault-now-badge {
+  background: var(--crimson);
+  color: #fff;
+}
+
+.vault-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.vault-card {
+  background: var(--cream-card);
+  border: 1px solid var(--sand-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), border-color 0.24s var(--ease);
+}
+
+.vault-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(72, 34, 16, 0.08);
+}
+
+.vault-card.is-playing {
+  border-color: var(--crimson);
+  box-shadow: 0 12px 28px rgba(158, 27, 36, 0.14);
+}
+
+.vault-thumb-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 0;
+  background: #141210;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.vault-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s var(--ease), opacity 0.25s var(--ease);
+}
+
+.vault-thumb-btn:hover img {
+  transform: scale(1.03);
+  opacity: 0.9;
+}
+
+.vault-play-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(158, 27, 36, 0.9);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  padding-left: 3px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.vault-dur-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(20, 18, 16, 0.82);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.vault-card-body {
+  padding: 16px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.vault-card-body h3 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 10px 0 8px;
+  line-height: 1.44;
+}
+
+.vault-card-body p {
+  font-size: 0.84rem;
+  color: var(--ink-body);
+  line-height: 1.62;
+}
+
+@media (max-width: 980px) {
+  .main-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .vault-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .vault-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .vault-grid {
+    grid-template-columns: 1fr;
   }
 }

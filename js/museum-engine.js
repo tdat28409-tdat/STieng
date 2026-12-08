@@ -20,7 +20,7 @@
     {
       id: 'gia-gao',
       title: 'Giã gạo & Tinh thần Yêu nước',
-      desc: 'Phong trào giã 5 tấn gạo nuôi quân năm 1965, Già làng Điểu Lên (1919–2026), cối gỗ Tơ-pal và bằng Di sản Quốc gia.'
+      desc: 'Phong trào giã 5 tấn gạo nuôi quân năm 1965, Già làng Điểu Lên (1945–2026), cối gỗ Tơ-pal và bằng Di sản Quốc gia.'
     },
     {
       id: 'nha-dai',
@@ -68,7 +68,7 @@
   // Curated base museum exhibits (47 documentary photos + 6 field videos)
   const BASE_EXHIBITS = [
     { code: 'SBB-BT-001', cat: 'gia-gao', date: '06/12/2026', title: 'Giã gạo chày tay tập thể Sóc Bom Bo', desc: 'Đồng bào S\'tiêng cùng chiến sĩ giã gạo nhịp chày đôi – chày tư tái hiện tinh thần nuôi quân.', img: 'public/images/gia-gao-thuc-te.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
-    { code: 'SBB-BT-002', cat: 'gia-gao', date: '06/12/2026', title: 'Chân dung Già làng Điểu Lên (1919–2026)', desc: 'Du kích Sóc Bom Bo kiên trung được phong danh hiệu Dũng sĩ diệt Mỹ - Ngụy.', img: 'public/images/gia-lang-dieu-len.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
+    { code: 'SBB-BT-002', cat: 'gia-gao', date: '06/12/2026', title: 'Chân dung Già làng Điểu Lên (1945–2026)', desc: 'Du kích Sóc Bom Bo kiên trung được phong danh hiệu Dũng sĩ diệt Mỹ - Ngụy.', img: 'public/images/gia-lang-dieu-len.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
     { code: 'SBB-BT-003', cat: 'gia-gao', date: '06/12/2026', title: 'Mô phỏng giã gạo nuôi quân trước nhà dài', desc: 'Không gian tái hiện phong trào giã 5 tấn gạo trong 3 ngày đêm năm 1965.', img: 'public/images/mo-phong-gia-gao-nuoi-quan.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
     { code: 'SBB-BT-004', cat: 'gia-gao', date: '06/12/2026', title: 'Thu hoạch lúa nếp rẫy Sóc Bom Bo', desc: 'Mùa gặt lúa rẫy trên triền đồi đất đỏ, nguồn nguyên liệu làm nên hạt gạo nuôi quân.', img: 'public/images/gat-lua-ray-bom-bo.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },
     { code: 'SBB-BT-005', cat: 'gia-gao', date: '06/12/2026', title: 'Đêm đuốc lồ ô Sóc Bom Bo', desc: 'Ánh đuốc tre lồ ô rực sáng soi bước chân và nhịp chày khuya giữa đại ngàn.', img: 'public/images/dem-duoc-lo-o.jpg', author: 'Nguyễn Ngọc Quỳnh Châu' },

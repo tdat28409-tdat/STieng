@@ -33,6 +33,8 @@
   let modalDiorama = null;
   let activeRPG = null;
   let activeStoryCat = 'all';
+  let activeVideoCat = 'all';
+  let activeVaultVideoId = 'kv-gia-gao';
   let activeMuseumCat = 'all';
   let museumSearch = '';
   let revealObserver = null;
@@ -502,6 +504,154 @@
     });
 
     bindStoryButtons();
+    setupScrollReveal();
+  }
+
+  // =========================================================================
+  // KHO VIDEO DI SẢN (#kho-video)
+  // =========================================================================
+  function renderVideoVault() {
+    const vaultItems = DATA.videoVault || [];
+    const fieldItems = DATA.fieldVideos || [];
+    const cats = [
+      { id: 'all', label: `Tất cả phim (${vaultItems.length})` },
+      { id: 'gia-gao', label: 'Giã gạo' },
+      { id: 'cong-chieng', label: 'Cồng chiêng' },
+      { id: 'det-tho-cam', label: 'Dệt thổ cẩm' },
+      { id: 'dan-gui', label: 'Đan gùi' },
+      { id: 'ruou-can', label: 'Rượu cần' }
+    ];
+
+    const filtered =
+      activeVideoCat === 'all'
+        ? vaultItems
+        : vaultItems.filter((v) => v.category === activeVideoCat);
+
+    const activeVideo =
+      filtered.find((v) => v.id === activeVaultVideoId) || filtered[0] || vaultItems[0];
+    if (activeVideo) activeVaultVideoId = activeVideo.id;
+
+    appMain.innerHTML = `
+      <div class="view-enter">
+        <section class="stories-sec vault-sec" style="padding-top: 56px; min-height: 75vh;">
+          <div class="container">
+            <h1 class="display-heading-coral">Kho Video Di Sản Sóc Bom Bo</h1>
+            <div class="tiny-rule tiny-rule--left"></div>
+            <p class="vault-lead">
+              Tổng hợp các thước phim tư liệu và phóng sự di sản về đời sống văn hóa đồng bào S'tiêng tại xã Bom Bo, Thành phố Đồng Nai — chọn chủ đề hoặc bấm trực tiếp từng phim để xem.
+            </p>
+
+            <div class="filter-pills">
+              ${cats
+        .map(
+          (c) => `
+                <button type="button" class="filter-pill ${activeVideoCat === c.id ? 'is-active' : ''}" data-vcat="${c.id}">
+                  ${c.label}
+                </button>
+              `
+        )
+        .join('')}
+            </div>
+
+            ${activeVideo
+        ? `
+              <div class="vault-stage reveal" id="vaultStage">
+                <div class="vault-stage-player">
+                  <video id="vaultMainPlayer" controls preload="metadata" playsinline poster="${activeVideo.poster}">
+                    <source src="${activeVideo.src}" type="video/mp4" />
+                    Trình duyệt của bạn không hỗ trợ phát video HTML5.
+                  </video>
+                </div>
+                <div class="vault-stage-info">
+                  <div class="vault-meta-row">
+                    <span class="story-tag">${activeVideo.tag}</span>
+                    <span class="vault-duration-pill">Thời lượng ${activeVideo.duration}</span>
+                  </div>
+                  <h2 id="vaultStageTitle">${activeVideo.title}</h2>
+                  <p id="vaultStageCaption">${activeVideo.caption}</p>
+                </div>
+              </div>
+            `
+        : ''}
+
+            <div class="vault-grid">
+              ${filtered
+        .map(
+          (v) => `
+                <article class="vault-card reveal ${activeVideo && v.id === activeVideo.id ? 'is-playing' : ''}" data-vid="${v.id}">
+                  <button type="button" class="vault-thumb-btn" data-select-vid="${v.id}" aria-label="Phát ${v.title}">
+                    <img src="${v.poster}" alt="${v.title}" />
+                    <span class="vault-play-badge">▶</span>
+                    <span class="vault-dur-badge">${v.duration}</span>
+                  </button>
+                  <div class="vault-card-body">
+                    <div class="vault-meta-row">
+                      <span class="story-tag">${v.tag}</span>
+                      ${activeVideo && v.id === activeVideo.id ? '<span class="vault-now-badge">Đang chọn</span>' : ''}
+                    </div>
+                    <h3>${v.title}</h3>
+                    <p>${v.caption}</p>
+                  </div>
+                </article>
+              `
+        )
+        .join('')}
+            </div>
+
+            ${fieldItems.length
+        ? `
+              <div class="field-videos-block reveal">
+                <h2 class="display-heading-coral" style="margin-top: 64px;">Thước Phim Khảo Sát Thực Tế Bổ Sung</h2>
+                <div class="tiny-rule tiny-rule--left"></div>
+                <div class="field-videos-grid">
+                  ${fieldItems
+          .map(
+            (v) => `
+                    <article class="video-tile reveal">
+                      <div class="video-tile-media">
+                        <video controls preload="none" playsinline poster="${v.poster}">
+                          <source src="${v.src}" type="video/mp4" />
+                        </video>
+                      </div>
+                      <div class="video-tile-body">
+                        <span class="story-tag">${v.tag}</span>
+                        <h3>${v.title}</h3>
+                        <p>${v.caption}</p>
+                      </div>
+                    </article>
+                  `
+          )
+          .join('')}
+                </div>
+              </div>
+            `
+        : ''}
+          </div>
+        </section>
+      </div>
+    `;
+
+    appMain.querySelectorAll('[data-vcat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeVideoCat = btn.getAttribute('data-vcat');
+        renderVideoVault();
+      });
+    });
+
+    appMain.querySelectorAll('[data-select-vid]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const vidId = btn.getAttribute('data-select-vid');
+        activeVaultVideoId = vidId;
+        renderVideoVault();
+        const player = document.getElementById('vaultMainPlayer');
+        const stage = document.getElementById('vaultStage');
+        if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (player) {
+          player.play().catch(() => {});
+        }
+      });
+    });
+
     setupScrollReveal();
   }
 
@@ -1331,7 +1481,7 @@
             (v) => `
                     <article class="video-tile reveal">
                       <div class="video-tile-media">
-                        <video controls preload="metadata" playsinline poster="${v.poster}">
+                        <video controls preload="none" playsinline poster="${v.poster}">
                           <source src="${v.src}" type="video/mp4" />
                         </video>
                       </div>
@@ -1362,6 +1512,154 @@
     });
 
     bindStoryButtons();
+    setupScrollReveal();
+  }
+
+  // =========================================================================
+  // KHO VIDEO DI SẢN (#kho-video)
+  // =========================================================================
+  function renderVideoVault() {
+    const vaultItems = DATA.videoVault || [];
+    const fieldItems = DATA.fieldVideos || [];
+    const cats = [
+      { id: 'all', label: `Tất cả phim (${vaultItems.length})` },
+      { id: 'gia-gao', label: 'Giã gạo' },
+      { id: 'cong-chieng', label: 'Cồng chiêng' },
+      { id: 'det-tho-cam', label: 'Dệt thổ cẩm' },
+      { id: 'dan-gui', label: 'Đan gùi' },
+      { id: 'ruou-can', label: 'Rượu cần' }
+    ];
+
+    const filtered =
+      activeVideoCat === 'all'
+        ? vaultItems
+        : vaultItems.filter((v) => v.category === activeVideoCat);
+
+    const activeVideo =
+      filtered.find((v) => v.id === activeVaultVideoId) || filtered[0] || vaultItems[0];
+    if (activeVideo) activeVaultVideoId = activeVideo.id;
+
+    appMain.innerHTML = `
+      <div class="view-enter">
+        <section class="stories-sec vault-sec" style="padding-top: 56px; min-height: 75vh;">
+          <div class="container">
+            <h1 class="display-heading-coral">Kho Video Di Sản Sóc Bom Bo</h1>
+            <div class="tiny-rule tiny-rule--left"></div>
+            <p class="vault-lead">
+              Tổng hợp các thước phim tư liệu và phóng sự di sản về đời sống văn hóa đồng bào S'tiêng tại xã Bom Bo, Thành phố Đồng Nai — chọn chủ đề hoặc bấm trực tiếp từng phim để xem.
+            </p>
+
+            <div class="filter-pills">
+              ${cats
+        .map(
+          (c) => `
+                <button type="button" class="filter-pill ${activeVideoCat === c.id ? 'is-active' : ''}" data-vcat="${c.id}">
+                  ${c.label}
+                </button>
+              `
+        )
+        .join('')}
+            </div>
+
+            ${activeVideo
+        ? `
+              <div class="vault-stage reveal" id="vaultStage">
+                <div class="vault-stage-player">
+                  <video id="vaultMainPlayer" controls preload="metadata" playsinline poster="${activeVideo.poster}">
+                    <source src="${activeVideo.src}" type="video/mp4" />
+                    Trình duyệt của bạn không hỗ trợ phát video HTML5.
+                  </video>
+                </div>
+                <div class="vault-stage-info">
+                  <div class="vault-meta-row">
+                    <span class="story-tag">${activeVideo.tag}</span>
+                    <span class="vault-duration-pill">Thời lượng ${activeVideo.duration}</span>
+                  </div>
+                  <h2 id="vaultStageTitle">${activeVideo.title}</h2>
+                  <p id="vaultStageCaption">${activeVideo.caption}</p>
+                </div>
+              </div>
+            `
+        : ''}
+
+            <div class="vault-grid">
+              ${filtered
+        .map(
+          (v) => `
+                <article class="vault-card reveal ${activeVideo && v.id === activeVideo.id ? 'is-playing' : ''}" data-vid="${v.id}">
+                  <button type="button" class="vault-thumb-btn" data-select-vid="${v.id}" aria-label="Phát ${v.title}">
+                    <img src="${v.poster}" alt="${v.title}" />
+                    <span class="vault-play-badge">▶</span>
+                    <span class="vault-dur-badge">${v.duration}</span>
+                  </button>
+                  <div class="vault-card-body">
+                    <div class="vault-meta-row">
+                      <span class="story-tag">${v.tag}</span>
+                      ${activeVideo && v.id === activeVideo.id ? '<span class="vault-now-badge">Đang chọn</span>' : ''}
+                    </div>
+                    <h3>${v.title}</h3>
+                    <p>${v.caption}</p>
+                  </div>
+                </article>
+              `
+        )
+        .join('')}
+            </div>
+
+            ${fieldItems.length
+        ? `
+              <div class="field-videos-block reveal">
+                <h2 class="display-heading-coral" style="margin-top: 64px;">Thước Phim Khảo Sát Thực Tế Bổ Sung</h2>
+                <div class="tiny-rule tiny-rule--left"></div>
+                <div class="field-videos-grid">
+                  ${fieldItems
+          .map(
+            (v) => `
+                    <article class="video-tile reveal">
+                      <div class="video-tile-media">
+                        <video controls preload="none" playsinline poster="${v.poster}">
+                          <source src="${v.src}" type="video/mp4" />
+                        </video>
+                      </div>
+                      <div class="video-tile-body">
+                        <span class="story-tag">${v.tag}</span>
+                        <h3>${v.title}</h3>
+                        <p>${v.caption}</p>
+                      </div>
+                    </article>
+                  `
+          )
+          .join('')}
+                </div>
+              </div>
+            `
+        : ''}
+          </div>
+        </section>
+      </div>
+    `;
+
+    appMain.querySelectorAll('[data-vcat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeVideoCat = btn.getAttribute('data-vcat');
+        renderVideoVault();
+      });
+    });
+
+    appMain.querySelectorAll('[data-select-vid]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const vidId = btn.getAttribute('data-select-vid');
+        activeVaultVideoId = vidId;
+        renderVideoVault();
+        const player = document.getElementById('vaultMainPlayer');
+        const stage = document.getElementById('vaultStage');
+        if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (player) {
+          player.play().catch(() => {});
+        }
+      });
+    });
+
     setupScrollReveal();
   }
 
@@ -2760,6 +3058,9 @@
     } else if (head === 'bao-tang' || head === 'museum') {
       updateNavState('bao-tang');
       renderMuseum();
+    } else if (head === 'kho-video' || head === 'videos') {
+      updateNavState('kho-video');
+      renderVideoVault();
     } else if (head === 'dong-gop' || head === 'gop-y') {
       updateNavState('dong-gop');
       renderContribute(head === 'gop-y' ? 'gop-y' : parts[1]);

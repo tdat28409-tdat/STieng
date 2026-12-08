@@ -21,6 +21,7 @@ node_modules/
 # Raw field-survey archive & Word manuscripts (curated web assets live in public/images and public/videos)
 Hinhanh/
 Noidung/
+video di san/
 
 # Local SQLite database & Python cache
 data/
