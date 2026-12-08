@@ -3,7 +3,7 @@
    Real-time Three.js third-person / first-person S'tiêng cultural RPG:
      • WASD / Arrows to move, Shift to sprint (stamina), Space to jump
      • Mouse drag or [M] Pointer-Lock mouse-look, Q/C yaw, [V] TPS / FPS / Wide camera
-     • [1–4] Tool Belt (Tay không · Dao xà gạc · Chày gỗ · Đuốc lồ ô)
+     • [1–4] Tool Belt (Tay không · Cái rựa · Chày gỗ · Đuốc lồ ô)
      • 4 Outer Gathering Zones (Rừng lồ ô, Đồi lúa rẫy, Rừng Tôm cray năng, Bến suối)
      • NPC Roleplay Dialogue ([E], [1–3] choices) + 6 Live Keyboard-Driven 3D Quests:
          1. 'nha-dai'     — Đầm nền đất trệt [A/D], buộc mây [WASD], lợp tranh [Space], đánh lửa [F]
@@ -23,7 +23,7 @@
 
   const TOOLS = [
     { id: 'hand', key: '1', icon: '✋', name: 'Tay không' },
-    { id: 'xagac', key: '2', icon: '🔪', name: 'Dao xà gạc' },
+    { id: 'xagac', key: '2', icon: '🪓', name: 'Cái rựa' },
     { id: 'pestle', key: '3', icon: '🔨', name: 'Chày Nơ-rê' },
     { id: 'torch', key: '4', icon: '🔥', name: 'Đuốc lồ ô' }
   ];
@@ -57,7 +57,7 @@
       name: 'Đồi Lúa Nếp Rẫy Chín Vàng',
       x: 15.8,
       z: -10.2,
-      prompt: 'Gặt bó lúa nếp rẫy bằng xà gạc',
+      prompt: 'Gặt bó lúa nếp rẫy bằng cái rựa',
       tool: 'xagac',
       gives: { rice: 1 },
       nodes: [
@@ -163,7 +163,7 @@
       needQty: 2,
       needZone: 'zone-rice',
       greeting:
-        "Năm 1965 chuẩn bị Chiến dịch Đồng Xoài – Phước Long, chỉ trong 3 ngày đêm bà con Sóc Bom Bo đã thắp đuốc lồ ô giã 5 tấn gạo nuôi bộ đội! Em cầm xà gạc lên đồi Đông Bắc gặt 2 bó lúa về cùng giã nhịp J – K – L nhé!",
+        "Năm 1965 chuẩn bị Chiến dịch Đồng Xoài – Phước Long, chỉ trong 3 ngày đêm bà con Sóc Bom Bo đã thắp đuốc lồ ô giã 5 tấn gạo nuôi bộ đội! Em cầm cái rựa lên đồi Đông Bắc gặt 2 bó lúa về cùng giã nhịp J – K – L nhé!",
       lore:
         "Ban ngày lên rẫy trồng lúa trồng mì, ban đêm cả sóc giã chày ba, chày tư trên cối gỗ dài nhiều lỗ cối để đảm bảo tới 6 tấn gạo mỗi tuần cho tiền tuyến — tấm lòng yêu nước đã truyền cảm hứng cho ca khúc 'Tiếng chày trên Sóc Bom Bo' (1966) và được ghi danh Di sản quốc gia ngày 27/06/2025.",
       cultureNote:
@@ -1476,21 +1476,46 @@
         handAnchor.position.set(0, -0.34, 0.05);
         rightArmPivot.add(handAnchor);
 
-        // 1. Curved Dao Xà Gạc machete
+        // 1. Curved Billhook Rựa (long wooden handle + ferrule + curved hooked blade)
         const xagac = new THREE.Group();
         const handle = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.02, 0.022, 0.32, 6),
-          new THREE.MeshStandardMaterial({ color: 0x5c3618 })
+          new THREE.CylinderGeometry(0.02, 0.024, 0.42, 7),
+          new THREE.MeshStandardMaterial({ color: 0x5c3618, roughness: 0.85 })
         );
         handle.rotation.x = Math.PI / 2;
-        handle.position.z = 0.12;
-        const blade = new THREE.Mesh(
-          new THREE.BoxGeometry(0.02, 0.065, 0.28),
-          new THREE.MeshStandardMaterial({ color: 0xcfd6de, metalness: 0.75, roughness: 0.25 })
+        handle.position.z = 0.14;
+
+        const collar = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.026, 0.026, 0.045, 8),
+          new THREE.MeshStandardMaterial({ color: 0x8b6e3c, metalness: 0.55, roughness: 0.4 })
         );
-        blade.position.set(0, 0.02, 0.36);
-        blade.rotation.x = -0.22;
-        xagac.add(handle, blade);
+        collar.rotation.x = Math.PI / 2;
+        collar.position.z = 0.34;
+
+        const ruaShape = new THREE.Shape();
+        ruaShape.moveTo(0.0, -0.016);
+        ruaShape.lineTo(0.14, -0.024);
+        ruaShape.lineTo(0.30, -0.044);
+        ruaShape.quadraticCurveTo(0.41, -0.02, 0.44, 0.068);
+        ruaShape.quadraticCurveTo(0.41, 0.115, 0.35, 0.102);
+        ruaShape.quadraticCurveTo(0.36, 0.062, 0.28, 0.05);
+        ruaShape.lineTo(0.10, 0.026);
+        ruaShape.lineTo(0.0, 0.016);
+        ruaShape.closePath();
+
+        const blade = new THREE.Mesh(
+          new THREE.ExtrudeGeometry(ruaShape, {
+            depth: 0.014,
+            bevelEnabled: true,
+            bevelThickness: 0.002,
+            bevelSize: 0.002,
+            bevelSegments: 1
+          }),
+          new THREE.MeshStandardMaterial({ color: 0xbac3cc, metalness: 0.78, roughness: 0.28 })
+        );
+        blade.rotation.y = -Math.PI / 2;
+        blade.position.set(0.007, 0.0, 0.34);
+        xagac.add(handle, collar, blade);
         xagac.visible = false;
         handAnchor.add(xagac);
 
@@ -2865,7 +2890,7 @@
 
     // =======================================================================
     // CRAFT 5: CHUỐT LỒ Ô TƯƠI & ĐAN GÙI SAH ('dan-gui')
-    //   Step 0: [S] x4 draw dao xà gạc to split fresh 2-year lồ ô splints
+    //   Step 0: [S] x4 draw cái rựa to split fresh 2-year lồ ô splints
     //   Step 1: 8-key braid combo [W/A/S/D] (live 3D basket grows taller!)
     //   Step 2: Tap [F] x5 to fan hearth smoke & turn basket amber
     // =======================================================================
@@ -2886,9 +2911,9 @@
             <div class="rpg-step-pills">
               <span class="is-now">1. Chuốt nan lồ ô tươi [S]</span><span>2. Đan cài thân gùi [WASD]</span><span>3. Hong khói gác bếp [F]</span>
             </div>
-            <p class="rpg-craft-prompt">Nhấn <kbd class="is-pulse">S</kbd> (hoặc ↓) kéo lưỡi dao xà gạc chuốt mỏng đều các thanh nan lồ ô 2 năm tuổi còn tươi dẻo (${splits}/4)!</p>
+            <p class="rpg-craft-prompt">Nhấn <kbd class="is-pulse">S</kbd> (hoặc ↓) kéo lưỡi rựa chuốt mỏng đều các thanh nan lồ ô 2 năm tuổi còn tươi dẻo (${splits}/4)!</p>
             <div class="rpg-meter"><i style="width:${(splits / 4) * 100}%"></i></div>
-            <button type="button" class="rpg-keycap is-now" data-bk="S"><kbd>S</kbd> Kéo xà gạc chuốt nan tươi (${splits}/4)</button>
+            <button type="button" class="rpg-keycap is-now" data-bk="S"><kbd>S</kbd> Kéo rựa chuốt nan tươi (${splits}/4)</button>
             <div class="rpg-sim-msg">${msg}</div>
           `;
         } else if (stage === 1) {

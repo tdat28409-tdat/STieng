@@ -381,7 +381,7 @@
               <div>
                 <h2 class="display-heading-coral">Sóc Bom Bo — Nhịp Làng 3D</h2>
                 <p class="home-rpg-desc">
-                  Hóa thân thành cư dân S'tiêng góc nhìn sau vai hoặc thứ nhất: cầm dao xà gạc và đuốc lồ ô đi rừng chặt lồ ô tươi, lên đồi gặt lúa nếp rẫy, múc nước suối cang tre rồi dùng tổ hợp phím thực hành dựng nhà dài trệt sát đất, dệt khung cửi lưng, giã gạo J–K–L và đánh bộ 6 chiêng bằng phím 1–6.
+                  Hóa thân thành cư dân S'tiêng góc nhìn sau vai hoặc thứ nhất: cầm cái rựa và đuốc lồ ô đi rừng chặt lồ ô tươi, lên đồi gặt lúa nếp rẫy, múc nước suối cang tre rồi dùng tổ hợp phím thực hành dựng nhà dài trệt sát đất, dệt khung cửi lưng, giã gạo J–K–L và đánh bộ 6 chiêng bằng phím 1–6.
                 </p>
                 <div class="home-rpg-badges">
                   <span>🎮 Góc nhìn Sau vai / Thứ nhất (Phím V)</span>
