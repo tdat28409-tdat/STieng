@@ -14,8 +14,9 @@ import json
 import os
 import pathlib
 import sqlite3
+import threading
 import time
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 import requests
@@ -202,6 +203,39 @@ def init_db() -> None:
                 (rev["id"], rev["name"], rev["stars"], rev["comment"], rev["date"], rev["ts"]),
                 fetch="none",
             )
+
+    query_db(
+        """
+        CREATE TABLE IF NOT EXISTS visit_daily (
+            day_key TEXT PRIMARY KEY,
+            count BIGINT NOT NULL DEFAULT 0
+        )
+        """,
+        fetch="none",
+    )
+    query_db(
+        """
+        CREATE TABLE IF NOT EXISTS visit_sessions (
+            sid TEXT PRIMARY KEY,
+            last_seen BIGINT NOT NULL
+        )
+        """,
+        fetch="none",
+    )
+    if USE_PG:
+        query_db(
+            "INSERT INTO settings (k, val) VALUES ('total_visits', '3812') ON CONFLICT (k) DO NOTHING",
+            fetch="none",
+        )
+    else:
+        query_db(
+            "INSERT OR IGNORE INTO settings (k, val) VALUES ('total_visits', '3812')",
+            fetch="none",
+        )
+    query_db(
+        "UPDATE settings SET val = '3812' WHERE k = 'total_visits' AND CAST(COALESCE(NULLIF(val, ''), '0') AS BIGINT) < 3812",
+        fetch="none",
+    )
 
 
 init_db()
@@ -452,6 +486,115 @@ def api_health():
             "geminiConfigured": bool(SERVER_GEMINI_KEY),
         }
     )
+
+
+_VISIT_LOCK = threading.Lock()
+_VN_TZ = timezone(timedelta(hours=7))
+
+
+def vn_today_key() -> str:
+    return datetime.now(_VN_TZ).strftime("%Y-%m-%d")
+
+
+def record_visit_event(sid: str = "", is_new: bool = False, is_leave: bool = False) -> dict[str, Any]:
+    now_s = int(time.time())
+    cutoff_s = now_s - 90
+    day_key = vn_today_key()
+    clean_sid = "".join(ch for ch in sid if ch.isalnum() or ch in ("-", "_"))[:64]
+
+    with _VISIT_LOCK:
+        conn = get_conn()
+        try:
+            cur = conn.cursor()
+
+            def run_sql(sql: str, params: tuple[Any, ...] = ()):
+                adapted = sql if USE_PG else sql.replace("%s", "?")
+                cur.execute(adapted, params)
+
+            run_sql("DELETE FROM visit_sessions WHERE last_seen < %s", (cutoff_s,))
+
+            if is_leave and clean_sid:
+                run_sql("DELETE FROM visit_sessions WHERE sid = %s", (clean_sid,))
+            elif clean_sid:
+                if is_new:
+                    run_sql(
+                        """
+                        INSERT INTO settings (k, val) VALUES ('total_visits', '3813')
+                        ON CONFLICT (k) DO UPDATE SET val = CAST(CAST(COALESCE(NULLIF(settings.val, ''), '3812') AS BIGINT) + 1 AS TEXT)
+                        """
+                    )
+                    run_sql(
+                        """
+                        INSERT INTO visit_daily (day_key, count) VALUES (%s, 1)
+                        ON CONFLICT (day_key) DO UPDATE SET count = visit_daily.count + 1
+                        """,
+                        (day_key,),
+                    )
+
+                if USE_PG:
+                    run_sql(
+                        """
+                        INSERT INTO visit_sessions (sid, last_seen) VALUES (%s, %s)
+                        ON CONFLICT (sid) DO UPDATE SET last_seen = EXCLUDED.last_seen
+                        """,
+                        (clean_sid, now_s),
+                    )
+                else:
+                    run_sql(
+                        "INSERT OR REPLACE INTO visit_sessions (sid, last_seen) VALUES (%s, %s)",
+                        (clean_sid, now_s),
+                    )
+
+            run_sql("SELECT val FROM settings WHERE k = 'total_visits'")
+            row_tot = cur.fetchone()
+            total_visits = int((dict(row_tot).get("val") if row_tot else 0) or 0)
+
+            run_sql("SELECT count FROM visit_daily WHERE day_key = %s", (day_key,))
+            row_day = cur.fetchone()
+            today_visits = int((dict(row_day).get("count") if row_day else 0) or 0)
+
+            run_sql("SELECT COUNT(*) AS cnt FROM visit_sessions")
+            row_onl = cur.fetchone()
+            online_count = int((dict(row_onl).get("cnt") if row_onl else 0) or 0)
+
+            conn.commit()
+            return {
+                "totalVisits": total_visits,
+                "todayVisits": today_visits,
+                "onlineCount": online_count,
+                "todayKey": day_key,
+            }
+        finally:
+            conn.close()
+
+
+@app.get("/api/visits")
+def api_get_visits():
+    stats = record_visit_event(is_new=False, is_leave=False)
+    return jsonify({"ok": True, **stats})
+
+
+@app.post("/api/visits/ping")
+def api_ping_visit():
+    body = request.get_json(silent=True) or {}
+    sid = str(body.get("sid") or "").strip()
+    is_new = bool(body.get("isNewVisit"))
+    stats = record_visit_event(sid=sid, is_new=is_new, is_leave=False)
+    return jsonify({"ok": True, **stats})
+
+
+@app.post("/api/visits/leave")
+def api_leave_visit():
+    raw_txt = request.get_data(as_text=True) or ""
+    body: dict[str, Any] = {}
+    if raw_txt:
+        try:
+            body = json.loads(raw_txt)
+        except Exception:
+            body = {}
+    sid = str(body.get("sid") or "").strip()
+    stats = record_visit_event(sid=sid, is_new=False, is_leave=True)
+    return jsonify({"ok": True, **stats})
 
 
 @app.get("/api/museum/bootstrap")

@@ -3087,6 +3087,52 @@
     mobileMenuBtn.setAttribute('aria-expanded', String(open));
   });
 
+  function initVisitTracker() {
+    const elTotal = document.getElementById('visitTotalCount');
+    if (!elTotal) return;
+
+    let sid = '';
+    let isNewVisit = false;
+    try {
+      sid = sessionStorage.getItem('sbb_visit_sid') || '';
+      if (!sid) {
+        sid =
+          typeof crypto !== 'undefined' && crypto.randomUUID
+            ? crypto.randomUUID()
+            : `v-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+        sessionStorage.setItem('sbb_visit_sid', sid);
+      }
+      isNewVisit = !sessionStorage.getItem('sbb_visit_counted');
+    } catch (_err) {
+      sid = `v-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+      isNewVisit = true;
+    }
+
+    const applyStats = (data) => {
+      if (!data || !data.ok) return;
+      elTotal.textContent = `${Number(data.totalVisits || 3812).toLocaleString('vi-VN')} lượt`;
+    };
+
+    fetch('/api/visits/ping', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sid, isNewVisit: Boolean(isNewVisit) })
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && data.ok) {
+          if (isNewVisit) {
+            try {
+              sessionStorage.setItem('sbb_visit_counted', '1');
+            } catch (_err) {}
+          }
+          applyStats(data);
+        }
+      })
+      .catch(() => {});
+  }
+
   window.addEventListener('hashchange', route);
   route();
+  initVisitTracker();
 })();
